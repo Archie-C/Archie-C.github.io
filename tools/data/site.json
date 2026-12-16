@@ -222,6 +222,13 @@
             "description": "Train a classifier in Python to guide a simulated rocket to a safe landing. Explore the training data, test your controller and review flight replays."
           },
           {
+            "url": "/courses/deep-learning-aau/topics/02-classification/exercises/answers/",
+            "title": "Classification exercise answers 2026",
+            "short": "Written answers",
+            "description": "Worked answers to the 2026 classification exercises: decision boundaries, confusion matrices and metrics, and logistic regression on separable data.",
+            "analytics": true
+          },
+          {
             "url": "/slides/presentation-02/",
             "title": "Classification exercise slides",
             "description": "Explore worked classification answers, regularisation, rocket controller training and replay results in the interactive exercise slides.",
