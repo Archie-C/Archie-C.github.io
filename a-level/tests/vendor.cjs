@@ -16,7 +16,7 @@ for (const [name, files] of Object.entries(packages)) {
   const licence = ['LICENSE','LICENSE.txt','LICENSE.md'].find(file => fs.existsSync(path.join(source,file)));
   if (licence) fs.copyFileSync(path.join(source,licence),path.join(out,'vendor',name.replaceAll('/','-')+'-LICENSE.txt'));
 }
-fs.writeFileSync(path.join(out,'colors_and_type.css'),fs.readFileSync(path.join(root,'design_system/colors_and_type.css'),'utf8').replace('./fonts/local.css','../../design_system/fonts/local.css'));
+fs.copyFileSync(path.join(root,'design_system/colors_and_type.css'),path.join(out,'colors_and_type.css'));
 fs.copyFileSync(path.join(root,'design_system/assets/favicon.svg'),path.join(out,'favicon.svg'));
 fs.copyFileSync(path.join(__dirname,'node_modules/@supabase/auth-js/LICENSE'),path.join(out,'vendor/supabase-LICENSE.txt'));
 fs.copyFileSync(path.join(__dirname,'node_modules/tslib/LICENSE.txt'),path.join(out,'vendor/tslib-LICENSE.txt'));

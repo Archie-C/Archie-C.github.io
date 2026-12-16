@@ -432,6 +432,9 @@ async function run() {
     await page.screenshot({path:path.join(artifacts,'admin-topic-export-mobile.png'),fullPage:true});
     await db.query("update public.revision_chapters set archived=false where id='browser-science-b'");
     await page.getByRole('link',{name:'Question bank'}).click();
+    // Both screens have a Subject field. Wait for the new form to replace the old one.
+    await page.getByRole('heading',{name:'Questions',exact:true}).first().waitFor();
+    await page.getByLabel('Topic',{exact:true}).waitFor();
     await page.getByLabel('Subject',{exact:true}).selectOption('ocr-h777');
     assert.deepEqual(await optionValues('specification'),['','ocr-h777','ocr-h778']);
     assert.ok((await optionValues('topic')).slice(1).every(id=>id.startsWith('browser-')));

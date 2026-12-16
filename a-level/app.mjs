@@ -279,12 +279,39 @@ function renderExams() {
       return `<article class="exam-row${exam.exam_date===nextDate?' exam-next':''}"><time class="exam-date" datetime="${h(exam.exam_date)}" aria-label="${h(format({weekday:'long',day:'numeric',month:'long',year:'numeric'}))}"><span>${h(format({month:'short'}))}</span><strong>${h(format({day:'numeric'}))}</strong><small>${h(format({weekday:'short'}))}</small></time><div class="exam-details"><div class="exam-heading"><h2>${h(paper.title)}</h2><span class="tag">${exam.provisional?'Provisional':'Confirmed'}</span></div><p class="exam-meta">${time?`<span>Starts ${h(time)}</span>`:''}${duration?`<span>${h(duration)}</span>`:''}${exam.label?`<span>${h(exam.label)}</span>`:''}</p>${safeURL(exam.source_url)?`<a class="exam-source" href="${h(safeURL(exam.source_url))}" rel="noopener noreferrer">Timetable source ↗</a>`:''}</div><div class="exam-countdown">${exam.exam_date===nextDate?'<span>Next exam</span>':''}<strong>${h(countdown)}</strong></div></article>`;
     }).join(''));
 }
+// The dashboard, login and settings do not need the question renderer.
+// Load classic scripts in order so auto-render can see KaTeX.
+let formatting;
+function loadFormatting() {
+  const resources=['katex.min.css','marked.umd.js','purify.min.js','katex.min.js','auto-render.min.js'];
+  return Promise.allSettled(resources.map(file=>new Promise((resolve,reject)=>{
+    const url=new URL('./assets/vendor/'+file,import.meta.url);
+    const css=file.endsWith('.css');
+    const el=document.createElement(css?'link':'script');
+    if(css){el.rel='stylesheet';el.href=url;}
+    else {el.async=false;el.src=url;}
+    el.onload=resolve;
+    el.onerror=reject;
+    document.head.append(el);
+  })));
+}
 function render() {
   document.querySelector('#sign-out').hidden=!user;
   for(const a of document.querySelectorAll('[data-view]')){const current=a.dataset.view===view;a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   if(!backend?.configured){renderSetup();return;}
   if(!user){renderLogin();return;}
   if(!data){main.innerHTML='<p>Loading your private revision data…</p>';return;}
+  if(data.profile.onboarded && ['topics','practice'].includes(view) && formatting!=='ready'){
+    main.innerHTML='<p role="status">Loading study materials…</p>';
+    formatting??=loadFormatting().then(results=>{
+      // renderMarkdown falls back to text if either parser or sanitiser fails.
+      formatting='ready';
+      if(!['topics','practice'].includes(view)||!user)return;
+      render();
+      if(results.some(r=>r.status==='rejected'))message('Some formatting is unavailable. Reload to retry.',true);
+    });
+    return;
+  }
   syncDraft();
   if(!data.profile.onboarded)renderSettings();
   else if(view==='topics')renderTopics();

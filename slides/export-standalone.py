@@ -34,7 +34,7 @@ def inline_css(path: Path) -> str:
         url = match.group(1)
         if is_remote(url):
             return match.group()
-        return inline_css((path.parent / url).resolve())
+        return inline_css((ROOT / url[1:] if url.startswith('/') else path.parent / url).resolve())
 
     return re.sub(
         r'@import\s+url\([\'"]([^\'"]+)[\'"]\)\s*;',

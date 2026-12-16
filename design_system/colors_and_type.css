@@ -10,7 +10,7 @@
    ============================================================ */
 
 /* 1. Local variable fonts */
-@import url('./fonts/local.css');
+@import url('/design_system/fonts/local.css');
 
 /* 2. Palette --------------------------------------------------
    Each palette defines its own `--p-*` variables. The active
