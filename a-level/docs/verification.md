@@ -2,7 +2,7 @@
 
 ## Local automated checks
 
-The site is buildless. npm dependencies are development-only tooling used to test SQL in PGlite, drive a real Chromium browser and refresh pinned browser assets. They are isolated under `a-level/tests` and excluded from published output.
+The revision app runs directly from committed files. Its own npm dependencies under `a-level/tests` test SQL in PGlite, drive a real Chromium browser and refresh pinned browser assets. The separate root website build updates the student page metadata and shared fonts. Run it from the root after edits to shared templates.
 
 From that directory:
 

@@ -1,8 +1,8 @@
 # Fonts
 
-The design system uses three families, all open-source. By default they
-load via Google Fonts CDN (see `@import` at the top of
-`../colors_and_type.css`):
+The design system serves three open-source families from this directory.
+The repository root build refreshes the Latin and extended Latin WOFF2
+subsets, local.css and license files from pinned Fontsource packages.
 
 | Role | Family | Notes |
 | --- | --- | --- |
@@ -10,11 +10,10 @@ load via Google Fonts CDN (see `@import` at the top of
 | Body | **Inter** | Variable, 400–700. `font-feature-settings: 'ss01', 'cv11'` for the alt-1 and curved-l alternates. |
 | Long-form reading & math | **Source Serif 4** | Variable, optical-size axis 8–60. |
 
-## Self-hosting
+## Manual self-hosting alternative
 
-For production or offline use, replace the `@import` in
-`colors_and_type.css` with a self-hosted `@font-face` block. Download
-the .woff2 files from:
+If maintaining a standalone copy without the generator, use the example
+below with matching filenames. The original font specimens are available at
 
 - https://fonts.google.com/specimen/JetBrains+Mono
 - https://fonts.google.com/specimen/Inter
