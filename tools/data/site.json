@@ -1,0 +1,437 @@
+{
+  "origin": "https://archie-c.github.io",
+  "pages": [
+    {
+      "url": "/",
+      "name": "home",
+      "title": "Machine Learning Researcher & Educator",
+      "description": "Archie Carpenter is a researcher and teacher at the University of Klagenfurt, working on healthcare recommender systems and electronic health records.",
+      "analytics": true
+    },
+    {
+      "url": "/research/",
+      "name": "research",
+      "title": "Research",
+      "description": "Research by Archie Carpenter on healthcare recommender systems, electronic health records, and clinical decision-making.",
+      "analytics": true
+    },
+    {
+      "url": "/courses/",
+      "name": "courses",
+      "title": "Courses",
+      "description": "Courses Archie Carpenter runs or maintains, with open notes and practice exercises for learning machine learning and deep learning.",
+      "analytics": true
+    },
+    {
+      "url": "/a-level/",
+      "name": "a-level revision",
+      "title": "A-level revision",
+      "description": "A focused A-level revision companion: practise questions, understand your progress and prepare for your exams."
+    },
+    {
+      "url": "/projects/",
+      "name": "projects",
+      "title": "Projects",
+      "description": "Technical projects, experiments, and competition work by Archie Carpenter, with a focus on machine learning, data, and useful tools.",
+      "analytics": true
+    },
+    {
+      "url": "/cv/",
+      "name": "cv",
+      "title": "CV",
+      "description": "Archie Carpenter’s academic CV, including education, publications, research experience, and teaching.",
+      "analytics": true
+    },
+    {
+      "url": "/contact/",
+      "name": "contact",
+      "title": "Contact",
+      "description": "For professional enquiries, research collaborations, or other messages, find Archie Carpenter’s work and personal email addresses.",
+      "analytics": true
+    }
+  ],
+  "course": {
+    "url": "/courses/deep-learning-aau/",
+    "title": "Machine Learning & Deep Learning",
+    "description": "Open notes and practice materials for the Deep Learning course at AAU, with topics in regression, classification, and neural networks.",
+    "topics": [
+      {
+        "url": "/courses/deep-learning-aau/topics/01-regression/",
+        "title": "Regression",
+        "description": "Course notes on regression covering linear models, multiple inputs, multiple outputs, and regularisation.",
+        "summary": "Build a supervised-learning workflow using linear models, multiple dimensions, basis functions, and regularisation.",
+        "lessons": [
+          {
+            "url": "/courses/deep-learning-aau/topics/01-regression/linear-regression/",
+            "title": "Linear regression",
+            "description": "An introduction to linear regression, its model, and the ideas that make it a useful first benchmark for a new problem.",
+            "summary": "A linear map and a squared-error objective.",
+            "status": "complete",
+            "live": true,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/01-regression/multiple-input-dimensions/",
+            "title": "Multiple input dimensions",
+            "description": "Extend linear regression to multiple input features and see how each feature can contribute to a prediction.",
+            "summary": "Working with multiple features.",
+            "status": "complete",
+            "live": true,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/01-regression/multiple-output-dimensions/",
+            "title": "Multiple output dimensions",
+            "description": "Extend linear regression to predict several target variables at once, using a shared set of input features.",
+            "summary": "Predicting vector-valued targets.",
+            "status": "complete",
+            "live": true,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/01-regression/non-linear-regression/",
+            "title": "Non-linear regression",
+            "description": "Explore how basis functions let linear regression model nonlinear relationships between inputs and targets.",
+            "summary": "Basis functions and how simple models become flexible without yet becoming neural networks.",
+            "status": "complete",
+            "live": true,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/01-regression/regularisation/",
+            "title": "Regularisation and the bias-variance trade-off",
+            "description": "See how regularisation controls an overly powerful regression model and connects to the bias-variance tradeoff.",
+            "summary": "Why fitting the training set is not the same as learning, and how penalties control model behaviour.",
+            "status": "complete",
+            "live": true,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/01-regression/probabilistic-regression/",
+            "title": "Regression as probabilistic modelling",
+            "description": "Why Gaussian observation noise leads to squared error, with interactive examples of predictive densities and maximum likelihood.",
+            "summary": "An extra note connecting squared error to a Gaussian likelihood model.",
+            "status": "extra",
+            "live": false,
+            "analytics": true
+          }
+        ],
+        "resources": [
+          {
+            "url": "/courses/deep-learning-aau/topics/01-regression/exercises/",
+            "title": "Regression Exercises 2026",
+            "description": "Practice fitting, interpreting, and evaluating regression models with these exercises for the 2026 Deep Learning course.",
+            "short": "Exercises",
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/01-regression/exercises/practical-exercise/",
+            "title": "Regression practical exercise",
+            "description": "Implement and evaluate a vectorised regression model using NumPy.",
+            "short": "Practical exercise",
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/01-regression/exercises/answers/",
+            "title": "Regression exercise answers 2026",
+            "description": "Worked answers to the 2026 regression exercises: linear models, least-squares derivations, extrapolation, and regularisation.",
+            "short": "Written answers",
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/01-regression/slides/",
+            "title": "Regression slides",
+            "description": "View or download the completed regression exercise slides, including written answers and the practical modelling walkthrough.",
+            "short": "Exercise slides"
+          }
+        ],
+        "analytics": true
+      },
+      {
+        "url": "/courses/deep-learning-aau/topics/02-classification/",
+        "title": "Classification",
+        "description": "Course notes on classification covering linear decision boundaries, probabilistic predictions, and multiclass models.",
+        "summary": "Explore linear decision boundaries, probabilistic predictions, maximum likelihood, and binary cross-entropy.",
+        "lessons": [
+          {
+            "url": "/courses/deep-learning-aau/topics/02-classification/linear-classifiers-and-decision-boundaries/",
+            "title": "Linear classifiers and decision boundaries",
+            "description": "Start with the classification problem and see how a linear classifier separates classes with a decision boundary.",
+            "summary": "Represent classes with a linear score and use its sign to define a decision boundary.",
+            "status": "available",
+            "live": true,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/02-classification/logistic-regression/",
+            "title": "Logistic regression",
+            "description": "Learn how logistic regression turns a linear score into a probability and uses it to classify observations.",
+            "summary": "Turn the linear score into a probability with the logistic sigmoid.",
+            "status": "available",
+            "live": true,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/02-classification/maximum-likelihood-and-binary-cross-entropy/",
+            "title": "Maximum likelihood and binary cross-entropy",
+            "description": "Derive maximum likelihood and binary cross-entropy as ways to fit logistic regression to observed labels.",
+            "summary": "Derive the training objective for logistic regression and use it to learn the model parameters.",
+            "status": "available",
+            "live": true,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/02-classification/nonlinear-classification-with-basis-functions/",
+            "title": "Nonlinear classification with basis functions",
+            "description": "Use basis functions to transform inputs and give a linear classifier a more flexible, nonlinear decision boundary.",
+            "summary": "Transform the inputs so logistic regression can represent nonlinear decision boundaries.",
+            "status": "available",
+            "live": true,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/02-classification/multiclass-classification-and-softmax/",
+            "title": "Multiclass classification and softmax",
+            "description": "Extend probabilistic classification to multiple outcomes with the softmax function and a multiclass model.",
+            "summary": "Extend classification to several classes with softmax probabilities and multiclass cross-entropy.",
+            "status": "available",
+            "live": true,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/",
+            "title": "Evaluating classifiers",
+            "description": "Evaluate classifiers with the confusion matrix, accuracy, precision, recall, F1, and decision thresholds.",
+            "summary": "Use the confusion matrix, accuracy, precision, recall, and F1 to understand a classifier's predictions.",
+            "status": "available",
+            "live": true
+          }
+        ],
+        "resources": [
+          {
+            "url": "/courses/deep-learning-aau/topics/02-classification/exercises/",
+            "title": "Classification Exercises 2026",
+            "description": "Practice building, interpreting, and evaluating classification models in the 2026 Deep Learning course.",
+            "short": "Exercises"
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/",
+            "title": "Classification practical exercise — Rocket control",
+            "short": "Rocket control",
+            "description": "Train a classifier in Python to guide a simulated rocket to a safe landing. Explore the training data, test your controller and review flight replays."
+          }
+        ],
+        "analytics": true
+      },
+      {
+        "url": "/courses/deep-learning-aau/topics/03-neural-networks/",
+        "title": "Neural networks",
+        "description": "Course notes on learned features, neural networks, deep architectures, representations, and implementation in PyTorch.",
+        "summary": "Explore learned features, neural networks, deep architectures, and representations, then implement a network in PyTorch. Some notes and exercises are in preparation.",
+        "lessons": [
+          {
+            "url": "/courses/deep-learning-aau/topics/03-neural-networks/introduction-to-learning-features/",
+            "title": "Introduction to learning features",
+            "description": "Learn features from data instead of choosing fixed basis functions.",
+            "summary": "Learn features from data instead of choosing fixed basis functions.",
+            "status": "notes",
+            "live": false,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/03-neural-networks/neural-networks/",
+            "title": "Neural networks",
+            "description": "Build neural networks from neurons and layers, calculate a forward pass, count parameters, and understand why nonlinear activations are needed.",
+            "summary": "Compose layers to map input features to predictions.",
+            "status": "notes",
+            "live": false,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/03-neural-networks/activation-functions/",
+            "title": "Activation functions",
+            "description": "Understand sigmoid, tanh, ReLU, and leaky ReLU, their derivatives, saturation, and their roles in hidden and output layers.",
+            "summary": "Introduce nonlinearity with sigmoid, tanh, and ReLU activations.",
+            "status": "notes",
+            "live": false,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/03-neural-networks/why-we-use-deep-networks/",
+            "title": "Why deep networks?",
+            "description": "Why depth can help: function composition, universal approximation, hierarchical and distributed representations, and the limits of deeper networks.",
+            "summary": "Function composition, approximation, and the benefits and limits of depth.",
+            "status": "notes",
+            "live": false,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/03-neural-networks/output-layers-and-loss-functions/",
+            "title": "Outputs and loss functions",
+            "description": "Match neural-network output layers and loss functions to regression, binary, multiclass, and multilabel prediction tasks, with stable calculations from logits.",
+            "summary": "Match output layers and losses to regression and classification tasks.",
+            "status": "notes",
+            "live": false,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/03-neural-networks/learning-representations/",
+            "title": "Representation Learning",
+            "description": "Learn how neural networks construct, compare, and reuse representations of data.",
+            "summary": "Learn how hidden representations are formed and reused for new tasks.",
+            "status": "notes",
+            "live": false,
+            "analytics": true
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/03-neural-networks/implementing-neural-networks/",
+            "title": "Building a Neural Network in PyTorch",
+            "description": "Learn how to construct a neural network in PyTorch and calculate its predictions.",
+            "summary": "Construct a network, inspect its parameters, and calculate predictions.",
+            "status": "notes",
+            "live": false,
+            "analytics": true
+          }
+        ],
+        "resources": [
+          {
+            "url": "/courses/deep-learning-aau/topics/03-neural-networks/exercises/",
+            "title": "Neural networks exercises 2026",
+            "description": "Exercises in preparation for building, training, and evaluating neural networks in the 2026 Deep Learning course.",
+            "short": "Exercises"
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/03-neural-networks/exercises/practical-exercise/",
+            "title": "Neural networks practical exercise — Rocket control",
+            "short": "Rocket control",
+            "description": "Train a neural network in Python to guide a simulated rocket to a safe landing. Explore the training data, test your controller and review flight replays."
+          }
+        ],
+        "analytics": true
+      },
+      {
+        "url": "/courses/deep-learning-aau/topics/04-gradient-descent/",
+        "title": "Gradient descent",
+        "description": "Course notes on error surfaces and gradient descent.",
+        "summary": "Explore error surfaces and learn how gradients can be used to optimise model parameters.",
+        "lessons": [
+          {
+            "url": "/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/",
+            "title": "Error surfaces and gradient descent",
+            "description": "Explore error surfaces, gradients, and iterative optimisation of model parameters.",
+            "summary": "Explore the geometry of loss functions and use gradients to update parameters.",
+            "status": "notes",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/04-gradient-descent/batch-stochastic-and-mini-batch-gradient-descent/",
+            "title": "Batch, stochastic and mini-batch gradient descent",
+            "description": "How the examples used in each update affect gradient descent.",
+            "summary": "Explore how the examples used for each update affect optimisation.",
+            "status": "notes",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/04-gradient-descent/convergence-learning-rates-and-momentum/",
+            "title": "Convergence, learning rates and momentum",
+            "description": "How curvature, momentum and learning-rate schedules affect gradient descent.",
+            "summary": "Understand how curvature, momentum and learning-rate schedules affect optimisation.",
+            "status": "notes",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/04-gradient-descent/adaptive-optimization/",
+            "title": "Adaptive optimisation",
+            "description": "AdaGrad, RMSProp and Adam, from gradient statistics to parameter updates.",
+            "summary": "Explore AdaGrad, RMSProp and Adam through gradient statistics and parameter updates.",
+            "status": "notes",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/04-gradient-descent/parameter-initialization-and-data-normalization/",
+            "title": "Parameter initialisation and data normalisation",
+            "description": "Initialisation, signal propagation and feature scaling.",
+            "summary": "Understand initial weight scales, signal propagation and feature standardisation.",
+            "status": "notes",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/04-gradient-descent/batch-normalization-and-layer-normalization/",
+            "title": "Batch normalisation and layer normalisation",
+            "description": "Batch and layer normalisation inside neural networks.",
+            "summary": "Compare normalisation across examples and features, during training and inference.",
+            "status": "notes",
+            "live": false
+          }
+        ],
+        "resources": []
+      },
+      {
+        "url": "/courses/deep-learning-aau/topics/05-backpropagation/",
+        "title": "Backpropagation",
+        "description": "Course notes on backpropagation and automatic differentiation.",
+        "summary": "Derive the gradients used to train neural networks and explore automatic differentiation.",
+        "lessons": [
+          {
+            "url": "/courses/deep-learning-aau/topics/05-backpropagation/why-backpropagation/",
+            "title": "Why do we need backpropagation",
+            "description": "Why efficient gradient calculation is needed to train a neural network.",
+            "summary": "Why efficient gradient calculation is needed to train a neural network.",
+            "status": "notes",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/05-backpropagation/chain-rule-and-local-gradients/",
+            "title": "The chain rule and local gradients",
+            "description": "Combine local derivatives to calculate the effect of a parameter on the loss.",
+            "summary": "Combine local derivatives to calculate the effect of a parameter on the loss.",
+            "status": "notes",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/05-backpropagation/backpropagation-through-multiple-layers/",
+            "title": "Backpropagation through multiple layers",
+            "description": "Derive the error signals and gradients for a feed-forward network.",
+            "summary": "Derive the error signals and gradients for a feed-forward network.",
+            "status": "notes",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/05-backpropagation/complete-worked-example/",
+            "title": "A complete worked example",
+            "description": "Calculate a forward pass and every gradient in a small network.",
+            "summary": "Calculate a forward pass and every gradient in a small network.",
+            "status": "notes",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/05-backpropagation/numerical-differentiation-and-gradient-checking/",
+            "title": "Numerical differentiation and gradient checking",
+            "description": "Approximate derivatives and use them to check a backward pass.",
+            "summary": "Approximate derivatives and use them to check a backward pass.",
+            "status": "notes",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/05-backpropagation/automatic-differentiation/",
+            "title": "Automatic differentiation",
+            "description": "Follow derivatives through an evaluation graph in forward and reverse mode.",
+            "summary": "Follow derivatives through an evaluation graph in forward and reverse mode.",
+            "status": "notes",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/05-backpropagation/jacobians-hessians-and-higher-order-derivatives/",
+            "title": "Jacobians, Hessians, and higher-order derivatives",
+            "description": "Extend gradient calculations to sensitivity and curvature.",
+            "summary": "Extend gradient calculations to sensitivity and curvature.",
+            "status": "notes",
+            "live": false
+          }
+        ],
+        "resources": []
+      }
+    ],
+    "analytics": true
+  }
+}

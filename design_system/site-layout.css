@@ -1,0 +1,68 @@
+.page {
+  display: grid;
+  grid-template-columns: var(--rail) 1fr;
+  min-height: 100vh;
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+.rail {
+  padding: 40px 24px 32px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.rail .mark {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.rail .mark .dot { color: var(--accent); }
+
+.rail nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.rail nav a {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--fg-2);
+  text-decoration: none;
+  padding: 7px 10px;
+  border-left: 2px solid transparent;
+  margin-left: -10px;
+  border-radius: 0 4px 4px 0;
+  transition: background var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+
+.rail nav a:hover {
+  background: var(--bg-2);
+  color: var(--fg);
+}
+
+.rail nav a.active {
+  border-left-color: var(--accent);
+  color: var(--fg);
+}
+
+.rail .foot {
+  margin-top: auto;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--fg-3);
+  line-height: 1.5;
+}

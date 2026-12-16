@@ -2,82 +2,32 @@
 <html lang="en" data-palette="paper">
 <head>
   <meta charset="utf-8"/>
-  <title>projects | archie carpenter</title>
-  <meta name="description" content="Technical projects, experiments, and competition work by Archie Carpenter, with a focus on machine learning, data, and useful tools."/>
+  <!-- site:head -->
+<title>Projects — Archie Carpenter</title>
+<meta name="description" content="Technical projects, experiments, and competition work by Archie Carpenter, with a focus on machine learning, data, and useful tools.">
+<link rel="canonical" href="https://archie-c.github.io/projects/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/projects/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Projects — Archie Carpenter">
+<meta name="twitter:title" content="Projects — Archie Carpenter">
+<meta property="og:description" content="Technical projects, experiments, and competition work by Archie Carpenter, with a focus on machine learning, data, and useful tools.">
+<meta name="twitter:description" content="Technical projects, experiments, and competition work by Archie Carpenter, with a focus on machine learning, data, and useful tools.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/projects.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/projects.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Projects","url":"https://archie-c.github.io/projects/","description":"Technical projects, experiments, and competition work by Archie Carpenter, with a focus on machine learning, data, and useful tools."}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/site-layout.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f63b2ef074b74a5e8e78014b83a4071d"}'></script>
+<!-- /site:head -->
+
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <link rel="icon" href="../design_system/assets/favicon.svg"/>
-  <link rel="stylesheet" href="../design_system/colors_and_type.css"/>
+
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-
-    .page {
-      display: grid;
-      grid-template-columns: var(--rail) 1fr;
-      min-height: 100vh;
-      max-width: var(--page-max);
-      margin: 0 auto;
-    }
-
-    .rail {
-      padding: 40px 24px 32px;
-      border-right: 1px solid var(--rule);
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-      position: sticky;
-      top: 0;
-      align-self: start;
-      height: 100vh;
-      overflow-y: auto;
-    }
-
-    .rail .mark {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 28px;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      color: var(--fg);
-      text-decoration: none;
-    }
-
-    .rail .mark .dot { color: var(--accent); }
-
-    .rail nav {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .rail nav a {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--fg-2);
-      text-decoration: none;
-      padding: 7px 10px;
-      border-left: 2px solid transparent;
-      margin-left: -10px;
-      border-radius: 0 4px 4px 0;
-      transition: background var(--dur-fast) var(--ease),
-                  color var(--dur-fast) var(--ease);
-    }
-
-    .rail nav a:hover {
-      background: var(--bg-2);
-      color: var(--fg);
-    }
-
-    .rail nav a.active {
-      border-left-color: var(--accent);
-      color: var(--fg);
-    }
-
-    .rail .foot {
-      margin-top: auto;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      color: var(--fg-3);
-      line-height: 1.5;
-    }
 
     main {
       padding: 56px 72px 80px;
@@ -307,24 +257,25 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="../design_system/site-navigation.css"/>
-  <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f63b2ef074b74a5e8e78014b83a4071d"}'></script>
-  <!-- End Cloudflare Web Analytics -->
+
+<link rel="stylesheet" href="/design_system/site-navigation.css">
 </head>
 <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
 <div class="page">
   <aside class="rail">
     <a href="../" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
-    <nav aria-label="Main navigation">
-      <a href="../">home</a>
-      <a href="../research/">research</a>
-      <a href="../courses/">courses</a>
-      <a href="../a-level/">a-level revision</a>
-      <a href="./" class="active" aria-current="page">projects</a>
-      <a href="../cv/">cv</a>
-      <a href="../contact/">contact</a>
-    </nav>
+    <!-- site:rail -->
+<nav aria-label="Main navigation">
+<a href="/">home</a>
+<a href="/research/">research</a>
+<a href="/courses/">courses</a>
+<a href="/a-level/">a-level revision</a>
+<a href="/projects/" class="active" aria-current="page">projects</a>
+<a href="/cv/">cv</a>
+<a href="/contact/">contact</a>
+</nav>
+<!-- /site:rail -->
     <div class="foot">
       Researcher &amp; teacher.
     </div>
@@ -332,7 +283,7 @@
 
   <main>
     <div class="eyebrow">projects</div>
-    <h1 class="hero">Technical projects, experiments, and competition work.</h1>
+    <h1 id="page-title" tabindex="-1" class="hero">Technical projects, experiments, and competition work.</h1>
     <p class="intro">A mix of things I've built to learn, test ideas, or solve a concrete problem.</p>
 
     <div class="section-head">
@@ -396,10 +347,12 @@
       </div>
     </div> -->
 
-    <div class="pagefoot">
-      <span>archie carpenter &middot; projects</span>
-      <span><a href="../cv/">cv &nearr;</a> &middot; &copy; archie carpenter</span>
-    </div>
+    <!-- site:footer -->
+<div class="pagefoot">
+<span>archie carpenter · projects</span>
+<span><a href="/cv/">cv ↗</a> · © archie carpenter</span>
+</div>
+<!-- /site:footer -->
   </main>
 </div>
 </body>

@@ -2,27 +2,53 @@
 <html lang="en" data-palette="paper">
 <head>
 <meta charset="utf-8"/>
-<title>Regression | Deep Learning</title>
-  <meta name="description" content="Course notes on regression covering linear models, multiple inputs, multiple outputs, and regularisation."/>
+<!-- site:head -->
+<title>Regression — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Course notes on regression covering linear models, multiple inputs, multiple outputs, and regularisation.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Regression — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Regression — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Course notes on regression covering linear models, multiple inputs, multiple outputs, and regularisation.">
+<meta name="twitter:description" content="Course notes on regression covering linear models, multiple inputs, multiple outputs, and regularisation.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/01.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/01.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Regression","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/","description":"Course notes on regression covering linear models, multiple inputs, multiple outputs, and regularisation."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Regression","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f63b2ef074b74a5e8e78014b83a4071d"}'></script>
+<!-- /site:head -->
+
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<link rel="icon" href="../../../../design_system/assets/favicon.svg"/>
-<link rel="stylesheet" href="../../../../design_system/colors_and_type.css"/>
+
 <link rel="stylesheet" href="../../styles/topics.css"/>
-  <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f63b2ef074b74a5e8e78014b83a4071d"}'></script>
-  <!-- End Cloudflare Web Analytics -->
+
 </head>
 <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
 <div class="frame">
-  <div class="topbar">
-    <a href="../../../../" class="mark">a<span class="dot">.</span>c</a>
-    <span class="crumb"><a href="../../">Deep Learning</a><span class="sep">&rsaquo;</span>01 regression</span>
-    <nav aria-label="Course navigation">
-      <a href="../../" class="active">syllabus</a>
-    
-      <a href="../../../../contact/">contact</a>
-    </nav>
-  </div>
+  <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Regression</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
 
   <div class="topic-detail">
     <aside>
@@ -43,65 +69,50 @@
     </aside>
 
     <main class="main">
-      <h1>Regression.</h1>
+      <h1 id="page-title" tabindex="-1">Regression.</h1>
       <p class="stand">The first model family in the course.</p>
 
       <h2>Subsections</h2>
-      <div class="subsections">
-        <article class="subsection">
-          <span class="num">1.1</span>
-          <div>
-            <h3 class="title"><a href="./linear-regression/">Linear regression.</a></h3>
-            <p class="desc">A linear map and a squared-error objective.</p>
-          </div>
-          <span class="status live">complete</span>
-        </article>
-
-        <article class="subsection">
-          <span class="num">1.2</span>
-          <div>
-            <h3 class="title"><a href="./multiple-input-dimensions/">Multiple input dimensions.</a></h3>
-            <p class="desc">Working with multiple features.</p>
-          </div>
-          <span class="status live">complete</span>
-        </article>
-
-        <article class="subsection">
-          <span class="num">1.3</span>
-          <div>
-            <h3 class="title"><a href="./multiple-output-dimensions/">Multiple output dimensions.</a></h3>
-            <p class="desc">Predicting vector-valued targets.</p>
-          </div>
-          <span class="status live">complete</span>
-        </article>
-
-        <article class="subsection">
-          <span class="num">1.4</span>
-          <div>
-            <h3 class="title"><a href="./non-linear-regression/">Non-linear regression.</a></h3>
-            <p class="desc">Basis functions and how simple models become flexible without yet becoming neural networks.</p>
-          </div>
-          <span class="status live">complete</span>
-        </article>
-
-        <article class="subsection">
-          <span class="num">1.5</span>
-          <div>
-            <h3 class="title"><a href="./regularisation/">Regularisation and the bias-variance trade-off.</a></h3>
-            <p class="desc">Why fitting the training set is not the same as learning, and how penalties control model behaviour.</p>
-          </div>
-          <span class="status live">complete</span>
-        </article>
-
-        <article class="subsection">
-          <span class="num">1.6</span>
-          <div>
-            <h3 class="title"><a href="./probabilistic-regression/">Regression as probabilistic modelling.</a></h3>
-            <p class="desc">An extra note connecting squared error to a Gaussian likelihood model.</p>
-          </div>
-          <span class="status">extra</span>
-        </article>
-      </div>
+      <!-- site:outline -->
+<div class="subsections">
+<article class="subsection">
+<span class="num">1.1</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/01-regression/linear-regression/">Linear regression.</a></h3>
+<p class="desc">A linear map and a squared-error objective.</p></div>
+<span class="status live">complete</span>
+</article>
+<article class="subsection">
+<span class="num">1.2</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/01-regression/multiple-input-dimensions/">Multiple input dimensions.</a></h3>
+<p class="desc">Working with multiple features.</p></div>
+<span class="status live">complete</span>
+</article>
+<article class="subsection">
+<span class="num">1.3</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/01-regression/multiple-output-dimensions/">Multiple output dimensions.</a></h3>
+<p class="desc">Predicting vector-valued targets.</p></div>
+<span class="status live">complete</span>
+</article>
+<article class="subsection">
+<span class="num">1.4</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/01-regression/non-linear-regression/">Non-linear regression.</a></h3>
+<p class="desc">Basis functions and how simple models become flexible without yet becoming neural networks.</p></div>
+<span class="status live">complete</span>
+</article>
+<article class="subsection">
+<span class="num">1.5</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/01-regression/regularisation/">Regularisation and the bias-variance trade-off.</a></h3>
+<p class="desc">Why fitting the training set is not the same as learning, and how penalties control model behaviour.</p></div>
+<span class="status live">complete</span>
+</article>
+<article class="subsection">
+<span class="num">1.6</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/01-regression/probabilistic-regression/">Regression as probabilistic modelling.</a></h3>
+<p class="desc">An extra note connecting squared error to a Gaussian likelihood model.</p></div>
+<span class="status">extra</span>
+</article>
+</div>
+<!-- /site:outline -->
 
       <div class="callout">
         <span class="tag">exercise thread</span>

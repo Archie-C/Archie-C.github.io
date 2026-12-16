@@ -2,15 +2,89 @@
 <html lang="en" data-palette="paper">
 <head>
 <meta charset="utf-8"/>
-<title>Gradient descent | Deep Learning</title>
-<meta name="description" content="Course notes on error surfaces and gradient descent."/>
+<!-- site:head -->
+<title>Gradient descent — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Course notes on error surfaces and gradient descent.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Gradient descent — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Gradient descent — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Course notes on error surfaces and gradient descent.">
+<meta name="twitter:description" content="Course notes on error surfaces and gradient descent.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/04.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/04.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Gradient descent","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/","description":"Course notes on error surfaces and gradient descent."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Gradient descent","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<!-- /site:head -->
+
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<link rel="icon" href="../../../../design_system/assets/favicon.svg"/>
-<link rel="stylesheet" href="../../../../design_system/colors_and_type.css"/>
+
 <link rel="stylesheet" href="../../styles/topics.css"/>
 </head>
-<body><div class="frame">
-  <div class="topbar"><a href="../../../../" class="mark">a<span class="dot">.</span>c</a><span class="crumb"><a href="../../">Deep Learning</a><span class="sep">&rsaquo;</span>04 gradient descent</span><nav aria-label="Course navigation"><a href="../../" class="active">syllabus</a><a href="../../../../contact/">contact</a></nav></div>
+<body>
+<a class="skip-site" href="#page-title">Skip to content</a><div class="frame">
+  <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Gradient descent</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
   <div class="topic-detail"><aside><span class="h">topic</span><div class="kv"><span>number</span><span>04</span></div><div class="kv"><span>week</span><span>TBC</span></div><div class="kv"><span>content</span><span>in progress</span></div><span class="h">aim</span>Understand how to optimise model parameters using gradients.</aside>
-  <main class="main"><h1>Gradient descent.</h1><p class="stand">Finding model parameters that minimise a loss function.</p><h2>Subsections</h2><div class="subsections"><article class="subsection"><span class="num">4.1</span><div><h3 class="title"><a href="./error-surfaces-and-gradient-descent/">Error surfaces and gradient descent.</a></h3><p class="desc">Explore the geometry of loss functions and use gradients to update parameters.</p></div><span class="status">notes</span></article><article class="subsection"><span class="num">4.2</span><div><h3 class="title"><a href="./batch-stochastic-and-mini-batch-gradient-descent/">Batch, stochastic and mini-batch gradient descent.</a></h3><p class="desc">Explore how the examples used for each update affect optimisation.</p></div><span class="status">notes</span></article><article class="subsection"><span class="num">4.3</span><div><h3 class="title"><a href="./convergence-learning-rates-and-momentum/">Convergence, learning rates and momentum.</a></h3><p class="desc">Understand how curvature, momentum and learning-rate schedules affect optimisation.</p></div><span class="status">notes</span></article><article class="subsection"><span class="num">4.4</span><div><h3 class="title"><a href="./adaptive-optimization/">Adaptive optimisation.</a></h3><p class="desc">Explore AdaGrad, RMSProp and Adam through gradient statistics and parameter updates.</p></div><span class="status">notes</span></article><article class="subsection"><span class="num">4.5</span><div><h3 class="title"><a href="./parameter-initialization-and-data-normalization/">Parameter initialisation and data normalisation.</a></h3><p class="desc">Understand initial weight scales, signal propagation and feature standardisation.</p></div><span class="status">notes</span></article><article class="subsection"><span class="num">4.6</span><div><h3 class="title"><a href="./batch-normalization-and-layer-normalization/">Batch normalisation and layer normalisation.</a></h3><p class="desc">Compare normalisation across examples and features, during training and inference.</p></div><span class="status">notes</span></article></div></main></div>
+  <main class="main"><h1 id="page-title" tabindex="-1">Gradient descent.</h1><p class="stand">Finding model parameters that minimise a loss function.</p><h2>Subsections</h2><!-- site:outline -->
+<div class="subsections">
+<article class="subsection">
+<span class="num">4.1</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/">Error surfaces and gradient descent.</a></h3>
+<p class="desc">Explore the geometry of loss functions and use gradients to update parameters.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">4.2</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-stochastic-and-mini-batch-gradient-descent/">Batch, stochastic and mini-batch gradient descent.</a></h3>
+<p class="desc">Explore how the examples used for each update affect optimisation.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">4.3</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/04-gradient-descent/convergence-learning-rates-and-momentum/">Convergence, learning rates and momentum.</a></h3>
+<p class="desc">Understand how curvature, momentum and learning-rate schedules affect optimisation.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">4.4</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/04-gradient-descent/adaptive-optimization/">Adaptive optimisation.</a></h3>
+<p class="desc">Explore AdaGrad, RMSProp and Adam through gradient statistics and parameter updates.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">4.5</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/04-gradient-descent/parameter-initialization-and-data-normalization/">Parameter initialisation and data normalisation.</a></h3>
+<p class="desc">Understand initial weight scales, signal propagation and feature standardisation.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">4.6</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-normalization-and-layer-normalization/">Batch normalisation and layer normalisation.</a></h3>
+<p class="desc">Compare normalisation across examples and features, during training and inference.</p></div>
+<span class="status">notes</span>
+</article>
+</div>
+<!-- /site:outline --></main></div>
 </div></body></html>

@@ -2,38 +2,62 @@
 <html lang="en" data-palette="paper">
 <head>
 <meta charset="utf-8"/>
-<title>Linear Regression | Deep Learning</title>
-  <meta name="description" content="An introduction to linear regression, its model, and the ideas that make it a useful first benchmark for a new problem."/>
+<!-- site:head -->
+<title>Linear regression — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="An introduction to linear regression, its model, and the ideas that make it a useful first benchmark for a new problem.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/linear-regression/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/linear-regression/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Linear regression — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Linear regression — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="An introduction to linear regression, its model, and the ideas that make it a useful first benchmark for a new problem.">
+<meta name="twitter:description" content="An introduction to linear regression, its model, and the ideas that make it a useful first benchmark for a new problem.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/01.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/01.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Linear regression","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/linear-regression/","description":"An introduction to linear regression, its model, and the ideas that make it a useful first benchmark for a new problem."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Regression","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/"},{"@type":"ListItem","position":4,"name":"Linear regression","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/linear-regression/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script defer src="/courses/deep-learning-aau/highlight.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f63b2ef074b74a5e8e78014b83a4071d"}'></script>
+<!-- /site:head -->
+
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<link rel="icon" href="../../../../../design_system/assets/favicon.svg"/>
-<link rel="stylesheet" href="../../../../../design_system/colors_and_type.css"/>
+
 <link rel="stylesheet" href="../../../../../design_system/charts.css"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
 <link rel="stylesheet" href="../../../styles/notes.css"/>
-  <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f63b2ef074b74a5e8e78014b83a4071d"}'></script>
-  <!-- End Cloudflare Web Analytics -->
+
 </head>
 <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
 <div class="frame">
-  <div class="topbar">
-    <a href="../../../../../" class="mark">a<span class="dot">.</span>c</a>
-    <span class="crumb">
-      <a href="../../../">Deep Learning</a><span class="sep">&rsaquo;</span>
-      <a href="../">01 regression</a><span class="sep">&rsaquo;</span>
-      linear regression
-    </span>
-    <nav aria-label="Course navigation">
-      <a href="../../../" class="active">syllabus</a>
-    
-      <a href="../../../../../contact/">contact</a>
-    </nav>
-  </div>
+  <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/01-regression/">Regression</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Linear regression</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
 
   <div class="lecture">
     <aside>
@@ -42,17 +66,32 @@
 
       <span class="h">topic</span>
       <div class="nav-group">01 &middot; regression</div>
-      <nav class="nav-list" aria-label="Regression notes">
-        <a class="current" href="./" aria-current="page">1.1 &middot; linear regression</a>
-        <a href="../multiple-input-dimensions/">1.2 &middot; multiple input dimensions</a>
-        <a href="../multiple-output-dimensions/">1.3 &middot; multiple output dimensions</a>
-        <a href="../non-linear-regression/">1.4 &middot; non-linear regression</a>
-        <a href="../regularisation/">1.5 &middot; regularisation</a>
-        <a href="../probabilistic-regression/">1.6 &middot; extra &middot; probabilistic regression</a>
-        <a href="../exercises/">1.7 &middot; exercises</a>
-        <a href="../exercises/answers/">written exercise answers</a>
-        <a href="../slides/">exercise slides</a>
-      </nav>
+      <!-- site:lessons -->
+<div class="desktop-list"><nav class="nav-list" aria-label="Regression sections">
+<a href="/courses/deep-learning-aau/topics/01-regression/linear-regression/" class="current" aria-current="page">1.1 · Linear regression</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/multiple-input-dimensions/">1.2 · Multiple input dimensions</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/multiple-output-dimensions/">1.3 · Multiple output dimensions</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/non-linear-regression/">1.4 · Non-linear regression</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/regularisation/">1.5 · Regularisation and the bias-variance trade-off</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/probabilistic-regression/">1.6 · Regression as probabilistic modelling</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/">1.7 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/practical-exercise/">Practical exercise</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/answers/">Written answers</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/slides/">Exercise slides</a>
+</nav></div>
+<details class="mobile-list"><summary>1.1 · Linear regression</summary><nav class="nav-list" aria-label="Regression sections">
+<a href="/courses/deep-learning-aau/topics/01-regression/linear-regression/" class="current" aria-current="page">1.1 · Linear regression</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/multiple-input-dimensions/">1.2 · Multiple input dimensions</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/multiple-output-dimensions/">1.3 · Multiple output dimensions</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/non-linear-regression/">1.4 · Non-linear regression</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/regularisation/">1.5 · Regularisation and the bias-variance trade-off</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/probabilistic-regression/">1.6 · Regression as probabilistic modelling</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/">1.7 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/practical-exercise/">Practical exercise</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/answers/">Written answers</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/slides/">Exercise slides</a>
+</nav></details>
+<!-- /site:lessons -->
     </aside>
 
     <article>
@@ -61,7 +100,7 @@
         <a href="../">topic 01</a><span class="sep">&rsaquo;</span>
         subtopic 1.1
       </div>
-      <h1>Linear Regression.</h1>
+      <h1 id="page-title" tabindex="-1">Linear Regression.</h1>
       <p class="standfirst">Linear regression is perhaps the most fundamental machine learning algorithm. It underpins many of the concepts in this course and it's a great starting model to try as a benchmark on a new problem.
       </p>
 
@@ -178,7 +217,7 @@ import matplotlib.pyplot as plt
     @abstractmethod
     def fit(self, X, y):
         raise NotImplementedError
-    
+
     @abstractmethod
     def predict(self, X):
         raise NotImplementedError
@@ -239,7 +278,7 @@ def _learn_b(self, X, y):
         return numerator / denominator if denominator != 0 else 0
 
     def _learn_b(self, X, y):
-        x_bar = np.mean(X) 
+        x_bar = np.mean(X)
         y_bar = np.mean(y)
         return y_bar - self.w1 * x_bar
 
@@ -270,14 +309,17 @@ def _learn_b(self, X, y):
         <p>In the next section, we will extend the regression model to include multiple input dimensions.</p>
       </div>
 
-      <div class="endbar">
-        <span><a href="../../../">back to syllabus</a></span>
-        <span><a href="#" aria-disabled="true">1.2 &middot; multiple input dimensions &rarr;</a></span>
-      </div>
+      <!-- site:sequence -->
+<nav class="endbar" aria-label="Lesson navigation">
+
+<a href="/courses/deep-learning-aau/topics/01-regression/">Topic overview</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/multiple-input-dimensions/">1.2 · Multiple input dimensions →</a>
+</nav>
+<!-- /site:sequence -->
     </article>
   </div>
 </div>
 <script src="./chart.js"></script>
-<script>hljs.highlightAll();</script>
+
 </body>
 </html>

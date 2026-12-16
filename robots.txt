@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://archie-c.github.io/sitemap.xml

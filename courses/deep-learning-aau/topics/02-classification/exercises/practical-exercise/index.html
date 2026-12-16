@@ -1,38 +1,75 @@
 <!doctype html>
-<html lang="en" data-palette="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rocket control | Classification | Deep Learning</title><link rel="icon" href="../../../../../../design_system/assets/favicon.svg"><link rel="stylesheet" href="../../../../../../design_system/colors_and_type.css"><link rel="stylesheet" href="./style.css"></head>
+<html lang="en" data-palette="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><!-- site:head -->
+<title>Classification practical exercise — Rocket control — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Train a classifier in Python to guide a simulated rocket to a safe landing. Explore the training data, test your controller and review flight replays.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Classification practical exercise — Rocket control — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Classification practical exercise — Rocket control — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Train a classifier in Python to guide a simulated rocket to a safe landing. Explore the training data, test your controller and review flight replays.">
+<meta name="twitter:description" content="Train a classifier in Python to guide a simulated rocket to a safe landing. Explore the training data, test your controller and review flight replays.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/02.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/02.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Classification practical exercise — Rocket control","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/","description":"Train a classifier in Python to guide a simulated rocket to a safe landing. Explore the training data, test your controller and review flight replays."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Classification","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/"},{"@type":"ListItem","position":4,"name":"Classification Exercises 2026","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/exercises/"},{"@type":"ListItem","position":5,"name":"Classification practical exercise — Rocket control","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<!-- /site:head --><link rel="stylesheet" href="./style.css"></head>
 <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
 <div class="course-frame">
-  <div class="course-topbar">
-    <a href="../../../../../../" class="course-mark" aria-label="Archie Carpenter home">a<span>.</span>c</a>
-    <nav class="course-crumb" aria-label="Breadcrumb">
-      <a href="../../../../">Deep Learning</a><span aria-hidden="true">›</span>
-      <a href="../../">02 classification</a><span aria-hidden="true">›</span>
-      <a href="../">exercises</a><span aria-hidden="true">›</span>
-      <span aria-current="page">rocket control</span>
-    </nav>
-    <nav class="course-links" aria-label="Course navigation">
-      <a href="../../../../" class="active">syllabus</a><a href="../../../../../../contact/">contact</a>
-    </nav>
-  </div>
+  <!-- site:header -->
+<div class="course-topbar">
+<a href="/" class="course-mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="course-crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/02-classification/">Classification</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/02-classification/exercises/">Exercises</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Rocket control</span></span>
+<nav class="course-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
   <div class="course-layout">
     <aside class="course-sidebar" aria-label="Classification topic navigation">
       <span class="course-sidebar-label">course</span>
       <p>Deep Learning · Winter 2026</p>
       <span class="course-sidebar-label">topic</span>
       <div class="course-nav-group">02 · classification</div>
-      <nav class="course-nav-list" aria-label="Classification sections">
-        <a href="../../linear-classifiers-and-decision-boundaries/">2.1 · linear classifiers and decision boundaries</a>
-        <a href="../../logistic-regression/">2.2 · logistic regression</a>
-        <a href="../../maximum-likelihood-and-binary-cross-entropy/">2.3 · maximum likelihood and binary cross-entropy</a>
-        <a href="../../nonlinear-classification-with-basis-functions/">2.4 · nonlinear classification with basis functions</a>
-        <a href="../../multiclass-classification-and-softmax/">2.5 · multiclass classification and softmax</a>
-        <a href="../../evaluating-classifiers/">2.6 · evaluating classifiers</a>
-        <a href="../">exercises</a>
-        <a href="./" class="current" aria-current="page">Rocket Control</a>
-      </nav>
+      <!-- site:lessons -->
+<div class="desktop-list"><nav class="course-nav-list" aria-label="Classification sections">
+<a href="/courses/deep-learning-aau/topics/02-classification/linear-classifiers-and-decision-boundaries/">2.1 · Linear classifiers and decision boundaries</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/logistic-regression/">2.2 · Logistic regression</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/maximum-likelihood-and-binary-cross-entropy/">2.3 · Maximum likelihood and binary cross-entropy</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/nonlinear-classification-with-basis-functions/">2.4 · Nonlinear classification with basis functions</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/multiclass-classification-and-softmax/">2.5 · Multiclass classification and softmax</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/">2.6 · Evaluating classifiers</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/">2.7 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/" class="current" aria-current="page">Rocket control</a>
+</nav></div>
+<details class="mobile-list"><summary>Rocket control</summary><nav class="course-nav-list" aria-label="Classification sections">
+<a href="/courses/deep-learning-aau/topics/02-classification/linear-classifiers-and-decision-boundaries/">2.1 · Linear classifiers and decision boundaries</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/logistic-regression/">2.2 · Logistic regression</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/maximum-likelihood-and-binary-cross-entropy/">2.3 · Maximum likelihood and binary cross-entropy</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/nonlinear-classification-with-basis-functions/">2.4 · Nonlinear classification with basis functions</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/multiclass-classification-and-softmax/">2.5 · Multiclass classification and softmax</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/">2.6 · Evaluating classifiers</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/">2.7 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/" class="current" aria-current="page">Rocket control</a>
+</nav></details>
+<!-- /site:lessons -->
     </aside>
     <div class="course-content">
-      <header><div><h1>Practical exercise 2026: Rocket Control</h1><p>Train a classifier to guide a rocket to a safe landing.</p></div></header>
+      <header><div><h1 id="page-title" tabindex="-1">Practical exercise 2026: Rocket Control</h1><p>Train a classifier to guide a rocket to a safe landing.</p></div></header>
 <main><section class="panel controller-panel" aria-labelledby="controller-title">
 <h2 id="task">Task</h2>
 <div class="problem-card">
@@ -45,17 +82,17 @@
   The data is generated from a simulation of 1000 landings using an Model Predictive Control (MPC) "expert" controller. This is not a perfect controller so some landings are unsuccessful.
 </p>
 <p class="problem-body">
-  Your class must be named <code>Controller</code> and must implement a <code>fit(X, y)</code> 
+  Your class must be named <code>Controller</code> and must implement a <code>fit(X, y)</code>
   method, a <code>predict(X)</code> method and a <code>predict_action(observation)</code> method.
 </p>
 <p class="problem-body">
-  The model will be scored in 4 dimensions: landing success, landing score, action F1 and action accuracy. 
+  The model will be scored in 4 dimensions: landing success, landing score, action F1 and action accuracy.
   I do not provide the simulator code but you can upload your controller to this page to inspect the simulations on 10 validation initial conditions.
   Again the test set is private and the leaderboard is based on the test set, not the validation set.
 </p>
 <p class="problem-body">
   Download the <a href="./landings.csv" download>training data</a>, <a href="./scaffold.py" download>starter controller</a> and <a href="train.ipynb" download>training notebook</a>.
-  Once you are happy with your controller, you can upload it here to run the validation flights and submit to the leaderboard. 
+  Once you are happy with your controller, you can upload it here to run the validation flights and submit to the leaderboard.
 </p>
 <p class="problem-body">
   For those of you who are looking for a good score you may find <a href="./physics.pdf" download>the physics behind the simulation</a>, informative for basis functions.
@@ -82,10 +119,10 @@
 <tr><td><code>wind_x</code>, <code>wind_y</code></td><td>Horizontal and vertical wind velocity</td><td>m/s</td></tr>
 <tr><td><code>air_density</code></td><td>Air density at the rocket</td><td>kg/m³</td></tr>
 </tbody></table></div>
-<p>Additionally, <code>run_id</code> and <code>step</code> identify the landing number and the order of decisions. 
+<p>Additionally, <code>run_id</code> and <code>step</code> identify the landing number and the order of decisions.
   The <code>success</code> column indicates the final outcome of each landing, not a feature to be used in training. The <code>success</code> is the eventual flight outcome, not an input: using it as a feature would leak information unavailable to the controller in flight.</p>
-<p>The simulator calls <code>predict_action(observation)</code> every 0.1 seconds. 
-  Return a single integer from 0 to 9. Action 0 turns the engine off. 
+<p>The simulator calls <code>predict_action(observation)</code> every 0.1 seconds.
+  Return a single integer from 0 to 9. Action 0 turns the engine off.
   Actions 1–3 use low thrust, 4–6 medium thrust, and 7–9 high thrust; within each group the gimbal is left, centred, then right.
 </p>
 <p>After training, the page runs separate validation and test flights in your browser. When you submit, predicted actions are sent to the cloud for comparison with private expert labels. The leaderboard uses the test flights. Action agreement and landing success measure different things. Test observations are public; the expert test labels are stored separately.</p>

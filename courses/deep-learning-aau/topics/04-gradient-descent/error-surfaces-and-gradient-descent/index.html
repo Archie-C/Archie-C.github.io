@@ -2,13 +2,30 @@
 <html lang="en" data-palette="paper">
   <head>
     <meta charset="utf-8" />
-    <title>Error surfaces and gradient descent | Deep Learning</title>
-    <meta
-      name="description"
-      content="Explore error surfaces, gradients, and iterative optimisation of model parameters."
-    />
+    <!-- site:head -->
+<title>Error surfaces and gradient descent — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Explore error surfaces, gradients, and iterative optimisation of model parameters.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Error surfaces and gradient descent — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Error surfaces and gradient descent — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Explore error surfaces, gradients, and iterative optimisation of model parameters.">
+<meta name="twitter:description" content="Explore error surfaces, gradients, and iterative optimisation of model parameters.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/04.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/04.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Error surfaces and gradient descent","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/","description":"Explore error surfaces, gradients, and iterative optimisation of model parameters."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Gradient descent","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/"},{"@type":"ListItem","position":4,"name":"Error surfaces and gradient descent","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<!-- /site:head -->
+
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="../../../../../design_system/assets/favicon.svg" />
+
     <link
       rel="stylesheet"
       href="../../../../../design_system/colors_and_type.css"
@@ -39,20 +56,24 @@
     <script defer src="visuals.js"></script>
   </head>
   <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
     <div class="frame">
-      <div class="topbar">
-        <a href="../../../../../" class="mark">a<span class="dot">.</span>c</a
-        ><span class="crumb"
-          ><a href="../../../">Deep Learning</a><span class="sep">&rsaquo;</span
-          ><a href="../">04 gradient descent</a
-          ><span class="sep">&rsaquo;</span>error surfaces and gradient
-          descent</span
-        >
-        <nav aria-label="Course navigation">
-          <a href="../../../" class="active">syllabus</a
-          ><a href="../../../../../contact/">contact</a>
-        </nav>
-      </div>
+      <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/04-gradient-descent/">Gradient descent</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Error surfaces and gradient descent</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
       <div class="lecture">
         <aside>
           <span class="h">course</span>Deep Learning &middot; Winter 2026<span
@@ -60,14 +81,24 @@
             >topic</span
           >
           <div class="nav-group">04 &middot; gradient descent</div>
-          <nav class="nav-list" aria-label="Gradient descent notes">
-            <a href="./" class="current" aria-current="page">4.1 &middot; error surfaces and gradient descent</a>
-            <a href="../batch-stochastic-and-mini-batch-gradient-descent/">4.2 &middot; batch, stochastic and mini-batch gradient descent</a>
-            <a href="../convergence-learning-rates-and-momentum/">4.3 &middot; convergence, learning rates and momentum</a>
-            <a href="../adaptive-optimization/">4.4 &middot; adaptive optimisation</a>
-            <a href="../parameter-initialization-and-data-normalization/">4.5 &middot; parameter initialisation and data normalisation</a>
-            <a href="../batch-normalization-and-layer-normalization/">4.6 &middot; batch and layer normalisation</a>
-          </nav>
+          <!-- site:lessons -->
+<div class="desktop-list"><nav class="nav-list" aria-label="Gradient descent sections">
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/" class="current" aria-current="page">4.1 · Error surfaces and gradient descent</a>
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-stochastic-and-mini-batch-gradient-descent/">4.2 · Batch, stochastic and mini-batch gradient descent</a>
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/convergence-learning-rates-and-momentum/">4.3 · Convergence, learning rates and momentum</a>
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/adaptive-optimization/">4.4 · Adaptive optimisation</a>
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/parameter-initialization-and-data-normalization/">4.5 · Parameter initialisation and data normalisation</a>
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-normalization-and-layer-normalization/">4.6 · Batch normalisation and layer normalisation</a>
+</nav></div>
+<details class="mobile-list"><summary>4.1 · Error surfaces and gradient descent</summary><nav class="nav-list" aria-label="Gradient descent sections">
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/" class="current" aria-current="page">4.1 · Error surfaces and gradient descent</a>
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-stochastic-and-mini-batch-gradient-descent/">4.2 · Batch, stochastic and mini-batch gradient descent</a>
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/convergence-learning-rates-and-momentum/">4.3 · Convergence, learning rates and momentum</a>
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/adaptive-optimization/">4.4 · Adaptive optimisation</a>
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/parameter-initialization-and-data-normalization/">4.5 · Parameter initialisation and data normalisation</a>
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-normalization-and-layer-normalization/">4.6 · Batch normalisation and layer normalisation</a>
+</nav></details>
+<!-- /site:lessons -->
           <span class="h">on this page</span>
           <nav class="nav-list" aria-label="On this page">
             <a href="#surfaces">error surfaces</a
@@ -84,7 +115,7 @@
             ><a href="../">topic 04</a><span class="sep">&rsaquo;</span>subtopic
             4.1
           </div>
-          <h1>Error surfaces and gradient descent.</h1>
+          <h1 id="page-title" tabindex="-1">Error surfaces and gradient descent.</h1>
           <p class="standfirst">
             Once we have chosen a model and a loss function, we need a way to
             find suitable values for its parameters.
@@ -780,13 +811,13 @@ Return w</code></pre>
               >.
             </p>
           </div>
-          <div class="endbar">
-            <a href="../">&larr; 04 &middot; gradient descent</a
-            ><a href="../batch-stochastic-and-mini-batch-gradient-descent/"
-              >4.2 &middot; batch, stochastic and mini-batch gradient descent
-              &rarr;</a
-            >
-          </div>
+          <!-- site:sequence -->
+<nav class="endbar" aria-label="Lesson navigation">
+
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/">Topic overview</a>
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-stochastic-and-mini-batch-gradient-descent/">4.2 · Batch, stochastic and mini-batch gradient descent →</a>
+</nav>
+<!-- /site:sequence -->
         </article>
       </div>
     </div>

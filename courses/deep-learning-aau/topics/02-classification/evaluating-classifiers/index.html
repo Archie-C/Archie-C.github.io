@@ -2,15 +2,36 @@
 <html lang="en" data-palette="paper">
 <head>
 <meta charset="utf-8"/>
-<title>Evaluating Classifiers | Deep Learning</title>
-<meta name="description" content="Evaluate classifiers with the confusion matrix, accuracy, precision, recall, F1, and decision thresholds."/>
+<!-- site:head -->
+<title>Evaluating classifiers — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Evaluate classifiers with the confusion matrix, accuracy, precision, recall, F1, and decision thresholds.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Evaluating classifiers — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Evaluating classifiers — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Evaluate classifiers with the confusion matrix, accuracy, precision, recall, F1, and decision thresholds.">
+<meta name="twitter:description" content="Evaluate classifiers with the confusion matrix, accuracy, precision, recall, F1, and decision thresholds.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/02.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/02.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Evaluating classifiers","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/","description":"Evaluate classifiers with the confusion matrix, accuracy, precision, recall, F1, and decision thresholds."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Classification","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/"},{"@type":"ListItem","position":4,"name":"Evaluating classifiers","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script defer src="/courses/deep-learning-aau/highlight.js"></script>
+<!-- /site:head -->
+
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<link rel="icon" href="../../../../../design_system/assets/favicon.svg"/>
-<link rel="stylesheet" href="../../../../../design_system/colors_and_type.css"/>
+
 <link rel="stylesheet" href="../../../../../design_system/charts.css"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
 <link rel="stylesheet" href="../../../styles/notes.css"/>
@@ -33,31 +54,54 @@
 </style>
 </head>
 <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
 <div class="frame">
-  <div class="topbar">
-    <a href="../../../../../" class="mark">a<span class="dot">.</span>c</a>
-    <span class="crumb"><a href="../../../">Deep Learning</a><span class="sep">&rsaquo;</span><a href="../">02 classification</a><span class="sep">&rsaquo;</span>evaluating classifiers</span>
-    <nav aria-label="Course navigation"><a href="../../../" class="active">syllabus</a>
-      <a href="../../../../../contact/">contact</a>
-    </nav>
-  </div>
+  <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/02-classification/">Classification</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Evaluating classifiers</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
   <div class="lecture">
     <aside>
       <span class="h">course</span>Deep Learning &middot; Winter 2026
       <span class="h">topic</span><div class="nav-group">02 &middot; classification</div>
-      <nav class="nav-list" aria-label="Classification notes">
-        <a href="../linear-classifiers-and-decision-boundaries/">2.1 &middot; linear classifiers and decision boundaries</a>
-        <a href="../logistic-regression/">2.2 &middot; logistic regression</a>
-        <a href="../maximum-likelihood-and-binary-cross-entropy/">2.3 &middot; maximum likelihood and binary cross-entropy</a>
-        <a href="../nonlinear-classification-with-basis-functions/">2.4 &middot; nonlinear classification with basis functions</a>
-        <a href="../multiclass-classification-and-softmax/">2.5 &middot; multiclass classification and softmax</a>
-        <a class="current" href="./" aria-current="page">2.6 &middot; evaluating classifiers</a>
-              <a href="../exercises/">Classification exercises &nearr;</a>
-      </nav>
+      <!-- site:lessons -->
+<div class="desktop-list"><nav class="nav-list" aria-label="Classification sections">
+<a href="/courses/deep-learning-aau/topics/02-classification/linear-classifiers-and-decision-boundaries/">2.1 · Linear classifiers and decision boundaries</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/logistic-regression/">2.2 · Logistic regression</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/maximum-likelihood-and-binary-cross-entropy/">2.3 · Maximum likelihood and binary cross-entropy</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/nonlinear-classification-with-basis-functions/">2.4 · Nonlinear classification with basis functions</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/multiclass-classification-and-softmax/">2.5 · Multiclass classification and softmax</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/" class="current" aria-current="page">2.6 · Evaluating classifiers</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/">2.7 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/">Rocket control</a>
+</nav></div>
+<details class="mobile-list"><summary>2.6 · Evaluating classifiers</summary><nav class="nav-list" aria-label="Classification sections">
+<a href="/courses/deep-learning-aau/topics/02-classification/linear-classifiers-and-decision-boundaries/">2.1 · Linear classifiers and decision boundaries</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/logistic-regression/">2.2 · Logistic regression</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/maximum-likelihood-and-binary-cross-entropy/">2.3 · Maximum likelihood and binary cross-entropy</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/nonlinear-classification-with-basis-functions/">2.4 · Nonlinear classification with basis functions</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/multiclass-classification-and-softmax/">2.5 · Multiclass classification and softmax</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/" class="current" aria-current="page">2.6 · Evaluating classifiers</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/">2.7 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/">Rocket control</a>
+</nav></details>
+<!-- /site:lessons -->
     </aside>
     <article>
       <div class="crumb"><a href="../../../">syllabus</a><span class="sep">&rsaquo;</span><a href="../">topic 02</a><span class="sep">&rsaquo;</span>subtopic 2.6</div>
-      <h1>Evaluating Classifiers.</h1>
+      <h1 id="page-title" tabindex="-1">Evaluating Classifiers.</h1>
       <p class="standfirst">A classifier gives us predictions. Now we need a way to see what it gets right, and what it misses.</p>
       <div class="body">
         <h2>What this note covers</h2>
@@ -187,12 +231,18 @@ def evaluate(y_true, y_prob, threshold=0.5):
         <p>At threshold 0.5, we have TP = 5, TN = 5, FP = 2, and FN = 2. Accuracy, precision, recall, and F1 are each about 0.71 for this example.</p>
         <div class="exercise"><span class="tag">Exercise &middot; 2.6.1 <b>Evaluate a classifier</b></span><p>Implement accuracy, precision, recall, and F1 from scratch, and check your results on these patients. Recalculate the metrics with thresholds 0.3 and 0.7. Which metric changes most, and why? If missing a positive patient is costly, would you choose a higher or lower threshold?</p></div>
         <p>There is no single metric that describes every part of a classifier's performance. Accuracy measures overall correctness; precision and recall describe different kinds of mistakes. Which one matters most depends on the problem.</p>
-        <div class="endbar"><a href="../multiclass-classification-and-softmax/">&larr; 2.5 Multiclass classification and softmax</a><a href="../">02 Classification topic guide &nearr;</a></div>
+        <!-- site:sequence -->
+<nav class="endbar" aria-label="Lesson navigation">
+<a href="/courses/deep-learning-aau/topics/02-classification/multiclass-classification-and-softmax/">← 2.5 · Multiclass classification and softmax</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/">Topic overview</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/">2.7 · Exercises →</a>
+</nav>
+<!-- /site:sequence -->
       </div>
     </article>
   </div>
 </div>
 <script src="./chart.js"></script>
-<script>if (window.hljs) hljs.highlightAll();</script>
+
 </body>
 </html>

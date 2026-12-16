@@ -2,11 +2,31 @@
 <html lang="en" data-palette="paper">
 <head>
 <meta charset="utf-8"/>
-<title>Deep Learning | Archie Carpenter</title>
-  <meta name="description" content="Open notes and practice materials for the Deep Learning course at AAU, with topics in regression, classification, and neural networks."/>
+<!-- site:head -->
+<title>Machine Learning &amp; Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Open notes and practice materials for the Deep Learning course at AAU, with topics in regression, classification, and neural networks.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Machine Learning &amp; Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Machine Learning &amp; Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Open notes and practice materials for the Deep Learning course at AAU, with topics in regression, classification, and neural networks.">
+<meta name="twitter:description" content="Open notes and practice materials for the Deep Learning course at AAU, with topics in regression, classification, and neural networks.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/course.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/course.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","name":"Machine Learning & Deep Learning","url":"https://archie-c.github.io/courses/deep-learning-aau/","description":"Open notes and practice materials for the Deep Learning course at AAU, with topics in regression, classification, and neural networks."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f63b2ef074b74a5e8e78014b83a4071d"}'></script>
+<!-- /site:head -->
+
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<link rel="icon" href="../../design_system/assets/favicon.svg"/>
-<link rel="stylesheet" href="../../design_system/colors_and_type.css"/>
+
 <style>
   :root { --page-w: 1180px; }
 
@@ -205,21 +225,27 @@
     .course-detail .main h1 { font-size: 30px; }
   }
 </style>
-  <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f63b2ef074b74a5e8e78014b83a4071d"}'></script>
-  <!-- End Cloudflare Web Analytics -->
+
 </head>
 <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
 <div class="frame">
-  <div class="topbar">
-    <a href="../../" class="mark">a<span class="dot">.</span>c</a>
-    <span class="crumb"><a href="../">courses</a><span class="sep">&rsaquo;</span>Deep Learning</span>
-    <nav aria-label="Course navigation">
-      <a href="./" class="active">course</a>
-    
-      <a href="../../contact/">contact</a>
-    </nav>
-  </div>
+  <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Deep Learning</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/" class="active" aria-current="page">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
 
   <main class="course-detail">
     <aside>
@@ -237,56 +263,62 @@
       <div class="kv"><span>exercises + final exam</span><span>30%</span></div>
       <div class="kv"><span>project</span><span>70%</span></div>
 
-
       <span class="h" id="office-hours">office hours</span>
       Typically 7:30-4:00pm Mon-Thu or 7:30-1:30pm Fri in S.1.59 at AAU. Feel free to drop by during those times or email <a href="mailto:archie.carpenter@aau.at">archie.carpenter@aau.at</a> to set up a different time if needed.
     </aside>
 
     <div class="main">
-      <h1>Machine Learning &amp; Deep Learning.</h1>
+      <h1 id="page-title" tabindex="-1">Machine Learning &amp; Deep Learning.</h1>
       <p class="placeholder">Course materials are organised by topic. Notes are available for regression, classification, neural networks, gradient descent, and backpropagation. Some materials are still in preparation.</p>
 
       <h2>Topics</h2>
-      <article class="topic-card">
-        <h3>01 &middot; Regression</h3>
-        <p>Build a supervised-learning workflow using linear models, multiple dimensions, basis functions, and regularisation.</p>
-        <div class="topic-links" aria-label="Regression materials">
-          <a href="./topics/01-regression/">Notes &nearr;</a>
-          <a href="./topics/01-regression/exercises/">Exercises &nearr;</a>
-          <a href="./topics/01-regression/exercises/answers/">Written answers &nearr;</a>
-          <a href="./topics/01-regression/slides/">Slides &nearr;</a>
-        </div>
-      </article>
-      <article class="topic-card">
-        <h3>02 &middot; Classification</h3>
-        <p>Explore linear decision boundaries, probabilistic predictions, maximum likelihood, and binary cross-entropy.</p>
-        <div class="topic-links" aria-label="Classification materials">
-          <a href="./topics/02-classification/">Notes &nearr;</a>
-          <a href="./topics/02-classification/exercises/">Exercises &nearr;</a>
-        </div>
-      </article>
-      <article class="topic-card">
-        <h3>03 &middot; Neural networks</h3>
-        <p>Explore learned features, neural networks, deep architectures, and representations, then implement a network in PyTorch. Some notes and exercises are in preparation.</p>
-        <div class="topic-links" aria-label="Neural networks materials">
-          <a href="./topics/03-neural-networks/">Notes &nearr;</a>
-          <a href="./topics/03-neural-networks/exercises/">Exercises &nearr;</a>
-        </div>
-      </article>
-      <article class="topic-card">
-        <h3>04 &middot; Gradient descent</h3>
-        <p>Explore error surfaces and learn how gradients can be used to optimise model parameters.</p>
-        <div class="topic-links" aria-label="Gradient descent materials">
-          <a href="./topics/04-gradient-descent/">Notes &nearr;</a>
-        </div>
-      </article>
-      <article class="topic-card">
-        <h3>05 &middot; Backpropagation</h3>
-        <p>Derive the gradients used to train neural networks and explore automatic differentiation.</p>
-        <div class="topic-links" aria-label="Backpropagation materials">
-          <a href="./topics/05-backpropagation/">Notes &nearr;</a>
-        </div>
-      </article>
+      <!-- site:topics -->
+<article class="topic-card">
+<h3>01 · Regression</h3>
+<p>Build a supervised-learning workflow using linear models, multiple dimensions, basis functions, and regularisation.</p>
+<div class="topic-links" aria-label="Regression materials">
+<a href="/courses/deep-learning-aau/topics/01-regression/">Notes ↗</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/">Exercises ↗</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/practical-exercise/">Practical exercise ↗</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/answers/">Written answers ↗</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/slides/">Exercise slides ↗</a>
+</div>
+</article>
+<article class="topic-card">
+<h3>02 · Classification</h3>
+<p>Explore linear decision boundaries, probabilistic predictions, maximum likelihood, and binary cross-entropy.</p>
+<div class="topic-links" aria-label="Classification materials">
+<a href="/courses/deep-learning-aau/topics/02-classification/">Notes ↗</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/">Exercises ↗</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/">Rocket control ↗</a>
+</div>
+</article>
+<article class="topic-card">
+<h3>03 · Neural networks</h3>
+<p>Explore learned features, neural networks, deep architectures, and representations, then implement a network in PyTorch. Some notes and exercises are in preparation.</p>
+<div class="topic-links" aria-label="Neural networks materials">
+<a href="/courses/deep-learning-aau/topics/03-neural-networks/">Notes ↗</a>
+<a href="/courses/deep-learning-aau/topics/03-neural-networks/exercises/">Exercises ↗</a>
+<a href="/courses/deep-learning-aau/topics/03-neural-networks/exercises/practical-exercise/">Rocket control ↗</a>
+</div>
+</article>
+<article class="topic-card">
+<h3>04 · Gradient descent</h3>
+<p>Explore error surfaces and learn how gradients can be used to optimise model parameters.</p>
+<div class="topic-links" aria-label="Gradient descent materials">
+<a href="/courses/deep-learning-aau/topics/04-gradient-descent/">Notes ↗</a>
+
+</div>
+</article>
+<article class="topic-card">
+<h3>05 · Backpropagation</h3>
+<p>Derive the gradients used to train neural networks and explore automatic differentiation.</p>
+<div class="topic-links" aria-label="Backpropagation materials">
+<a href="/courses/deep-learning-aau/topics/05-backpropagation/">Notes ↗</a>
+
+</div>
+</article>
+<!-- /site:topics -->
     </div>
   </main>
 </div>

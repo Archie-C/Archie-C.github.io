@@ -2,12 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <title>CV — Archie Carpenter</title>
-  <meta name="description" content="Archie Carpenter’s academic CV, including education, publications, research experience, and teaching."/>
+  <!-- site:head -->
+<title>CV — Archie Carpenter</title>
+<meta name="description" content="Archie Carpenter’s academic CV, including education, publications, research experience, and teaching.">
+<link rel="canonical" href="https://archie-c.github.io/cv/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/cv/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="CV — Archie Carpenter">
+<meta name="twitter:title" content="CV — Archie Carpenter">
+<meta property="og:description" content="Archie Carpenter’s academic CV, including education, publications, research experience, and teaching.">
+<meta name="twitter:description" content="Archie Carpenter’s academic CV, including education, publications, research experience, and teaching.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/cv.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/cv.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"CV","url":"https://archie-c.github.io/cv/","description":"Archie Carpenter’s academic CV, including education, publications, research experience, and teaching."}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/fonts/local.css">
+<link rel="stylesheet" href="/design_system/site-layout.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f63b2ef074b74a5e8e78014b83a4071d"}'></script>
+<!-- /site:head -->
+
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet"/>
+
   <style>
     :root {
       --bg:        #F6F1E7;
@@ -61,59 +79,6 @@
     a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
     ::selection { background: var(--accent-soft); color: var(--fg); }
-
-    .page {
-      display: grid;
-      grid-template-columns: var(--rail) 1fr;
-      min-height: 100vh;
-      max-width: var(--page-max);
-      margin: 0 auto;
-    }
-    .rail {
-      padding: 40px 24px 32px;
-      border-right: 1px solid var(--rule);
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-      position: sticky;
-      top: 0;
-      align-self: start;
-      height: 100vh;
-      overflow-y: auto;
-    }
-    .rail .mark {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 28px;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      color: var(--fg);
-      text-decoration: none;
-    }
-    .rail .mark .dot { color: var(--accent); }
-    .rail nav { display: flex; flex-direction: column; }
-    .rail nav a {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--fg-2);
-      text-decoration: none;
-      padding: 7px 10px;
-      border-left: 2px solid transparent;
-      margin-left: -10px;
-      border-radius: 0 4px 4px 0;
-      transition: background var(--dur-fast) var(--ease),
-                  color var(--dur-fast) var(--ease);
-    }
-    .rail nav a:hover { background: var(--bg-2); color: var(--fg); }
-    .rail nav a.active { border-left-color: var(--accent); color: var(--fg); }
-    .rail .foot {
-      margin-top: auto;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      color: var(--fg-3);
-      line-height: 1.5;
-    }
-    .rail .foot a { color: var(--fg-2); text-decoration-thickness: 1px; }
 
     main { padding: 56px 64px 80px; max-width: 760px; }
 
@@ -248,25 +213,26 @@
       .cv-period { margin-top: 2px; }
     }
   </style>
-  <link rel="stylesheet" href="../design_system/site-navigation.css"/>
-  <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f63b2ef074b74a5e8e78014b83a4071d"}'></script>
-  <!-- End Cloudflare Web Analytics -->
+
+<link rel="stylesheet" href="/design_system/site-navigation.css">
 </head>
 <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
 <div class="page">
 
   <aside class="rail">
     <a href="../" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
-    <nav aria-label="Main navigation">
-      <a href="../">home</a>
-      <a href="../research/">research</a>
-      <a href="../courses/">courses</a>
-      <a href="../a-level/">a-level revision</a>
-      <a href="../projects/">projects</a>
-      <a href="./" class="active" aria-current="page">cv</a>
-      <a href="../contact/">contact</a>
-    </nav>
+    <!-- site:rail -->
+<nav aria-label="Main navigation">
+<a href="/">home</a>
+<a href="/research/">research</a>
+<a href="/courses/">courses</a>
+<a href="/a-level/">a-level revision</a>
+<a href="/projects/">projects</a>
+<a href="/cv/" class="active" aria-current="page">cv</a>
+<a href="/contact/">contact</a>
+</nav>
+<!-- /site:rail -->
     <div class="foot">
       Researcher &amp; teacher.<br/>
       <a href="../contact/">Get in touch</a>
@@ -275,7 +241,7 @@
 
   <main>
     <div class="eyebrow">curriculum vitae</div>
-    <h1 class="hero">Archie Carpenter</h1>
+    <h1 id="page-title" tabindex="-1" class="hero">Archie Carpenter</h1>
     <p class="hero-sub">ML researcher · teacher · engineer — University of Klagenfurt</p>
 
     <div class="section-head">
@@ -368,7 +334,7 @@
           <span class="cv-period">2023 – 2025</span>
         </div>
         <div class="cv-org">Freelance</div>
-        <p class="cv-placeholder">Provided one-on-one tutoring in over 1000 sessions in Maths and Physics to students on various age groups from 11+ to undergraduate level. 
+        <p class="cv-placeholder">Provided one-on-one tutoring in over 1000 sessions in Maths and Physics to students on various age groups from 11+ to undergraduate level.
           Noteable achievements include improving students' grades from a D to an A in maths A level, and from a D in A level maths to a B in further maths.
         </p>
       </div>
@@ -413,13 +379,12 @@
         </div>
         <div class="cv-org"><span class="inst">Pit Farm Tennis Club</span></div>
         <p class="cv-placeholder">LTA level 1 certified coach responsible for the development and training of groups of up to 20 junior players.
-          Mentored coaches, guiding them on best practices, new drills and technical skills. 
+          Mentored coaches, guiding them on best practices, new drills and technical skills.
           Led sessions of up to 90 players and 10+ coaches, managing the smooth running of 6 courts simultaneously.
         </p>
       </div>
 
     </div>
-
 
     <hr class="rule"/>
 
@@ -430,17 +395,12 @@
       <div class="item"><p class="cv-placeholder">Machine Learning and Deep Learning [Winter 2026] (AAU)</p></div>
     </div>
 
-
     <hr class="rule"/>
 
     <div class="section-head">
       <h2>Download</h2>
     </div>
     <p class="cv-placeholder">[Coming Soon]</p>
-
-
-
-
 
         <hr class="rule"/>
 
@@ -460,10 +420,12 @@
       </div>
     </div>
 
-    <div class="pagefoot">
-      <span>archie carpenter · cv</span>
-      <span>© archie carpenter</span>
-    </div>
+    <!-- site:footer -->
+<div class="pagefoot">
+<span>archie carpenter · cv</span>
+<span>© archie carpenter</span>
+</div>
+<!-- /site:footer -->
   </main>
 
 </div>

@@ -2,25 +2,53 @@
 <html lang="en" data-palette="paper">
 <head>
 <meta charset="utf-8"/>
-<title>Neural networks | Deep Learning</title>
-  <meta name="description" content="Course notes on learned features, neural networks, deep architectures, representations, and implementation in PyTorch."/>
+<!-- site:head -->
+<title>Neural networks — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Course notes on learned features, neural networks, deep architectures, representations, and implementation in PyTorch.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/03-neural-networks/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/03-neural-networks/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Neural networks — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Neural networks — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Course notes on learned features, neural networks, deep architectures, representations, and implementation in PyTorch.">
+<meta name="twitter:description" content="Course notes on learned features, neural networks, deep architectures, representations, and implementation in PyTorch.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/03.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/03.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Neural networks","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/03-neural-networks/","description":"Course notes on learned features, neural networks, deep architectures, representations, and implementation in PyTorch."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Neural networks","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/03-neural-networks/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f63b2ef074b74a5e8e78014b83a4071d"}'></script>
+<!-- /site:head -->
+
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<link rel="icon" href="../../../../design_system/assets/favicon.svg"/>
-<link rel="stylesheet" href="../../../../design_system/colors_and_type.css"/>
+
 <link rel="stylesheet" href="../../styles/topics.css"/>
-  <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f63b2ef074b74a5e8e78014b83a4071d"}'></script>
-  <!-- End Cloudflare Web Analytics -->
+
 </head>
 <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
 <div class="frame">
-  <div class="topbar">
-    <a href="../../../../" class="mark">a<span class="dot">.</span>c</a>
-    <span class="crumb"><a href="../../">Deep Learning</a><span class="sep">&rsaquo;</span>03 neural networks</span>
-    <nav aria-label="Course navigation"><a href="../../" class="active">syllabus</a>
-      <a href="../../../../contact/">contact</a>
-    </nav>
-  </div>
+  <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Neural networks</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
   <div class="topic-detail">
     <aside>
       <span class="h">topic</span>
@@ -33,46 +61,55 @@
       <div class="links"><a href="./exercises/">neural networks exercises &nearr;</a></div>
     </aside>
     <main class="main">
-      <h1>Neural networks.</h1>
+      <h1 id="page-title" tabindex="-1">Neural networks.</h1>
       <p class="stand">Learning nonlinear representations of the input.</p>
       <h2>Subsections</h2>
-      <div class="subsections">
-        <article class="subsection">
-          <span class="num">3.1</span>
-          <div><h3 class="title"><a href="./introduction-to-learning-features/">Introduction to learning features.</a></h3><p class="desc">Learn features from data instead of choosing fixed basis functions.</p></div>
-          <span class="status">notes</span>
-        </article>
-        <article class="subsection">
-          <span class="num">3.2</span>
-          <div><h3 class="title"><a href="./neural-networks/">Neural networks.</a></h3><p class="desc">Compose layers to map input features to predictions.</p></div>
-          <span class="status">notes</span>
-        </article>
-        <article class="subsection">
-          <span class="num">3.3</span>
-          <div><h3 class="title"><a href="./activation-functions/">Activation functions.</a></h3><p class="desc">Introduce nonlinearity with sigmoid, tanh, and ReLU activations.</p></div>
-          <span class="status">notes</span>
-        </article>
-        <article class="subsection">
-          <span class="num">3.4</span>
-          <div><h3 class="title"><a href="./why-we-use-deep-networks/">Why deep networks?</a></h3><p class="desc">Function composition, approximation, and the benefits and limits of depth.</p></div>
-          <span class="status">notes</span>
-        </article>
-        <article class="subsection">
-          <span class="num">3.5</span>
-          <div><h3 class="title"><a href="./output-layers-and-loss-functions/">Outputs and loss functions.</a></h3><p class="desc">Match output layers and losses to regression and classification tasks.</p></div>
-          <span class="status">notes</span>
-        </article>
-        <article class="subsection">
-          <span class="num">3.6</span>
-          <div><h3 class="title"><a href="./learning-representations/">Representation Learning.</a></h3><p class="desc">Learn how hidden representations are formed and reused for new tasks.</p></div>
-          <span class="status">notes</span>
-        </article>
-        <article class="subsection">
-          <span class="num">3.7</span>
-          <div><h3 class="title"><a href="./implementing-neural-networks/">Building a Neural Network in PyTorch.</a></h3><p class="desc">Construct a network, inspect its parameters, and calculate predictions.</p></div>
-          <span class="status">notes</span>
-        </article>
-      </div>
+      <!-- site:outline -->
+<div class="subsections">
+<article class="subsection">
+<span class="num">3.1</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/03-neural-networks/introduction-to-learning-features/">Introduction to learning features.</a></h3>
+<p class="desc">Learn features from data instead of choosing fixed basis functions.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">3.2</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/03-neural-networks/neural-networks/">Neural networks.</a></h3>
+<p class="desc">Compose layers to map input features to predictions.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">3.3</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/03-neural-networks/activation-functions/">Activation functions.</a></h3>
+<p class="desc">Introduce nonlinearity with sigmoid, tanh, and ReLU activations.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">3.4</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/03-neural-networks/why-we-use-deep-networks/">Why deep networks?</a></h3>
+<p class="desc">Function composition, approximation, and the benefits and limits of depth.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">3.5</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/03-neural-networks/output-layers-and-loss-functions/">Outputs and loss functions.</a></h3>
+<p class="desc">Match output layers and losses to regression and classification tasks.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">3.6</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/03-neural-networks/learning-representations/">Representation Learning.</a></h3>
+<p class="desc">Learn how hidden representations are formed and reused for new tasks.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">3.7</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/03-neural-networks/implementing-neural-networks/">Building a Neural Network in PyTorch.</a></h3>
+<p class="desc">Construct a network, inspect its parameters, and calculate predictions.</p></div>
+<span class="status">notes</span>
+</article>
+</div>
+<!-- /site:outline -->
       <div class="callout">
         <span class="tag">exercise thread</span>
         <p>Browse the <a href="./exercises/">neural networks exercises</a>.</p>

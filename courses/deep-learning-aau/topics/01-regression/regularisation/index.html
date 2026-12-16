@@ -2,15 +2,35 @@
 <html lang="en" data-palette="paper">
 <head>
 <meta charset="utf-8"/>
-<title>Linear Regression | Deep Learning</title>
-  <meta name="description" content="See how regularisation controls an overly powerful regression model and connects to the bias-variance tradeoff."/>
+<!-- site:head -->
+<title>Regularisation and the bias-variance trade-off — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="See how regularisation controls an overly powerful regression model and connects to the bias-variance tradeoff.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/regularisation/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/regularisation/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Regularisation and the bias-variance trade-off — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Regularisation and the bias-variance trade-off — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="See how regularisation controls an overly powerful regression model and connects to the bias-variance tradeoff.">
+<meta name="twitter:description" content="See how regularisation controls an overly powerful regression model and connects to the bias-variance tradeoff.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/01.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/01.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Regularisation and the bias-variance trade-off","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/regularisation/","description":"See how regularisation controls an overly powerful regression model and connects to the bias-variance tradeoff."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Regression","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/"},{"@type":"ListItem","position":4,"name":"Regularisation and the bias-variance trade-off","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/01-regression/regularisation/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f63b2ef074b74a5e8e78014b83a4071d"}'></script>
+<!-- /site:head -->
+
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<link rel="icon" href="../../../../../design_system/assets/favicon.svg"/>
-<link rel="stylesheet" href="../../../../../design_system/colors_and_type.css"/>
+
 <link rel="stylesheet" href="../../../../../design_system/charts.css"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
@@ -31,25 +51,27 @@
     .chart-pair { grid-template-columns: 1fr; }
   }
 </style>
-  <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f63b2ef074b74a5e8e78014b83a4071d"}'></script>
-  <!-- End Cloudflare Web Analytics -->
+
 </head>
 <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
 <div class="frame">
-  <div class="topbar">
-    <a href="../../../../../" class="mark">a<span class="dot">.</span>c</a>
-    <span class="crumb">
-      <a href="../../../">Deep Learning</a><span class="sep">&rsaquo;</span>
-      <a href="../">01 regression</a><span class="sep">&rsaquo;</span>
-      regularisation
-    </span>
-    <nav aria-label="Course navigation">
-      <a href="../../../" class="active">syllabus</a>
-    
-      <a href="../../../../../contact/">contact</a>
-    </nav>
-  </div>
+  <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/01-regression/">Regression</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Regularisation and the bias-variance trade-off</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
 
   <div class="lecture">
     <aside>
@@ -58,17 +80,32 @@
 
       <span class="h">topic</span>
       <div class="nav-group">01 &middot; regression</div>
-      <nav class="nav-list" aria-label="Regression notes">
-        <a href="../linear-regression/">1.1 &middot; linear regression</a>
-        <a href="../multiple-input-dimensions/">1.2 &middot; multiple input dimensions</a>
-        <a href="../multiple-output-dimensions/">1.3 &middot; multiple output dimensions</a>
-        <a href="../non-linear-regression/">1.4 &middot; non-linear regression</a>
-        <a class="current" href="./" aria-current="page">1.5 &middot; regularisation</a>
-        <a href="../probabilistic-regression/">1.6 &middot; extra &middot; probabilistic regression</a>
-        <a href="../exercises/">1.7 &middot; exercises</a>
-        <a href="../exercises/answers/">written exercise answers</a>
-        <a href="../slides/">exercise slides</a>
-      </nav>
+      <!-- site:lessons -->
+<div class="desktop-list"><nav class="nav-list" aria-label="Regression sections">
+<a href="/courses/deep-learning-aau/topics/01-regression/linear-regression/">1.1 · Linear regression</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/multiple-input-dimensions/">1.2 · Multiple input dimensions</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/multiple-output-dimensions/">1.3 · Multiple output dimensions</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/non-linear-regression/">1.4 · Non-linear regression</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/regularisation/" class="current" aria-current="page">1.5 · Regularisation and the bias-variance trade-off</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/probabilistic-regression/">1.6 · Regression as probabilistic modelling</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/">1.7 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/practical-exercise/">Practical exercise</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/answers/">Written answers</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/slides/">Exercise slides</a>
+</nav></div>
+<details class="mobile-list"><summary>1.5 · Regularisation and the bias-variance trade-off</summary><nav class="nav-list" aria-label="Regression sections">
+<a href="/courses/deep-learning-aau/topics/01-regression/linear-regression/">1.1 · Linear regression</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/multiple-input-dimensions/">1.2 · Multiple input dimensions</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/multiple-output-dimensions/">1.3 · Multiple output dimensions</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/non-linear-regression/">1.4 · Non-linear regression</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/regularisation/" class="current" aria-current="page">1.5 · Regularisation and the bias-variance trade-off</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/probabilistic-regression/">1.6 · Regression as probabilistic modelling</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/">1.7 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/practical-exercise/">Practical exercise</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/exercises/answers/">Written answers</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/slides/">Exercise slides</a>
+</nav></details>
+<!-- /site:lessons -->
     </aside>
 
     <article>
@@ -77,7 +114,7 @@
         <a href="../">topic 01</a><span class="sep">&rsaquo;</span>
         subtopic 1.5
       </div>
-      <h1>Regularisation and the Bias-Variance Tradeoff.</h1>
+      <h1 id="page-title" tabindex="-1">Regularisation and the Bias-Variance Tradeoff.</h1>
       <p class="standfirst">What if our model is too powerful?</p>
 
       <div class="body">
@@ -150,7 +187,7 @@
         <p>Averaging those models gives $\bar{f}(x)$. Bias measures how far this average prediction is from the true function, so it captures systematic error. For example, a linear model fitted to data generated by a quadratic function has high bias: the average model is a straight line, while the true function is curved.</p>
         <p>Variance measures how much the model changes across datasets. A highly flexible model that is sensitive to the particular data points it sees will have high variance.</p>
         <p>In practice, we try to balance bias and variance. Reducing one can increase the other.</p>
-        
+
         <h2>An example</h2>
         <p>Let's look at data with a known generation process. In practice, you may have some idea how the data was generated, but rarely know for certain. We'll fit linear regression models with and without basis functions to compare them.</p>
         <p>Below we have some data generated by a cubic function with some noise added to it. We then fit 3 regression models to this data:</p>
@@ -266,14 +303,17 @@
         </div>
       </div>
 
-      <div class="endbar">
-        <span><a href="../../../">back to syllabus</a></span>
-        <span><a href="../probabilistic-regression/">1.6 &middot; extra &middot; probabilistic regression &rarr;</a></span>
-      </div>
+      <!-- site:sequence -->
+<nav class="endbar" aria-label="Lesson navigation">
+<a href="/courses/deep-learning-aau/topics/01-regression/non-linear-regression/">← 1.4 · Non-linear regression</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/">Topic overview</a>
+<a href="/courses/deep-learning-aau/topics/01-regression/probabilistic-regression/">1.6 · Regression as probabilistic modelling →</a>
+</nav>
+<!-- /site:sequence -->
     </article>
   </div>
 </div>
 <script src="./chart.js"></script>
-<script>hljs.highlightAll();</script>
+
 </body>
 </html>

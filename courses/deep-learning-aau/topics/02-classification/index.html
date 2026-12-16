@@ -2,25 +2,53 @@
 <html lang="en" data-palette="paper">
 <head>
 <meta charset="utf-8"/>
-<title>Classification | Deep Learning</title>
-  <meta name="description" content="Course notes on classification covering linear decision boundaries, probabilistic predictions, and multiclass models."/>
+<!-- site:head -->
+<title>Classification — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Course notes on classification covering linear decision boundaries, probabilistic predictions, and multiclass models.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Classification — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Classification — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Course notes on classification covering linear decision boundaries, probabilistic predictions, and multiclass models.">
+<meta name="twitter:description" content="Course notes on classification covering linear decision boundaries, probabilistic predictions, and multiclass models.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/02.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/02.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Classification","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/","description":"Course notes on classification covering linear decision boundaries, probabilistic predictions, and multiclass models."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Classification","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f63b2ef074b74a5e8e78014b83a4071d"}'></script>
+<!-- /site:head -->
+
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<link rel="icon" href="../../../../design_system/assets/favicon.svg"/>
-<link rel="stylesheet" href="../../../../design_system/colors_and_type.css"/>
+
 <link rel="stylesheet" href="../../styles/topics.css"/>
-  <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f63b2ef074b74a5e8e78014b83a4071d"}'></script>
-  <!-- End Cloudflare Web Analytics -->
+
 </head>
 <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
 <div class="frame">
-  <div class="topbar">
-    <a href="../../../../" class="mark">a<span class="dot">.</span>c</a>
-    <span class="crumb"><a href="../../">Deep Learning</a><span class="sep">&rsaquo;</span>02 classification</span>
-    <nav aria-label="Course navigation"><a href="../../" class="active">syllabus</a>
-      <a href="../../../../contact/">contact</a>
-    </nav>
-  </div>
+  <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Classification</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
   <div class="topic-detail">
     <aside>
       <span class="h">topic</span>
@@ -33,41 +61,49 @@
       <div class="links"><a href="./exercises/">classification exercises &nearr;</a></div>
     </aside>
     <main class="main">
-      <h1>Classification.</h1>
+      <h1 id="page-title" tabindex="-1">Classification.</h1>
       <p class="stand">Linear decision boundaries and probabilistic classification.</p>
       <h2>Subsections</h2>
-      <div class="subsections">
-        <article class="subsection">
-          <span class="num">2.1</span>
-          <div><h3 class="title"><a href="./linear-classifiers-and-decision-boundaries/">Linear classifiers and decision boundaries.</a></h3><p class="desc">Represent classes with a linear score and use its sign to define a decision boundary.</p></div>
-          <span class="status live">available</span>
-        </article>
-        <article class="subsection">
-          <span class="num">2.2</span>
-          <div><h3 class="title"><a href="./logistic-regression/">Logistic regression.</a></h3><p class="desc">Turn the linear score into a probability with the logistic sigmoid.</p></div>
-          <span class="status live">available</span>
-        </article>
-        <article class="subsection">
-          <span class="num">2.3</span>
-          <div><h3 class="title"><a href="./maximum-likelihood-and-binary-cross-entropy/">Maximum likelihood and binary cross-entropy.</a></h3><p class="desc">Derive the training objective for logistic regression and use it to learn the model parameters.</p></div>
-          <span class="status live">available</span>
-        </article>
-        <article class="subsection">
-          <span class="num">2.4</span>
-          <div><h3 class="title"><a href="./nonlinear-classification-with-basis-functions/">Nonlinear classification with basis functions.</a></h3><p class="desc">Transform the inputs so logistic regression can represent nonlinear decision boundaries.</p></div>
-          <span class="status live">available</span>
-        </article>
-        <article class="subsection">
-          <span class="num">2.5</span>
-          <div><h3 class="title"><a href="./multiclass-classification-and-softmax/">Multiclass classification and softmax.</a></h3><p class="desc">Extend classification to several classes with softmax probabilities and multiclass cross-entropy.</p></div>
-          <span class="status live">available</span>
-        </article>
-        <article class="subsection">
-          <span class="num">2.6</span>
-          <div><h3 class="title"><a href="./evaluating-classifiers/">Evaluating classifiers.</a></h3><p class="desc">Use the confusion matrix, accuracy, precision, recall, and F1 to understand a classifier's predictions.</p></div>
-          <span class="status live">available</span>
-        </article>
-      </div>
+      <!-- site:outline -->
+<div class="subsections">
+<article class="subsection">
+<span class="num">2.1</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/02-classification/linear-classifiers-and-decision-boundaries/">Linear classifiers and decision boundaries.</a></h3>
+<p class="desc">Represent classes with a linear score and use its sign to define a decision boundary.</p></div>
+<span class="status live">available</span>
+</article>
+<article class="subsection">
+<span class="num">2.2</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/02-classification/logistic-regression/">Logistic regression.</a></h3>
+<p class="desc">Turn the linear score into a probability with the logistic sigmoid.</p></div>
+<span class="status live">available</span>
+</article>
+<article class="subsection">
+<span class="num">2.3</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/02-classification/maximum-likelihood-and-binary-cross-entropy/">Maximum likelihood and binary cross-entropy.</a></h3>
+<p class="desc">Derive the training objective for logistic regression and use it to learn the model parameters.</p></div>
+<span class="status live">available</span>
+</article>
+<article class="subsection">
+<span class="num">2.4</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/02-classification/nonlinear-classification-with-basis-functions/">Nonlinear classification with basis functions.</a></h3>
+<p class="desc">Transform the inputs so logistic regression can represent nonlinear decision boundaries.</p></div>
+<span class="status live">available</span>
+</article>
+<article class="subsection">
+<span class="num">2.5</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/02-classification/multiclass-classification-and-softmax/">Multiclass classification and softmax.</a></h3>
+<p class="desc">Extend classification to several classes with softmax probabilities and multiclass cross-entropy.</p></div>
+<span class="status live">available</span>
+</article>
+<article class="subsection">
+<span class="num">2.6</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/">Evaluating classifiers.</a></h3>
+<p class="desc">Use the confusion matrix, accuracy, precision, recall, and F1 to understand a classifier's predictions.</p></div>
+<span class="status live">available</span>
+</article>
+</div>
+<!-- /site:outline -->
       <div class="callout">
         <span class="tag">exercise thread</span>
         <p>Browse the <a href="./exercises/">classification exercises</a>.</p>

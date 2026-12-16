@@ -1,1 +1,82 @@
-<!doctype html><html lang="en" data-palette="paper"><head><meta charset="utf-8"><title>Backpropagation | Deep Learning</title><meta name="description" content="Course notes on backpropagation and automatic differentiation."><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../../../../design_system/assets/favicon.svg"><link rel="stylesheet" href="../../../../design_system/colors_and_type.css"><link rel="stylesheet" href="../../styles/topics.css"></head><body><div class="frame"><div class="topbar"><a href="../../../../" class="mark">a<span class="dot">.</span>c</a><span class="crumb"><a href="../../">Deep Learning</a><span class="sep">&rsaquo;</span>05 backpropagation</span><nav aria-label="Course navigation"><a href="../../" class="active">syllabus</a><a href="../../../../contact/">contact</a></nav></div><div class="topic-detail"><aside><span class="h">topic</span><div class="kv"><span>number</span><span>05</span></div><span class="h">aim</span>Understand how neural networks calculate derivatives efficiently.</aside><main class="main"><h1>Backpropagation.</h1><p class="stand">Calculating the gradients needed to train a neural network.</p><h2>Subsections</h2><div class="subsections"><article class="subsection"><span class="num">5.1</span><div><h3 class="title"><a href="./why-backpropagation/">Why do we need backpropagation.</a></h3><p class="desc">Why efficient gradient calculation is needed to train a neural network.</p></div><span class="status">notes</span></article><article class="subsection"><span class="num">5.2</span><div><h3 class="title"><a href="./chain-rule-and-local-gradients/">The chain rule and local gradients.</a></h3><p class="desc">Combine local derivatives to calculate the effect of a parameter on the loss.</p></div><span class="status">notes</span></article><article class="subsection"><span class="num">5.3</span><div><h3 class="title"><a href="./backpropagation-through-multiple-layers/">Backpropagation through multiple layers.</a></h3><p class="desc">Derive the error signals and gradients for a feed-forward network.</p></div><span class="status">notes</span></article><article class="subsection"><span class="num">5.4</span><div><h3 class="title"><a href="./complete-worked-example/">A complete worked example.</a></h3><p class="desc">Calculate a forward pass and every gradient in a small network.</p></div><span class="status">notes</span></article><article class="subsection"><span class="num">5.5</span><div><h3 class="title"><a href="./numerical-differentiation-and-gradient-checking/">Numerical differentiation and gradient checking.</a></h3><p class="desc">Approximate derivatives and use them to check a backward pass.</p></div><span class="status">notes</span></article><article class="subsection"><span class="num">5.6</span><div><h3 class="title"><a href="./automatic-differentiation/">Automatic differentiation.</a></h3><p class="desc">Follow derivatives through an evaluation graph in forward and reverse mode.</p></div><span class="status">notes</span></article><article class="subsection"><span class="num">5.7</span><div><h3 class="title"><a href="./jacobians-hessians-and-higher-order-derivatives/">Jacobians, Hessians, and higher-order derivatives.</a></h3><p class="desc">Extend gradient calculations to sensitivity and curvature.</p></div><span class="status">notes</span></article></div><p>Further reading: Christopher M. Bishop and Hugh Bishop, <em>Deep Learning: Foundations and Concepts</em>, <a href="https://doi.org/10.1007/978-3-031-45468-4_8">Chapter 8</a>.</p></main></div></div></body></html>
+<!doctype html><html lang="en" data-palette="paper"><head><meta charset="utf-8"><!-- site:head -->
+<title>Backpropagation — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Course notes on backpropagation and automatic differentiation.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Backpropagation — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Backpropagation — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Course notes on backpropagation and automatic differentiation.">
+<meta name="twitter:description" content="Course notes on backpropagation and automatic differentiation.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/05.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/05.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Backpropagation","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/","description":"Course notes on backpropagation and automatic differentiation."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Backpropagation","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<!-- /site:head --><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../styles/topics.css"></head><body>
+<a class="skip-site" href="#page-title">Skip to content</a><div class="frame"><!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Backpropagation</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header --><div class="topic-detail"><aside><span class="h">topic</span><div class="kv"><span>number</span><span>05</span></div><span class="h">aim</span>Understand how neural networks calculate derivatives efficiently.</aside><main class="main"><h1 id="page-title" tabindex="-1">Backpropagation.</h1><p class="stand">Calculating the gradients needed to train a neural network.</p><h2>Subsections</h2><!-- site:outline -->
+<div class="subsections">
+<article class="subsection">
+<span class="num">5.1</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/05-backpropagation/why-backpropagation/">Why do we need backpropagation.</a></h3>
+<p class="desc">Why efficient gradient calculation is needed to train a neural network.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">5.2</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/05-backpropagation/chain-rule-and-local-gradients/">The chain rule and local gradients.</a></h3>
+<p class="desc">Combine local derivatives to calculate the effect of a parameter on the loss.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">5.3</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/05-backpropagation/backpropagation-through-multiple-layers/">Backpropagation through multiple layers.</a></h3>
+<p class="desc">Derive the error signals and gradients for a feed-forward network.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">5.4</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/05-backpropagation/complete-worked-example/">A complete worked example.</a></h3>
+<p class="desc">Calculate a forward pass and every gradient in a small network.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">5.5</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/05-backpropagation/numerical-differentiation-and-gradient-checking/">Numerical differentiation and gradient checking.</a></h3>
+<p class="desc">Approximate derivatives and use them to check a backward pass.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">5.6</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/05-backpropagation/automatic-differentiation/">Automatic differentiation.</a></h3>
+<p class="desc">Follow derivatives through an evaluation graph in forward and reverse mode.</p></div>
+<span class="status">notes</span>
+</article>
+<article class="subsection">
+<span class="num">5.7</span>
+<div><h3 class="title"><a href="/courses/deep-learning-aau/topics/05-backpropagation/jacobians-hessians-and-higher-order-derivatives/">Jacobians, Hessians, and higher-order derivatives.</a></h3>
+<p class="desc">Extend gradient calculations to sensitivity and curvature.</p></div>
+<span class="status">notes</span>
+</article>
+</div>
+<!-- /site:outline --><p>Further reading: Christopher M. Bishop and Hugh Bishop, <em>Deep Learning: Foundations and Concepts</em>, <a href="https://doi.org/10.1007/978-3-031-45468-4_8">Chapter 8</a>.</p></main></div></div></body></html>

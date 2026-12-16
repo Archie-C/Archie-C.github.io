@@ -6,22 +6,38 @@
 
 <meta charset="utf-8"/>
 
-<title>Logistic Regression | Deep Learning</title>
-  <meta name="description" content="Learn how logistic regression turns a linear score into a probability and uses it to classify observations."/>
+<!-- site:head -->
+<title>Logistic regression — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Learn how logistic regression turns a linear score into a probability and uses it to classify observations.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/logistic-regression/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/logistic-regression/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Logistic regression — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Logistic regression — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Learn how logistic regression turns a linear score into a probability and uses it to classify observations.">
+<meta name="twitter:description" content="Learn how logistic regression turns a linear score into a probability and uses it to classify observations.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/02.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/02.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Logistic regression","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/logistic-regression/","description":"Learn how logistic regression turns a linear score into a probability and uses it to classify observations."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Classification","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/"},{"@type":"ListItem","position":4,"name":"Logistic regression","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/logistic-regression/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script defer src="/courses/deep-learning-aau/highlight.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f63b2ef074b74a5e8e78014b83a4071d"}'></script>
+<!-- /site:head -->
 
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-
-<link rel="icon" href="../../../../../design_system/assets/favicon.svg"/>
-
-<link rel="stylesheet" href="../../../../../design_system/colors_and_type.css"/>
 
 <link rel="stylesheet" href="../../../../../design_system/charts.css"/>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 
@@ -67,38 +83,58 @@
   @media (max-width: 640px) { .scale-controls label { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 
-  <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f63b2ef074b74a5e8e78014b83a4071d"}'></script>
-  <!-- End Cloudflare Web Analytics -->
 </head>
 
 <body>
+<a class="skip-site" href="#page-title">Skip to content</a>
 <div class="frame">
-  <div class="topbar">
-    <a href="../../../../../" class="mark">a<span class="dot">.</span>c</a>
-    <span class="crumb"><a href="../../../">Deep Learning</a><span class="sep">&rsaquo;</span><a href="../">02 classification</a><span class="sep">&rsaquo;</span>logistic regression</span>
-    <nav aria-label="Course navigation"><a href="../../../" class="active">syllabus</a>
-      <a href="../../../../../contact/">contact</a>
-    </nav>
-  </div>
+  <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/02-classification/">Classification</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Logistic regression</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
   <div class="lecture">
     <aside>
       <span class="h">course</span>Deep Learning &middot; Winter 2026
       <span class="h">topic</span>
       <div class="nav-group">02 &middot; classification</div>
-      <nav class="nav-list" aria-label="Classification notes">
-        <a class="done" href="../linear-classifiers-and-decision-boundaries/">2.1 &middot; linear classifiers and decision boundaries</a>
-        <a class="current" href="./" aria-current="page">2.2 &middot; logistic regression</a>
-        <a href="../maximum-likelihood-and-binary-cross-entropy/">2.3 &middot; maximum likelihood and binary cross-entropy</a>
-        <a href="../nonlinear-classification-with-basis-functions/">2.4 &middot; nonlinear classification with basis functions</a>
-        <a href="../multiclass-classification-and-softmax/">2.5 &middot; multiclass classification and softmax</a>
-        <a href="../evaluating-classifiers/">2.6 &middot; evaluating classifiers</a>
-              <a href="../exercises/">Classification exercises &nearr;</a>
-      </nav>
+      <!-- site:lessons -->
+<div class="desktop-list"><nav class="nav-list" aria-label="Classification sections">
+<a href="/courses/deep-learning-aau/topics/02-classification/linear-classifiers-and-decision-boundaries/">2.1 · Linear classifiers and decision boundaries</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/logistic-regression/" class="current" aria-current="page">2.2 · Logistic regression</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/maximum-likelihood-and-binary-cross-entropy/">2.3 · Maximum likelihood and binary cross-entropy</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/nonlinear-classification-with-basis-functions/">2.4 · Nonlinear classification with basis functions</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/multiclass-classification-and-softmax/">2.5 · Multiclass classification and softmax</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/">2.6 · Evaluating classifiers</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/">2.7 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/">Rocket control</a>
+</nav></div>
+<details class="mobile-list"><summary>2.2 · Logistic regression</summary><nav class="nav-list" aria-label="Classification sections">
+<a href="/courses/deep-learning-aau/topics/02-classification/linear-classifiers-and-decision-boundaries/">2.1 · Linear classifiers and decision boundaries</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/logistic-regression/" class="current" aria-current="page">2.2 · Logistic regression</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/maximum-likelihood-and-binary-cross-entropy/">2.3 · Maximum likelihood and binary cross-entropy</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/nonlinear-classification-with-basis-functions/">2.4 · Nonlinear classification with basis functions</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/multiclass-classification-and-softmax/">2.5 · Multiclass classification and softmax</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/">2.6 · Evaluating classifiers</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/">2.7 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/">Rocket control</a>
+</nav></details>
+<!-- /site:lessons -->
     </aside>
     <article>
       <div class="crumb"><a href="../../../">syllabus</a><span class="sep">&rsaquo;</span><a href="../">topic 02</a><span class="sep">&rsaquo;</span>subtopic 2.2</div>
-      <h1>Logistic Regression.</h1>
+      <h1 id="page-title" tabindex="-1">Logistic Regression.</h1>
       <p class="standfirst">A linear score tells us which side of a boundary an input lies on. Logistic regression turns that score into a probability.</p>
       <div class="body">
         <h2>What this note covers</h2>
@@ -198,10 +234,16 @@ class LogisticRegression(Classifier):
         <p>We now have a model that turns an input into a valid class probability. What we have not yet discussed is how to choose the weights from data.</p>
         <p>In the next section, we will derive the loss function used to train logistic regression from maximum likelihood. This leads to binary cross-entropy.</p>
       </div>
-      <div class="endbar"><span><a href="../linear-classifiers-and-decision-boundaries/">&larr; 2.1 &middot; linear classifiers and decision boundaries</a></span><span><a href="../maximum-likelihood-and-binary-cross-entropy/">2.3 &middot; maximum likelihood and binary cross-entropy &rarr;</a></span></div>
+      <!-- site:sequence -->
+<nav class="endbar" aria-label="Lesson navigation">
+<a href="/courses/deep-learning-aau/topics/02-classification/linear-classifiers-and-decision-boundaries/">← 2.1 · Linear classifiers and decision boundaries</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/">Topic overview</a>
+<a href="/courses/deep-learning-aau/topics/02-classification/maximum-likelihood-and-binary-cross-entropy/">2.3 · Maximum likelihood and binary cross-entropy →</a>
+</nav>
+<!-- /site:sequence -->
     </article>
   </div>
 </div>
-<script src="./chart.js"></script><script>hljs.highlightAll();</script>
+<script src="./chart.js"></script>
 </body>
 </html>
