@@ -1,10 +1,16 @@
 import { readFileSync } from "node:fs";
-import { Resvg } from "@resvg/resvg-js";
+import { initWasm, Resvg } from "@resvg/resvg-wasm";
 import woff from "wawoff2";
 import { read, esc } from "./html.mjs";
 import { pages, course, imageKey } from "./site.mjs";
 
 export async function assets(output) {
+  // Use one renderer across operating systems for byte-identical PNG checks.
+  await initWasm(
+    readFileSync(
+      new URL(import.meta.resolve("@resvg/resvg-wasm/index_bg.wasm")),
+    ),
+  );
   const root = "design_system/fonts/";
   const styles = [];
   for (const [name, font, axis] of [
@@ -31,15 +37,11 @@ export async function assets(output) {
     }
   }
   output(root + "local.css", styles.join("\n") + "\n");
-  const fontBuffers = await Promise.all(
-    ["inter", "jetbrains-mono"].map(async (name) =>
-      Buffer.from(
-        await woff.decompress(
-          readFileSync(root + name + "-latin-wght-normal.woff2"),
-        ),
-      ),
-    ),
-  );
+  const fontBuffers = [];
+  for (const name of ["inter", "jetbrains-mono"]) {
+    const bytes = readFileSync(root + name + "-latin-wght-normal.woff2");
+    fontBuffers.push(Uint8Array.from(await woff.decompress(bytes)));
+  }
   for (const p of [...pages, course, ...course.topics]) {
     const section = p.number
       ? "DEEP LEARNING   /   " + p.number
@@ -58,11 +60,15 @@ export async function assets(output) {
   <g font-family="Inter" fill="#15120B">${lines.map((line, i) => `<text x="76" y="${lines.length === 1 ? 360 : 305 + i * 102}" font-size="88">${esc(line)}</text>`).join("")}</g>
   <text x="80" y="566" font-family="JetBrains Mono" font-size="26" fill="#6b6149">Archie Carpenter   /   archie-c.github.io</text>
   </svg>`;
+    const renderer = new Resvg(svg, {
+      font: { fontBuffers, loadSystemFonts: false },
+    });
+    const image = renderer.render();
     output(
       "design_system/social/" + imageKey(p) + ".png",
-      new Resvg(svg, { font: { fontBuffers, loadSystemFonts: false } })
-        .render()
-        .asPng(),
+      Buffer.from(image.asPng()),
     );
+    image.free();
+    renderer.free();
   }
 }
