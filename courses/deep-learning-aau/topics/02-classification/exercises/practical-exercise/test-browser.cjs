@@ -10,7 +10,7 @@ const url = process.env.ROOT_URL || 'http://127.0.0.1:8000/courses/deep-learning
 const source = `class Controller:\n    def fit(self, X, y):\n        self.action = int(y[0])\n    def load(self, path):\n        with open(path, 'rb') as file:\n            if file.read() != b'rocket-weights':\n                raise ValueError('bad weights')\n        self.action = 1\n    def predict_action(self, observation):\n        return self.action\n`;
 
 (async () => {
-  const browser = await chromium.launch({headless: true, args: ['--no-sandbox']});
+  const browser = await chromium.launch({headless: true, executablePath: process.env.REVISION_BROWSER});
   try {
     const page = await browser.newPage({viewport: {width: 390, height: 844}});
     const errors = [];
@@ -93,18 +93,19 @@ const source = `class Controller:\n    def fit(self, X, y):\n        self.action
     assert.equal(await page.locator('#classification-overlap').isVisible(), false);
     await page.locator('#result-rows button').first().click();
     assert.equal(await page.locator('#replay-view').isVisible(), true);
-    const initialValidationX = await page.evaluate(() => record.config.initial_state.x);
     const expectedValidationX = await page.evaluate(async () => {
       const lines = (await (await fetch('./validation_runs.csv')).text()).trim().split('\n');
       const header = lines[0].split(','), row = lines[1].split(',');
       return Number(row[header.indexOf('x')]);
     });
-    assert.equal(initialValidationX, expectedValidationX);
     await page.locator('#replay').click();
     await page.waitForTimeout(500);
     assert.notEqual((await page.locator('#replaytime').textContent()).split(' / ')[0], '0.00');
     const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
     assert.match(download.suggestedFilename(), /^rocket-.*\.json$/);
+    // The viewer owns its state. Check the actual replay delivered to students.
+    const exported = JSON.parse(await require('node:fs/promises').readFile(await download.path(), 'utf8'));
+    assert.equal(exported.config.initial_state.x, expectedValidationX);
     await page.locator('#import').setInputFiles(path.join(__dirname, 'expert_replays/run_0.json'));
     await page.waitForFunction(() => /imported/i.test(document.querySelector('#message').textContent));
     await page.locator('#weights-file').setInputFiles({name: 'browse.bin', mimeType: 'application/octet-stream', buffer: Buffer.from('rocket-weights')});

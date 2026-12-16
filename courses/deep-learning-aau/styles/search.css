@@ -108,7 +108,8 @@
 .lecture article {
   overflow-wrap: anywhere;
 }
-.lecture article :is(pre, .katex-display, .table-wrap, .chart-card) {
+body .katex-display,
+.lecture article :is(pre, .table-wrap, .chart-card) {
   max-width: 100%;
   overflow-x: auto;
 }

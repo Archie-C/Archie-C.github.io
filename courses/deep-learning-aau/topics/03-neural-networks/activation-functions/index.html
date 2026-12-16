@@ -868,7 +868,7 @@
     tanh: {
       name: 'Tanh',
       value: Math.tanh,
-      slope: a => 1 - Math.tanσ(z) ** 2
+      slope: a => 1 - Math.tanh(a) ** 2
     },
     relu: {
       name: 'ReLU',
@@ -898,12 +898,12 @@
     curve.setAttribute('d', points.join(' '));
     point.setAttribute('cx', xPosition(a));
     point.setAttribute('cy', yPosition(value));
-    guide.setAttribute('d', `M ${xPosition(z)} ${yPosition(0)} V ${yPosition(value)} H 60`);
+    guide.setAttribute('d', `M ${xPosition(a)} ${yPosition(0)} V ${yPosition(value)} H 60`);
     const slopeText = slope === null ? 'undefined at zero' : format(slope, 4);
     readout.textContent = `${activation.name} · z = ${format(a, 1)} · σ(z) = ${format(value, 4)} · slope = ${slopeText}`;
     title.textContent = `${activation.name}: activation σ(z)`;
     description.textContent = `${activation.name} on input axis minus four to four. Selected pre-activation ${format(a, 1)}, output ${format(value, 4)}, derivative ${slopeText}.`;
-    input.setAttribute('aria-valuetext', `${format(z, 1)}; output ${format(value, 4)}`);
+    input.setAttribute('aria-valuetext', `${format(a, 1)}; output ${format(value, 4)}`);
   }
 
   select.addEventListener('change', update);

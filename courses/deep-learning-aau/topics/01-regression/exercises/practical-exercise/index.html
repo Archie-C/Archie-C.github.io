@@ -1003,14 +1003,14 @@ json.dumps(preds)
     url.searchParams.set("browser_id", getBrowserId());
     url.searchParams.set("limit", String(limit));
 
-    const res = await fetch(url);
-    if (!res.ok) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Leaderboard unavailable');
+      const data = await res.json();
+      renderLeaderboard(data.leaderboard || [], data.current_user_best || null);
+    } catch {
       leaderboardBody.innerHTML = `<tr><td colspan="4">Could not load leaderboard.</td></tr>`;
-      return;
     }
-
-    const data = await res.json();
-    renderLeaderboard(data.leaderboard || [], data.current_user_best || null);
   }
 
   function relativeTime(isoString) {
