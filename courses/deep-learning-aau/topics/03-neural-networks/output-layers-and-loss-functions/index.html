@@ -17,7 +17,11 @@
 <meta name="twitter:image" content="https://archie-c.github.io/design_system/social/03.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Outputs and loss functions","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/03-neural-networks/output-layers-and-loss-functions/","description":"Match neural-network output layers and loss functions to regression, binary, multiclass, and multilabel prediction tasks, with stable calculations from logits."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Neural networks","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/03-neural-networks/"},{"@type":"ListItem","position":4,"name":"Outputs and loss functions","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/03-neural-networks/output-layers-and-loss-functions/"}]}]}</script>
 <link rel="icon" href="/design_system/assets/favicon.svg">
-<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" href="/design_system/fonts/local.css" as="style">
 <link rel="stylesheet" href="/design_system/colors_and_type.css">
 <link rel="stylesheet" href="/design_system/accessibility.css">
 <link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
@@ -42,7 +46,7 @@
 <div class="frame">
   <!-- site:header -->
 <div class="topbar">
-<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<a href="/" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
 <span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/03-neural-networks/">Neural networks</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Outputs and loss functions</span></span>
 <nav class="topbar-links" aria-label="Course navigation">
 <a href="/courses/deep-learning-aau/">syllabus</a>
@@ -59,12 +63,11 @@
 
   <div class="lecture">
     <aside>
-      <span class="h">course</span>
-      Deep Learning &middot; Winter 2026
-      <span class="h">topic</span>
-      <div class="nav-group">03 &middot; neural networks</div>
-      <!-- site:lessons -->
-<div class="desktop-list"><nav class="nav-list" aria-label="Neural networks sections">
+<!-- site:lessons -->
+<div class="desktop-list"><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">03 · neural networks</div><nav class="nav-list" aria-label="Neural networks sections">
 <a href="/courses/deep-learning-aau/topics/03-neural-networks/introduction-to-learning-features/">3.1 · Introduction to learning features</a>
 <a href="/courses/deep-learning-aau/topics/03-neural-networks/neural-networks/">3.2 · Neural networks</a>
 <a href="/courses/deep-learning-aau/topics/03-neural-networks/activation-functions/">3.3 · Activation functions</a>
@@ -75,7 +78,10 @@
 <a href="/courses/deep-learning-aau/topics/03-neural-networks/exercises/">3.8 · Exercises</a>
 <a href="/courses/deep-learning-aau/topics/03-neural-networks/exercises/practical-exercise/">Rocket control</a>
 </nav></div>
-<details class="mobile-list"><summary>3.5 · Outputs and loss functions</summary><nav class="nav-list" aria-label="Neural networks sections">
+<details class="mobile-list"><summary>3.5 · Outputs and loss functions</summary><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">03 · neural networks</div><nav class="nav-list" aria-label="Neural networks sections">
 <a href="/courses/deep-learning-aau/topics/03-neural-networks/introduction-to-learning-features/">3.1 · Introduction to learning features</a>
 <a href="/courses/deep-learning-aau/topics/03-neural-networks/neural-networks/">3.2 · Neural networks</a>
 <a href="/courses/deep-learning-aau/topics/03-neural-networks/activation-functions/">3.3 · Activation functions</a>
@@ -90,11 +96,9 @@
     </aside>
 
     <article>
-      <div class="crumb">
-        <a href="../../../">syllabus</a><span class="sep">&rsaquo;</span>
-        <a href="../">topic 03</a><span class="sep">&rsaquo;</span>
-        subtopic 3.5
-      </div>
+      <!-- site:position -->
+<div class="crumb"><a href="/courses/deep-learning-aau/">syllabus</a><span class="sep">›</span><a href="/courses/deep-learning-aau/topics/03-neural-networks/">topic 03</a><span class="sep">›</span>subtopic 3.5</div>
+<!-- /site:position -->
       <h1 id="page-title" tabindex="-1">Outputs and loss functions.</h1>
       <p class="standfirst">The output of a neural network needs to suit the task. Here we look at how to make predictions and measure their errors using the regression and classification losses we already know.</p>
 

@@ -17,7 +17,9 @@
 <meta name="twitter:image" content="https://archie-c.github.io/design_system/social/home.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Machine Learning Researcher & Educator","url":"https://archie-c.github.io/","description":"Archie Carpenter is a researcher and teacher at the University of Klagenfurt, working on healthcare recommender systems and electronic health records."},{"@type":"WebSite","url":"https://archie-c.github.io/","name":"Archie Carpenter"},{"@type":"Person","name":"Archie Carpenter","url":"https://archie-c.github.io/","affiliation":{"@type":"Organization","name":"University of Klagenfurt"}}]}</script>
 <link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/local.css" as="style">
 <link rel="stylesheet" href="/design_system/colors_and_type.css">
 <link rel="stylesheet" href="/design_system/site-layout.css">
 <link rel="stylesheet" href="/design_system/accessibility.css">
@@ -89,7 +91,7 @@
       margin-bottom: 16px;
     }
 
-    .section-head h3 {
+    .section-head h2 {
       font-size: 17px;
       font-weight: 500;
       letter-spacing: -0.005em;
@@ -153,7 +155,7 @@
     .sec-label {
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--fg-4);
+      color: var(--fg-3);
       letter-spacing: 0.03em;
     }
 
@@ -172,7 +174,7 @@
       border-top: 1px solid var(--rule);
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--fg-4);
+      color: var(--fg-3);
       display: flex;
       justify-content: space-between;
       gap: 16px;
@@ -219,7 +221,7 @@
 <a class="skip-site" href="#page-title">Skip to content</a>
 <div class="page">
   <aside class="rail">
-    <a href="./" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+    <a href="./" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
     <!-- site:rail -->
 <nav aria-label="Main navigation">
 <a href="/" class="active" aria-current="page">home</a>
@@ -249,12 +251,12 @@
     </p>
 
     <div class="section-head">
-      <h3>Research</h3>
+      <h2>Research</h2>
       <a href="./research/">all papers &rarr;</a>
     </div>
     <div class="papers">
       <div class="item">
-        <h4 class="paper-title">Personalised Drug Recommender Systems based on Electronic Health Records: Reproducibility and External Validity</h4>
+        <h3 class="paper-title">Personalised Drug Recommender Systems based on Electronic Health Records: Reproducibility and External Validity</h3>
         <div class="paper-meta">
           <span class="venue">RecSys &middot; 2026</span>
           <span>Evaluating robustness and reproducibility of existing approaches on real EHR data.</span>
@@ -265,7 +267,7 @@
     <hr class="rule"/>
 
     <div class="section-head">
-      <h3>On this site</h3>
+      <h2>On this site</h2>
     </div>
     <div class="sections-list">
       <div class="item">

@@ -13,7 +13,11 @@
 <meta name="twitter:image" content="https://archie-c.github.io/design_system/social/05.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Why do we need backpropagation","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/why-backpropagation/","description":"Why efficient gradient calculation is needed to train a neural network."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Backpropagation","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/"},{"@type":"ListItem","position":4,"name":"Why do we need backpropagation","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/why-backpropagation/"}]}]}</script>
 <link rel="icon" href="/design_system/assets/favicon.svg">
-<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" href="/design_system/fonts/local.css" as="style">
 <link rel="stylesheet" href="/design_system/colors_and_type.css">
 <link rel="stylesheet" href="/design_system/accessibility.css">
 <link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
@@ -21,7 +25,7 @@
 <!-- /site:head --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] })"></script><link rel="stylesheet" href="../../../styles/notes.css"><link rel="stylesheet" href="../notes-visuals.css"></head><body>
 <a class="skip-site" href="#page-title">Skip to content</a><div class="frame"><!-- site:header -->
 <div class="topbar">
-<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<a href="/" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
 <span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/05-backpropagation/">Backpropagation</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Why do we need backpropagation</span></span>
 <nav class="topbar-links" aria-label="Course navigation">
 <a href="/courses/deep-learning-aau/">syllabus</a>
@@ -34,8 +38,12 @@
 <input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
 <p role="status"></p><ol></ol>
 </dialog>
-<!-- /site:header --><div class="lecture"><aside><span class="h">course</span>Deep Learning &middot; Winter 2026<span class="h">topic</span><div class="nav-group">05 &middot; backpropagation</div><!-- site:lessons -->
-<div class="desktop-list"><nav class="nav-list" aria-label="Backpropagation sections">
+<!-- /site:header --><div class="lecture"><aside>
+<!-- site:lessons -->
+<div class="desktop-list"><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">05 · backpropagation</div><nav class="nav-list" aria-label="Backpropagation sections">
 <a href="/courses/deep-learning-aau/topics/05-backpropagation/why-backpropagation/" class="current" aria-current="page">5.1 · Why do we need backpropagation</a>
 <a href="/courses/deep-learning-aau/topics/05-backpropagation/chain-rule-and-local-gradients/">5.2 · The chain rule and local gradients</a>
 <a href="/courses/deep-learning-aau/topics/05-backpropagation/backpropagation-through-multiple-layers/">5.3 · Backpropagation through multiple layers</a>
@@ -44,7 +52,10 @@
 <a href="/courses/deep-learning-aau/topics/05-backpropagation/automatic-differentiation/">5.6 · Automatic differentiation</a>
 <a href="/courses/deep-learning-aau/topics/05-backpropagation/jacobians-hessians-and-higher-order-derivatives/">5.7 · Jacobians, Hessians, and higher-order derivatives</a>
 </nav></div>
-<details class="mobile-list"><summary>5.1 · Why do we need backpropagation</summary><nav class="nav-list" aria-label="Backpropagation sections">
+<details class="mobile-list"><summary>5.1 · Why do we need backpropagation</summary><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">05 · backpropagation</div><nav class="nav-list" aria-label="Backpropagation sections">
 <a href="/courses/deep-learning-aau/topics/05-backpropagation/why-backpropagation/" class="current" aria-current="page">5.1 · Why do we need backpropagation</a>
 <a href="/courses/deep-learning-aau/topics/05-backpropagation/chain-rule-and-local-gradients/">5.2 · The chain rule and local gradients</a>
 <a href="/courses/deep-learning-aau/topics/05-backpropagation/backpropagation-through-multiple-layers/">5.3 · Backpropagation through multiple layers</a>
@@ -53,7 +64,9 @@
 <a href="/courses/deep-learning-aau/topics/05-backpropagation/automatic-differentiation/">5.6 · Automatic differentiation</a>
 <a href="/courses/deep-learning-aau/topics/05-backpropagation/jacobians-hessians-and-higher-order-derivatives/">5.7 · Jacobians, Hessians, and higher-order derivatives</a>
 </nav></details>
-<!-- /site:lessons --><span class="h">on this page</span><nav class="nav-list" aria-label="On this page"><a href="#training">predictions, gradients and updates</a><a href="#directions">two directions of computation</a></nav></aside><article><div class="crumb"><a href="../../../">syllabus</a><span class="sep">&rsaquo;</span><a href="../">topic 05</a><span class="sep">&rsaquo;</span>subtopic 5.1</div><h1 id="page-title" tabindex="-1">Why do we need backpropagation.</h1><p class="standfirst">Why efficient gradient calculation is needed to train a neural network.</p><div class="body"><h2>What this note covers</h2><ul><li>Predictions, gradients and updates</li><li>Two directions of computation</li></ul>
+<!-- /site:lessons --><span class="h">on this page</span><nav class="nav-list" aria-label="On this page"><a href="#training">predictions, gradients and updates</a><a href="#directions">two directions of computation</a></nav></aside><article><!-- site:position -->
+<div class="crumb"><a href="/courses/deep-learning-aau/">syllabus</a><span class="sep">›</span><a href="/courses/deep-learning-aau/topics/05-backpropagation/">topic 05</a><span class="sep">›</span>subtopic 5.1</div>
+<!-- /site:position --><h1 id="page-title" tabindex="-1">Why do we need backpropagation.</h1><p class="standfirst">Why efficient gradient calculation is needed to train a neural network.</p><div class="body"><h2>What this note covers</h2><ul><li>Predictions, gradients and updates</li><li>Two directions of computation</li></ul>
 <h2 id="training">Predictions, gradients and updates</h2>
 <p>In the <a href="../../03-neural-networks/neural-networks/">neural networks notes</a>, we evaluated a network by passing an input through a sequence of layers. To train it, we also need to know how its loss changes when each parameter changes. Write the mean loss on fixed training data as $L(\boldsymbol{\theta})$, where $\boldsymbol{\theta}$ collects all weights and biases. If there are $P$ parameters, the gradient contains one partial derivative for each parameter:</p>
 <div class="equation">$$\nabla_{\boldsymbol{\theta}} L(\boldsymbol{\theta})=\left(\frac{\partial L}{\partial \theta_1},\ldots,\frac{\partial L}{\partial \theta_P}\right)^\top.$$</div>

@@ -51,6 +51,7 @@
     }
   ],
   "course": {
+    "term": "Winter 2026",
     "url": "/courses/deep-learning-aau/",
     "title": "Machine Learning & Deep Learning",
     "description": "Open notes and practice materials for the Deep Learning course at AAU, with topics in regression, classification, and neural networks.",

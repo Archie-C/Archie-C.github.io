@@ -23,6 +23,7 @@ export function indexPage(p, doc) {
         "h1",
       ].includes(tag) ||
       has(n, "crumb") ||
+      has(n, "skip-site") ||
       has(n, "endbar") ||
       has(n, "topbar") ||
       has(n, "course-topbar")

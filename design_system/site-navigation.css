@@ -1,4 +1,6 @@
 /* Main-site rail: shared interaction and compact small-screen layout. */
+.page .pagefoot { color: var(--fg-3); }
+.page .pagefoot a { text-decoration: underline; text-underline-offset: 3px; }
 .rail nav a:focus-visible, .rail .mark:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

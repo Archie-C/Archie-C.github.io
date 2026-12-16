@@ -149,13 +149,11 @@ body .katex-display,
   .mobile-list nav a {
     padding-block: 8px;
   }
-  .lecture aside:has(.mobile-list) {
-    font-size: 0;
+  .lecture .mobile-list[open] {
+    padding: 0 12px 12px;
   }
-  .lecture
-    aside:has(.mobile-list)
-    > :is(.h:first-child, .nav-group, .h:has(+ .nav-group)) {
-    display: none;
+  .lecture .mobile-list[open] summary {
+    margin: 0 -12px 12px;
   }
   .lecture article .crumb {
     display: none;

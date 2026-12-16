@@ -17,7 +17,11 @@
 <meta name="twitter:image" content="https://archie-c.github.io/design_system/social/04.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Batch, stochastic and mini-batch gradient descent","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/batch-stochastic-and-mini-batch-gradient-descent/","description":"How the examples used in each update affect gradient descent."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Gradient descent","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/"},{"@type":"ListItem","position":4,"name":"Batch, stochastic and mini-batch gradient descent","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/batch-stochastic-and-mini-batch-gradient-descent/"}]}]}</script>
 <link rel="icon" href="/design_system/assets/favicon.svg">
-<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" href="/design_system/fonts/local.css" as="style">
 <link rel="stylesheet" href="/design_system/colors_and_type.css">
 <link rel="stylesheet" href="/design_system/accessibility.css">
 <link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
@@ -60,7 +64,7 @@
     <div class="frame">
       <!-- site:header -->
 <div class="topbar">
-<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<a href="/" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
 <span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/04-gradient-descent/">Gradient descent</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Batch, stochastic and mini-batch gradient descent</span></span>
 <nav class="topbar-links" aria-label="Course navigation">
 <a href="/courses/deep-learning-aau/">syllabus</a>
@@ -76,13 +80,11 @@
 <!-- /site:header -->
       <div class="lecture">
         <aside>
-          <span class="h">course</span>Deep Learning &middot; Winter 2026<span
-            class="h"
-            >topic</span
-          >
-          <div class="nav-group">04 &middot; gradient descent</div>
-          <!-- site:lessons -->
-<div class="desktop-list"><nav class="nav-list" aria-label="Gradient descent sections">
+<!-- site:lessons -->
+<div class="desktop-list"><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">04 · gradient descent</div><nav class="nav-list" aria-label="Gradient descent sections">
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/">4.1 · Error surfaces and gradient descent</a>
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-stochastic-and-mini-batch-gradient-descent/" class="current" aria-current="page">4.2 · Batch, stochastic and mini-batch gradient descent</a>
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/convergence-learning-rates-and-momentum/">4.3 · Convergence, learning rates and momentum</a>
@@ -90,7 +92,10 @@
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/parameter-initialization-and-data-normalization/">4.5 · Parameter initialisation and data normalisation</a>
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-normalization-and-layer-normalization/">4.6 · Batch normalisation and layer normalisation</a>
 </nav></div>
-<details class="mobile-list"><summary>4.2 · Batch, stochastic and mini-batch gradient descent</summary><nav class="nav-list" aria-label="Gradient descent sections">
+<details class="mobile-list"><summary>4.2 · Batch, stochastic and mini-batch gradient descent</summary><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">04 · gradient descent</div><nav class="nav-list" aria-label="Gradient descent sections">
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/">4.1 · Error surfaces and gradient descent</a>
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-stochastic-and-mini-batch-gradient-descent/" class="current" aria-current="page">4.2 · Batch, stochastic and mini-batch gradient descent</a>
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/convergence-learning-rates-and-momentum/">4.3 · Convergence, learning rates and momentum</a>
@@ -111,11 +116,9 @@
           </nav>
         </aside>
         <article>
-          <div class="crumb">
-            <a href="../../../">syllabus</a><span class="sep">&rsaquo;</span
-            ><a href="../">topic 04</a><span class="sep">&rsaquo;</span>subtopic
-            4.2
-          </div>
+          <!-- site:position -->
+<div class="crumb"><a href="/courses/deep-learning-aau/">syllabus</a><span class="sep">›</span><a href="/courses/deep-learning-aau/topics/04-gradient-descent/">topic 04</a><span class="sep">›</span>subtopic 4.2</div>
+<!-- /site:position -->
           <h1 id="page-title" tabindex="-1">Batch, stochastic and mini-batch gradient descent.</h1>
           <p class="standfirst">
             How much of the training data do we need to calculate each update?

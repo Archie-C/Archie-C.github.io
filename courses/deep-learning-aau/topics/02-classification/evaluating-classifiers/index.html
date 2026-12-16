@@ -17,7 +17,11 @@
 <meta name="twitter:image" content="https://archie-c.github.io/design_system/social/02.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Evaluating classifiers","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/","description":"Evaluate classifiers with the confusion matrix, accuracy, precision, recall, F1, and decision thresholds."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Classification","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/"},{"@type":"ListItem","position":4,"name":"Evaluating classifiers","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/02-classification/evaluating-classifiers/"}]}]}</script>
 <link rel="icon" href="/design_system/assets/favicon.svg">
-<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" href="/design_system/fonts/local.css" as="style">
 <link rel="stylesheet" href="/design_system/colors_and_type.css">
 <link rel="stylesheet" href="/design_system/accessibility.css">
 <link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
@@ -58,7 +62,7 @@
 <div class="frame">
   <!-- site:header -->
 <div class="topbar">
-<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<a href="/" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
 <span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/02-classification/">Classification</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Evaluating classifiers</span></span>
 <nav class="topbar-links" aria-label="Course navigation">
 <a href="/courses/deep-learning-aau/">syllabus</a>
@@ -74,10 +78,11 @@
 <!-- /site:header -->
   <div class="lecture">
     <aside>
-      <span class="h">course</span>Deep Learning &middot; Winter 2026
-      <span class="h">topic</span><div class="nav-group">02 &middot; classification</div>
-      <!-- site:lessons -->
-<div class="desktop-list"><nav class="nav-list" aria-label="Classification sections">
+<!-- site:lessons -->
+<div class="desktop-list"><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">02 · classification</div><nav class="nav-list" aria-label="Classification sections">
 <a href="/courses/deep-learning-aau/topics/02-classification/linear-classifiers-and-decision-boundaries/">2.1 · Linear classifiers and decision boundaries</a>
 <a href="/courses/deep-learning-aau/topics/02-classification/logistic-regression/">2.2 · Logistic regression</a>
 <a href="/courses/deep-learning-aau/topics/02-classification/maximum-likelihood-and-binary-cross-entropy/">2.3 · Maximum likelihood and binary cross-entropy</a>
@@ -87,7 +92,10 @@
 <a href="/courses/deep-learning-aau/topics/02-classification/exercises/">2.7 · Exercises</a>
 <a href="/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/">Rocket control</a>
 </nav></div>
-<details class="mobile-list"><summary>2.6 · Evaluating classifiers</summary><nav class="nav-list" aria-label="Classification sections">
+<details class="mobile-list"><summary>2.6 · Evaluating classifiers</summary><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">02 · classification</div><nav class="nav-list" aria-label="Classification sections">
 <a href="/courses/deep-learning-aau/topics/02-classification/linear-classifiers-and-decision-boundaries/">2.1 · Linear classifiers and decision boundaries</a>
 <a href="/courses/deep-learning-aau/topics/02-classification/logistic-regression/">2.2 · Logistic regression</a>
 <a href="/courses/deep-learning-aau/topics/02-classification/maximum-likelihood-and-binary-cross-entropy/">2.3 · Maximum likelihood and binary cross-entropy</a>
@@ -100,7 +108,9 @@
 <!-- /site:lessons -->
     </aside>
     <article>
-      <div class="crumb"><a href="../../../">syllabus</a><span class="sep">&rsaquo;</span><a href="../">topic 02</a><span class="sep">&rsaquo;</span>subtopic 2.6</div>
+      <!-- site:position -->
+<div class="crumb"><a href="/courses/deep-learning-aau/">syllabus</a><span class="sep">›</span><a href="/courses/deep-learning-aau/topics/02-classification/">topic 02</a><span class="sep">›</span>subtopic 2.6</div>
+<!-- /site:position -->
       <h1 id="page-title" tabindex="-1">Evaluating Classifiers.</h1>
       <p class="standfirst">A classifier gives us predictions. Now we need a way to see what it gets right, and what it misses.</p>
       <div class="body">

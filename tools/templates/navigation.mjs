@@ -30,7 +30,7 @@ export function header(p) {
     `<span aria-current="page">${esc(p === course ? "Deep Learning" : p.short || p.title)}</span>`,
   );
   return `<div class="${rocket ? "course-" : ""}topbar">
-<a href="/" class="${rocket ? "course-" : ""}mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<a href="/" class="${rocket ? "course-" : ""}mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
 <span class="${rocket ? "course-" : ""}crumb" role="navigation" aria-label="Breadcrumb">${path.join('<span class="sep" aria-hidden="true"> › </span>')}</span>
 <nav class="${rocket ? "course-links" : "topbar-links"}" aria-label="Course navigation">
 ${link(course, "syllabus", current(p, course, "active"))}
@@ -46,11 +46,21 @@ ${link(course, "syllabus", current(p, course, "active"))}
 }
 export function lessons(p) {
   const t = p.topic;
+  const context = t.lessons.includes(p)
+    ? `<span class="h">course</span>
+Deep Learning · ${esc(course.term)}
+<span class="h">topic</span>
+<div class="nav-group">${t.number} · ${esc(t.title.toLowerCase())}</div>`
+    : "";
   const list = `<nav class="${p.short === "Rocket control" ? "course-" : ""}nav-list" aria-label="${esc(t.title)} sections">
 ${[...t.lessons, ...t.resources].map((l) => link(l, numbered(l), current(p, l))).join("\n")}
 </nav>`;
-  return `<div class="desktop-list">${list}</div>
-<details class="mobile-list"><summary>${esc(numbered(p))}</summary>${list}</details>`;
+  return `<div class="desktop-list">${context}${list}</div>
+<details class="mobile-list"><summary>${esc(numbered(p))}</summary>${context}${list}</details>`;
+}
+export function position(p) {
+  const separator = '<span class="sep">›</span>';
+  return `<div class="crumb">${link(course, "syllabus")}${separator}${link(p.topic, "topic " + p.topic.number)}${separator}${p.status === "extra" ? "extra note" : "subtopic " + p.number}</div>`;
 }
 export function sequence(p) {
   const t = p.topic,

@@ -84,9 +84,23 @@ export function head(p, html) {
   const css = (path) => tags.push(`<link rel="stylesheet" href="${path}.css">`);
   if (app) css("assets/colors_and_type");
   else {
-    tags.push(
-      '<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
-    );
+    const fonts = ["jetbrains-mono-latin-wght-normal"];
+    if (p.topic?.lessons.includes(p)) {
+      fonts.push(
+        "source-serif-4-latin-standard-italic",
+        "source-serif-4-latin-standard-normal",
+      );
+    } else fonts.push("inter-latin-wght-normal");
+    for (const font of fonts)
+      tags.push(
+        `<link rel="preload" href="/design_system/fonts/${font}.woff2" as="font" type="font/woff2" crossorigin>`,
+      );
+    if (html.includes("cdn.jsdelivr.net/npm/katex@"))
+      tags.push('<link rel="preconnect" href="https://cdn.jsdelivr.net">');
+    if (p.name !== "cv")
+      tags.push(
+        '<link rel="preload" href="/design_system/fonts/local.css" as="style">',
+      );
     css(
       "/design_system/" + (p.name === "cv" ? "fonts/local" : "colors_and_type"),
     );

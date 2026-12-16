@@ -14,7 +14,11 @@
 <meta name="twitter:image" content="https://archie-c.github.io/design_system/social/04.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Adaptive optimisation","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/adaptive-optimization/","description":"AdaGrad, RMSProp and Adam, from gradient statistics to parameter updates."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Gradient descent","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/"},{"@type":"ListItem","position":4,"name":"Adaptive optimisation","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/adaptive-optimization/"}]}]}</script>
 <link rel="icon" href="/design_system/assets/favicon.svg">
-<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" href="/design_system/fonts/local.css" as="style">
 <link rel="stylesheet" href="/design_system/colors_and_type.css">
 <link rel="stylesheet" href="/design_system/accessibility.css">
 <link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
@@ -24,7 +28,7 @@
 <body>
 <a class="skip-site" href="#page-title">Skip to content</a><div class="frame"><!-- site:header -->
 <div class="topbar">
-<a href="/" class="mark" aria-label="Archie Carpenter home">a<span class="dot">.</span>c</a>
+<a href="/" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
 <span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/04-gradient-descent/">Gradient descent</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Adaptive optimisation</span></span>
 <nav class="topbar-links" aria-label="Course navigation">
 <a href="/courses/deep-learning-aau/">syllabus</a>
@@ -38,8 +42,12 @@
 <p role="status"></p><ol></ol>
 </dialog>
 <!-- /site:header -->
-<div class="lecture"><aside><span class="h">course</span>Deep Learning &middot; Winter 2026<span class="h">topic</span><div class="nav-group">04 &middot; gradient descent</div><!-- site:lessons -->
-<div class="desktop-list"><nav class="nav-list" aria-label="Gradient descent sections">
+<div class="lecture"><aside>
+<!-- site:lessons -->
+<div class="desktop-list"><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">04 · gradient descent</div><nav class="nav-list" aria-label="Gradient descent sections">
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/">4.1 · Error surfaces and gradient descent</a>
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-stochastic-and-mini-batch-gradient-descent/">4.2 · Batch, stochastic and mini-batch gradient descent</a>
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/convergence-learning-rates-and-momentum/">4.3 · Convergence, learning rates and momentum</a>
@@ -47,7 +55,10 @@
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/parameter-initialization-and-data-normalization/">4.5 · Parameter initialisation and data normalisation</a>
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-normalization-and-layer-normalization/">4.6 · Batch normalisation and layer normalisation</a>
 </nav></div>
-<details class="mobile-list"><summary>4.4 · Adaptive optimisation</summary><nav class="nav-list" aria-label="Gradient descent sections">
+<details class="mobile-list"><summary>4.4 · Adaptive optimisation</summary><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">04 · gradient descent</div><nav class="nav-list" aria-label="Gradient descent sections">
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/error-surfaces-and-gradient-descent/">4.1 · Error surfaces and gradient descent</a>
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-stochastic-and-mini-batch-gradient-descent/">4.2 · Batch, stochastic and mini-batch gradient descent</a>
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/convergence-learning-rates-and-momentum/">4.3 · Convergence, learning rates and momentum</a>
@@ -56,7 +67,9 @@
 <a href="/courses/deep-learning-aau/topics/04-gradient-descent/batch-normalization-and-layer-normalization/">4.6 · Batch normalisation and layer normalisation</a>
 </nav></details>
 <!-- /site:lessons --><span class="h">on this page</span><nav class="nav-list" aria-label="On this page"><a href="#motivation">motivation</a><a href="#adagrad">AdaGrad</a><a href="#rmsprop">RMSProp</a><a href="#adam">Adam</a><a href="#bias">bias correction</a><a href="#algorithm">the Adam algorithm</a><a href="#comparison">comparing optimisers</a><a href="#practice">practical considerations</a></nav></aside>
-<article><div class="crumb"><a href="../../../">syllabus</a><span class="sep">›</span><a href="../">topic 04</a><span class="sep">›</span>subtopic 4.4</div><h1 id="page-title" tabindex="-1">Adaptive optimisation.</h1><p class="standfirst">Can previous gradients help us adjust the scale of updates for individual parameters?</p><div class="body">
+<article><!-- site:position -->
+<div class="crumb"><a href="/courses/deep-learning-aau/">syllabus</a><span class="sep">›</span><a href="/courses/deep-learning-aau/topics/04-gradient-descent/">topic 04</a><span class="sep">›</span>subtopic 4.4</div>
+<!-- /site:position --><h1 id="page-title" tabindex="-1">Adaptive optimisation.</h1><p class="standfirst">Can previous gradients help us adjust the scale of updates for individual parameters?</p><div class="body">
 <h2>What this note covers</h2><ul><li>Coordinate-wise scaling and AdaGrad</li><li>Moving averages in RMSProp and Adam</li><li>Bias correction and the complete Adam update</li><li>Comparing optimiser behaviour and practical trade-offs</li></ul>
 <h2 id="motivation">Why adapt the update?</h2><p>In the previous note, different curvatures imposed conflicting requirements on a single learning rate. Ordinary gradient descent uses $\boldsymbol{\theta}_{t+1}=\boldsymbol{\theta}_t-\eta\nabla L(\boldsymbol{\theta}_t)$. Gradient components can have different magnitudes, but every component is multiplied by the same $\eta$.</p><p>Consider the exact quadratic</p><p>$$L(w_1,w_2)=\tfrac12(100w_1^2+w_2^2),\qquad \nabla L=\begin{pmatrix}100w_1\\w_2\end{pmatrix},\qquad \mathbf H=\begin{pmatrix}100&amp;0\\0&amp;1\end{pmatrix}.$$</p><p>The steep direction has curvature 100 and the shallow direction curvature 1. As in the previous note, convergence from arbitrary starting points requires $0&lt;\eta&lt;2/100$. Yet in the shallow direction the error is multiplied by $1-\eta$ each step: even a rate close to the upper bound leaves more than 98% of that error after one step. A rate small enough for the steep direction can therefore make slow progress along the valley.</p><p>What if each coordinate had its own scale? We could write $w_{i,t+1}=w_{i,t}-\eta_{i,t}\partial L/\partial w_i$. Adaptive methods use previous gradients to adjust such scales during training. They generally do not calculate the Hessian or discover an optimal rate: gradient statistics provide practical heuristics. Scaling coordinates separately is especially natural for an axis-aligned bowl; when curvature directions are rotated, it does not capture all interactions between parameters.</p>
 <figure class="chart-card"><div class="eyebrow">01 &middot; coordinate scaling</div><h3>Different scales in a quadratic valley</h3><svg class="chart" id="scaling" viewBox="0 0 680 300" role="img" aria-label="Ordinary and coordinate-scaled gradient descent trajectories"></svg><div class="controls"><label>Scale for w₁ <output id="scale1-out"></output><input id="scale1" type="range" min="0" max="0.02" step="0.001" value="0.01"/></label><label>Scale for w₂ <output id="scale2-out"></output><input id="scale2" type="range" min="0" max="0.5" step="0.01" value="0.2"/></label><label>Iterations <output id="scale-steps-out"></output><input id="scale-steps" type="range" min="0" max="30" value="10"/></label></div><p class="readout" id="scaling-readout"></p><figcaption class="chart-caption"><span class="label">fig 1</span> Both paths start at $(1,1)$. Ordinary gradient descent uses $\eta=0.01$; the second path uses the two selected fixed scales. This is a conceptual demonstration, not RMSProp or Adam.</figcaption></figure>
