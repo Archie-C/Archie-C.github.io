@@ -2,7 +2,7 @@
 """Export completed decks as HTML with local styles, scripts, and chart data.
 
 Run from any directory: python3 slides/export-standalone.py
-The existing CDN libraries and web fonts still require an internet connection.
+The existing CDN libraries still require an internet connection.
 """
 from __future__ import annotations
 
@@ -24,6 +24,12 @@ def is_remote(url: str) -> bool:
 
 
 def inline_css(path: Path) -> str:
+    if path.name == 'local.css':
+        def inline_font(match: re.Match) -> str:
+            data = base64.b64encode((path.parent / match[1]).read_bytes()).decode('ascii')
+            return 'url(data:font/woff2;base64,' + data + ')'
+        return re.sub(r'url\(([^)]+\.woff2)\)', inline_font, path.read_text(encoding='utf-8'))
+
     def replace_import(match: re.Match) -> str:
         url = match.group(1)
         if is_remote(url):
@@ -33,12 +39,12 @@ def inline_css(path: Path) -> str:
     return re.sub(
         r'@import\s+url\([\'"]([^\'"]+)[\'"]\)\s*;',
         replace_import,
-        path.read_text(),
+        path.read_text(encoding='utf-8'),
     )
 
 
 def export(site_url: str) -> str:
-    html = DECK.read_text()
+    html = DECK.read_text(encoding='utf-8')
 
     def replace_link(match: re.Match) -> str:
         tag, rel, href = match.group(), match.group(1), match.group(2)
@@ -60,7 +66,7 @@ def export(site_url: str) -> str:
         if is_remote(src):
             scripts.append(f'<script src="{src}"></script>')
         else:
-            code = (DECK.parent / src).read_text()
+            code = (DECK.parent / src).read_text(encoding='utf-8')
             code = re.sub(r'</script', r'<\/script', code, flags=re.I)
             scripts.append('<script>\n' + code + '\n</script>')
         return ''
@@ -68,7 +74,7 @@ def export(site_url: str) -> str:
     # Blocking scripts at the end of the body retain the source's defer order.
     html = re.sub(r'^[ \t]*<script defer src="([^"]+)"></script>[ \t]*\n?', replace_script, html, flags=re.M)
     data_path = DECK.parent / 'assets/regression-walkthrough.json'
-    data = json.dumps(json.loads(data_path.read_text()), separators=(',', ':'), ensure_ascii=False)
+    data = json.dumps(json.loads(data_path.read_text(encoding='utf-8')), separators=(',', ':'), ensure_ascii=False)
     data = data.replace('<', '\\u003c')
     embedded = '<script type="application/json" id="regression-walkthrough-data">' + data + '</script>'
     html = html.replace('</body>', embedded + '\n' + '\n'.join(scripts) + '\n</body>')
@@ -110,12 +116,12 @@ def main() -> None:
         parser.error('--site-url must be an absolute HTTP or HTTPS URL')
     html = export(site_url)
     if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text() != html:
+        if not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8') != html:
             parser.exit(1, 'Standalone slides are out of date; run python3 slides/export-standalone.py\n')
         print('Standalone slides are up to date.')
     else:
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        OUTPUT.write_text(html)
+        OUTPUT.write_text(html, encoding='utf-8')
         print(f'Exported {OUTPUT.relative_to(ROOT)} ({OUTPUT.stat().st_size:,} bytes).')
 
 

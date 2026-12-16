@@ -2,18 +2,15 @@
    Archie Carpenter — Design Tokens
    ============================================================
    Order:
-     1. Font face loading (Google Fonts CDN)
+     1. Font face loading (local WOFF2)
      2. Base tokens — three palettes (Paper / Slate / Mono)
      3. Semantic tokens — derived from the active palette
      4. Type, spacing, radius, shadow, motion
      5. Element defaults — :root resets, h1/h2/h3/p/code/etc.
    ============================================================ */
 
-/* 1. Fonts ----------------------------------------------------
-   Loaded via Google Fonts CDN. To self-host, replace this with
-   @font-face declarations pointing at fonts/<file>.woff2.
-   ------------------------------------------------------------ */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap');
+/* 1. Local variable fonts */
+@import url('./fonts/local.css');
 
 /* 2. Palette --------------------------------------------------
    Each palette defines its own `--p-*` variables. The active
