@@ -123,3 +123,4 @@ htmlcov/
 /.private/
 /classification_exercise_temp/test_landings.csv
 *textbooks/
+/node_modules/
