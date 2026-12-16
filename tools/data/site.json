@@ -220,6 +220,13 @@
             "title": "Classification practical exercise — Rocket control",
             "short": "Rocket control",
             "description": "Train a classifier in Python to guide a simulated rocket to a safe landing. Explore the training data, test your controller and review flight replays."
+          },
+          {
+            "url": "/slides/presentation-02/",
+            "title": "Classification exercise slides",
+            "description": "Explore worked classification answers, regularisation, rocket controller training and replay results in the interactive exercise slides.",
+            "short": "Exercise slides",
+            "deck": true
           }
         ],
         "analytics": true

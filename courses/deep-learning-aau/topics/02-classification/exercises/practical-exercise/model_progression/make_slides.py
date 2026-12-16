@@ -121,8 +121,10 @@ def main():
     html = '''<!DOCTYPE html>
 <html lang="en" data-palette="paper"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- site:head -->
 <title>Classification exercise slides | Deep Learning</title>
 <link rel="icon" href="../../design_system/assets/favicon.svg"/>
+<!-- /site:head -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reset.css"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css"/>
 <link rel="stylesheet" href="../shared/theme.css"/>

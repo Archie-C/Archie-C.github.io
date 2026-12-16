@@ -36,9 +36,14 @@ for (const p of entries) {
   );
   if (
     !seen.has("head") ||
-    (isCourse(p) && !seen.has("header")) ||
+    (isCourse(p) && !p.deck && !seen.has("header")) ||
+    (p.lessons && !seen.has("outline")) ||
+    (p === course && !seen.has("topics")) ||
+    (p.name &&
+      p.url !== "/a-level/" &&
+      (!seen.has("rail") || !seen.has("footer"))) ||
     (p.topic?.lessons.includes(p) &&
-      (!seen.has("lessons") || !seen.has("sequence")))
+      (!seen.has("lessons") || !seen.has("position") || !seen.has("sequence")))
   )
     throw Error("Missing template markers in " + path);
   output(path, html);

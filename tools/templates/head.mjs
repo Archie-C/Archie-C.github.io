@@ -81,6 +81,7 @@ export function head(p, html) {
     `<script type="application/ld+json">${schema(p)}</script>`,
     `<link rel="icon" href="${app ? "assets" : "/design_system/assets"}/favicon.svg">`,
   ];
+  if (p.deck) return tags.join("\n");
   const css = (path) => tags.push(`<link rel="stylesheet" href="${path}.css">`);
   if (app) css("assets/colors_and_type");
   else {

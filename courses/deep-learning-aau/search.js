@@ -44,7 +44,9 @@
       const li = document.createElement("li"),
         a = document.createElement("a"),
         caption = document.createElement("small");
-      a.href = page.url + (id ? "#" + encodeURIComponent(id) : "");
+      a.href =
+        page.url +
+        (id ? (page.deck ? "#/" : "#") + encodeURIComponent(id) : "");
       a.textContent = page.title;
       caption.textContent = page.topic + (heading ? " › " + heading : "");
       a.append(caption);

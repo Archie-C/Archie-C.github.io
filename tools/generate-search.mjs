@@ -46,6 +46,7 @@ export function indexPage(p, doc) {
     url: p.url,
     title: (p.number && p.topic ? p.number + " · " : "") + p.title,
     topic: p.topic?.title || "Deep Learning",
+    ...(p.deck ? { deck: true } : {}),
     sections: sections.map((s) => [s.heading, s.id, clean(s.text)]),
   };
 }

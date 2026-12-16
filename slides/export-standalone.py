@@ -45,6 +45,7 @@ def inline_css(path: Path) -> str:
 
 def export(site_url: str) -> str:
     html = DECK.read_text(encoding='utf-8')
+    html = re.sub(r'^.*<meta [^>]*data-source-only[^>]*>\n', '', html, flags=re.M)
 
     def replace_link(match: re.Match) -> str:
         tag, rel, href = match.group(), match.group(1), match.group(2)
