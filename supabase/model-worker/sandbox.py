@@ -9,6 +9,7 @@ import random
 import torch
 from safetensors.torch import load_file
 
+gates = '--twin-gates' in sys.argv
 protocol = sys.stdout
 sys.stdout = sys.stderr
 torch.set_num_threads(1)
@@ -30,19 +31,23 @@ except BaseException:
 
 for line in sys.stdin:
     try:
-        observations = torch.tensor(json.loads(line), dtype=torch.float32)
-        if observations.ndim != 2 or observations.shape[1] != 12 or not 1 <= len(observations) <= 10:
+        observations = torch.tensor(json.loads(line), dtype=torch.long if gates else torch.float32)
+        shape = (8, 6, 6) if gates else (12,)
+        if tuple(observations.shape[1:]) != shape or not 1 <= len(observations) <= 10:
             print(json.dumps({'error': 'invalid_shape'}), file=protocol, flush=True)
             break
         with torch.inference_mode(), contextlib.redirect_stdout(sys.stderr):
             output = model(observations)
-        if not isinstance(output, torch.Tensor) or tuple(output.shape) != (len(observations), 2):
+        if not isinstance(output, torch.Tensor) or tuple(output.shape) != (len(observations), 1296 if gates else 2):
             print(json.dumps({'error': 'invalid_shape'}), file=protocol, flush=True)
             break
         values = output.tolist()
         if any(not math.isfinite(v) for row in values for v in row):
             print(json.dumps({'error': 'invalid_shape'}), file=protocol, flush=True)
             break
+        if gates:
+            # Compact preference order. The referee alone determines legality.
+            values = output.argsort(dim=1, descending=True, stable=True).tolist()
         print(json.dumps({'output': values}, allow_nan=False), file=protocol, flush=True)
     except BaseException:
         print(json.dumps({'error': 'runtime'}), file=protocol, flush=True)

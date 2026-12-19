@@ -24,7 +24,7 @@ class EvaluationError(Exception):
         super().__init__(category)
 
 class ModalModel:
-    def __init__(self, directory, name):
+    def __init__(self, directory, name, gates=False):
         import modal
         from modal_app import sandbox_image
         from modal.stream_type import StreamType
@@ -34,11 +34,12 @@ class ModalModel:
         try:
             app = modal.App.lookup('rocket-model-worker')
             self.sandbox = modal.Sandbox.create(app=app, name=name, image=sandbox_image,
-                timeout=1860, cpu=(1, 1), memory=(1024, 1024), block_network=True)
+                timeout=780 if gates else 1860, cpu=(1, 1), memory=(1024, 1024), block_network=True)
             for file in ('model.py', 'weights.safetensors'):
                 self.sandbox.filesystem.copy_from_local(str(Path(directory) / file), '/submission/' + file)
             self.process = self.sandbox.exec('python', '-I', '-u', '/opt/worker/sandbox.py',
-                                             stderr=StreamType.DEVNULL, text=False, timeout=1840)
+                                             *(['--twin-gates'] if gates else []),
+                                             stderr=StreamType.DEVNULL, text=False, timeout=760 if gates else 1840)
             def collect():
                 try:
                     for chunk in self.process.stdout:

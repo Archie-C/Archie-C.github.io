@@ -11,7 +11,7 @@ AVAILABLE = all(importlib.util.find_spec(name) for name in ('torch', 'safetensor
 
 @unittest.skipUnless(AVAILABLE, 'requires torch and safetensors')
 class SandboxProtocolTests(unittest.TestCase):
-    def run_sandbox(self, requests, expression=None):
+    def run_sandbox(self, requests, expression=None, gates=False):
         import torch
         from safetensors.torch import save_file
         with tempfile.TemporaryDirectory() as directory:
@@ -31,10 +31,15 @@ class SandboxProtocolTests(unittest.TestCase):
             source = source.replace('/submission/model.py', (root / 'model.py').as_posix())
             source = source.replace('/submission/weights.safetensors', (root / 'weights.safetensors').as_posix())
             (root / 'sandbox.py').write_text(source, encoding='utf-8')
-            result = subprocess.run([sys.executable, '-B', '-I', '-u', str(root / 'sandbox.py')],
+            result = subprocess.run([sys.executable, '-B', '-I', '-u', str(root / 'sandbox.py')] + (['--twin-gates'] if gates else []),
                                     input=''.join(json.dumps(request) + '\n' for request in requests),
                                     capture_output=True, text=True, timeout=30, check=True)
             return [json.loads(line) for line in result.stdout.splitlines()]
+
+    def test_twin_gates_order(self):
+        requests = [[[[[0]*6 for _ in range(6)] for _ in range(8)]]]
+        responses = self.run_sandbox(requests, 'torch.arange(1296).expand(len(x), -1)', gates=True)
+        self.assertEqual(responses[1], {'output':[list(reversed(range(1296)))]})
 
     def test_multiple_active_flights_and_final_single_flight(self):
         responses = self.run_sandbox([[[0] * 12] * 10, [[0] * 12] * 3, [[0] * 12]])

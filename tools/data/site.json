@@ -445,6 +445,53 @@
           }
         ],
         "resources": []
+      },
+      {
+        "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/",
+        "title": "Neural Network Architectures",
+        "description": "Embeddings, convolutional layers and recurrent networks.",
+        "summary": "Learn how neural networks represent categories, recognise spatial patterns and process sequences.",
+        "lessons": [
+          {
+            "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/embeddings/",
+            "title": "Embeddings",
+            "description": "Represent discrete inputs with learned vectors.",
+            "summary": "Represent discrete inputs with learned vectors.",
+            "status": "coming soon",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/",
+            "title": "Convolutional Neural Networks",
+            "description": "Extract spatial features using shared filters.",
+            "summary": "Extract spatial features using shared filters.",
+            "status": "coming soon",
+            "live": false
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/",
+            "title": "Recurrent Neural Networks",
+            "description": "Model sequences using a recurrent hidden state.",
+            "summary": "Model sequences using a recurrent hidden state.",
+            "status": "coming soon",
+            "live": false
+          }
+        ],
+        "resources": [
+          {
+            "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/",
+            "title": "Neural Network Architectures exercises",
+            "short": "Exercises",
+            "description": "Practise using embeddings, CNNs and RNNs."
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/",
+            "title": "Twin Gates",
+            "short": "Twin Gates",
+            "description": "Train a PyTorch model to play a new chess variant and compete in the class arena."
+          }
+        ],
+        "analytics": true
       }
     ],
     "analytics": true

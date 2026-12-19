@@ -23,8 +23,10 @@ if modal.is_local():
         .pip_install("safetensors==0.4.5")
         .add_local_file(WORKER / "sandbox.py", "/opt/worker/sandbox.py", copy=True))
     worker_image = modal.Image.debian_slim(python_version="3.11").pip_install("numpy==1.26.4", "modal==1.6.4")
-    for filename in ("worker.py", "evaluate.py", "modal_app.py", "sandbox.py", "private_cases.py", "Dockerfile"):
+    for filename in ("worker.py", "evaluate.py", "modal_app.py", "sandbox.py", "gates.py", "private_cases.py", "Dockerfile"):
         worker_image = worker_image.add_local_file(WORKER / filename, str(REMOTE_WORKER / filename), copy=True)
+    game = ROOT / 'courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/game.py'
+    worker_image = worker_image.add_local_file(game, str(REMOTE_WORKER / 'game.py'), copy=True)
     for filename in ("rocket_closed_loop.py", "rocket_runtime.py", "rocket_physics.py",
                      "rocket_scoring.py", "rocket_wind.py", "rocket_calibration.py", "rocket_sampling.py"):
         worker_image = worker_image.add_local_file(PRACTICAL / filename, str(REMOTE_PRACTICAL / filename), copy=True)
@@ -51,8 +53,21 @@ def consume_queue():
 
 # Proxy authentication is enforced by Modal before this endpoint runs.
 # The request carries no job data or Supabase credentials.
+@app.function(image=worker_image, secrets=[modal.Secret.from_name("rocket-model-worker")],
+              timeout=1000, max_containers=4, schedule=modal.Period(minutes=15))
+def consume_gates():
+    # A periodic tick also recovers expired leases after a worker interruption.
+    sys.path.insert(0, str(REMOTE_WORKER))
+    import gates
+    import worker
+    api = worker.API(os.environ.get("MODEL_WORKER_URL", ""), os.environ.get("MODEL_WORKER_TOKEN", ""))
+    if gates.consume(api):
+        consume_gates.spawn()
+
+
 @app.function(image=modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[standard]"), timeout=60)
 @modal.fastapi_endpoint(method="POST", requires_proxy_auth=True)
 def notify_queued():
     consume_queue.spawn()
+    consume_gates.spawn()
     return {"accepted": True}

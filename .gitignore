@@ -11,6 +11,7 @@ __pycache__/
 # Distribution / packaging
 .Python
 build/
+/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/full.npz
 develop-eggs/
 dist/
 downloads/

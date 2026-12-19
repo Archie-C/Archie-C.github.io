@@ -45,6 +45,7 @@ Deno.serve(async (request: Request) => {
  try {
   const url = new URL(request.url), action = url.searchParams.get('action') || 'dashboard';
   const exercise=url.searchParams.get('exercise') ?? 'nn-rocket';
+  const dashboard=exercise==='twin-gates'?'gate_dashboard':'model_dashboard';
   if (!/^[a-z0-9-]{1,64}$/.test(exercise)) throw new UserError('Invalid exercise');
   if (!['GET','POST'].includes(request.method)) throw new UserError('Method not allowed',405);
   if ((action==='dashboard' || action==='replay') !== (request.method==='GET')) throw new UserError('Method not allowed',405);
@@ -56,10 +57,10 @@ Deno.serve(async (request: Request) => {
   }
   const setCookie = {'Set-Cookie':`${cookieName}=${secret}; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=None; Partitioned`};
   // Do not create an identity until the browser has returned the cookie.
-  if (identityNew) { const data=await rpc('model_dashboard',{p_participant:null,p_exercise:exercise}); return reply({...data,identity_new:true},200,setCookie); }
+  if (identityNew) { const data=await rpc(dashboard,{p_participant:null,p_exercise:exercise}); return reply({...data,identity_new:true},200,setCookie); }
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(secret))),b=>b.toString(16).padStart(2,'0')).join('');
   const participant = await rpc(action==='create' || action==='name' ? 'model_identity' : 'model_lookup',{p_hash:hash});
-  if (action==='dashboard') { const data=await rpc('model_dashboard',{p_participant:participant,p_exercise:exercise}); return reply({...data,identity_new:false},200,setCookie); }
+  if (action==='dashboard') { const data=await rpc(dashboard,{p_participant:participant,p_exercise:exercise}); return reply({...data,identity_new:false},200,setCookie); }
   if (!participant) throw new UserError('No submissions found for this browser.',401);
   if (action==='replay') {
    const id=getId(url.searchParams.get('id')),run=url.searchParams.get('run');
@@ -94,7 +95,7 @@ Deno.serve(async (request: Request) => {
   if (action==='create') return reply(await rpc('model_create',{p_participant:participant,p_exercise:exercise}));
   if (action==='queue' || action==='abort') { if(action==='queue') await rpc('model_rate',{p_participant:participant,p_action:'queue'}); await rpc(`model_${action}`,{p_participant:participant,p_submission:getId(data.id)}); if(action==='queue') EdgeRuntime.waitUntil(notifyModal()); return reply({ok:true}); }
   if (action==='name') { if(typeof data.name!=='string') throw new UserError('Invalid name'); await rpc('model_name',{p_participant:participant,p_name:data.name}); return reply({ok:true}); }
-  if (action==='publish') { const id=data.id===null?null:getId(data.id); await rpc('model_publish',{p_participant:participant,p_exercise:exercise,p_submission:id}); return reply({ok:true}); }
+  if (action==='publish') { const id=data.id===null?null:getId(data.id); await rpc('model_publish',{p_participant:participant,p_exercise:exercise,p_submission:id}); if(exercise==='twin-gates' && id) EdgeRuntime.waitUntil(notifyModal()); return reply({ok:true}); }
   throw new UserError('Unknown action',404);
  } catch(error) {
   if (error instanceof UserError) return reply({error:error.message},error.status);

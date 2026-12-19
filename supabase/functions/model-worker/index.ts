@@ -37,6 +37,9 @@ Deno.serve(async(request:Request)=>{
    if(typeof data.exercise!=='string'||!/^[a-z0-9-]{1,64}$/.test(data.exercise))throw new InputError('Invalid exercise');
    return reply({claim:await rpc('model_claim',{p_exercise:data.exercise})});
   }
+  if(action==='gate-claim')return reply({claim:await rpc('gate_claim',{})});
+  if(action==='gate-finish')return reply({accepted:await rpc('gate_finish',{
+   p_pair:checkedId(data.id),p_token:checkedId(data.claim_token),p_games:data.games})});
   const submission=checkedId(data.submission_id),claim=checkedId(data.claim_token);
   if(action==='replay'){
    if(!Number.isInteger(data.run_id)||data.run_id<0||data.run_id>3)throw new InputError('Invalid public run');
@@ -66,7 +69,7 @@ Deno.serve(async(request:Request)=>{
   }
   if(action==='artifact'){
    if(data.file!=='model.py' && data.file!=='weights.safetensors')throw new InputError('Invalid artifact');
-   const path=await rpc('model_worker_artifact',{p_submission:submission,p_token:claim,p_file:data.file});
+   const path=data.pair_id?await rpc('gate_artifact',{p_pair:checkedId(data.pair_id),p_submission:submission,p_token:claim,p_file:data.file}):await rpc('model_worker_artifact',{p_submission:submission,p_token:claim,p_file:data.file});
    if(!path)throw new InputError('Claim expired or artifact unavailable',409);
    const url=`${base}/storage/v1/object/authenticated/model-artifacts/${path.split('/').map(encodeURIComponent).join('/')}`;
    const stored=await fetch(url,{headers});if(!stored.ok)throw Error('Artifact unavailable');

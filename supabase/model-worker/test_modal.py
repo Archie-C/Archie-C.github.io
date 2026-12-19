@@ -55,6 +55,7 @@ class ModalTests(unittest.TestCase):
         modal.Image = mock.Mock()
         modal.Image.debian_slim.return_value = image
         modal.Secret = mock.Mock()
+        modal.Period = mock.Mock()
         modal.is_local = mock.Mock(return_value=True)
         modal.fastapi_endpoint = mock.Mock(side_effect=lambda **kwargs: lambda function: function)
         app = mock.Mock()
@@ -79,6 +80,8 @@ class ModalTests(unittest.TestCase):
                 self.assertEqual(module.os.environ['MODEL_BACKEND'], 'modal')
             worker.run_job.assert_called_once_with(worker.API.return_value, {'submission_id': 'queued-job'}, 1800)
         module.consume_queue.spawn.assert_called_once_with()
+        module.consume_gates.spawn.assert_called_once_with()
+        modal.Period.assert_called_once_with(minutes=15)
         for call in image.add_local_file.call_args_list:
             self.assertTrue(call.args[1].startswith('/'), call.args[1])
             self.assertNotIn('\\', call.args[1])
@@ -93,6 +96,7 @@ class ModalTests(unittest.TestCase):
         modal.Image = mock.Mock()
         modal.Image.debian_slim.return_value = image
         modal.Secret = mock.Mock()
+        modal.Period = mock.Mock()
         modal.is_local = mock.Mock(return_value=False)
         modal.fastapi_endpoint = mock.Mock(side_effect=lambda **kwargs: lambda function: function)
         app = mock.Mock()

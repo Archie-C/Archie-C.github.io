@@ -1,0 +1,71 @@
+<!doctype html><html lang="en" data-palette="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><!-- site:head -->
+<title>Convolutional Neural Networks — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Extract spatial features using shared filters.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Convolutional Neural Networks — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Convolutional Neural Networks — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Extract spatial features using shared filters.">
+<meta name="twitter:description" content="Extract spatial features using shared filters.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/06.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/06.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Convolutional Neural Networks","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/","description":"Extract spatial features using shared filters."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Neural Network Architectures","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/"},{"@type":"ListItem","position":4,"name":"Convolutional Neural Networks","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/local.css" as="style">
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<!-- /site:head -->
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/notes.css"></head><body>
+<a class="skip-site" href="#page-title">Skip to content</a><div class="frame"><!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/">Neural Network Architectures</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Convolutional Neural Networks</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
+<div class="lecture"><aside><!-- site:lessons -->
+<div class="desktop-list"><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">06 · neural network architectures</div><nav class="nav-list" aria-label="Neural Network Architectures sections">
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/embeddings/">6.1 · Embeddings</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/" class="current" aria-current="page">6.2 · Convolutional Neural Networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/">6.3 · Recurrent Neural Networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/">6.4 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/">Twin Gates</a>
+</nav></div>
+<details class="mobile-list"><summary>6.2 · Convolutional Neural Networks</summary><span class="h">course</span>
+Deep Learning · Winter 2026
+<span class="h">topic</span>
+<div class="nav-group">06 · neural network architectures</div><nav class="nav-list" aria-label="Neural Network Architectures sections">
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/embeddings/">6.1 · Embeddings</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/" class="current" aria-current="page">6.2 · Convolutional Neural Networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/">6.3 · Recurrent Neural Networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/">6.4 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/">Twin Gates</a>
+</nav></details>
+<!-- /site:lessons --></aside><main class="main"><!-- site:position -->
+<div class="crumb"><a href="/courses/deep-learning-aau/">syllabus</a><span class="sep">›</span><a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/">topic 06</a><span class="sep">›</span>subtopic 6.2</div>
+<!-- /site:position --><h1 id="page-title" tabindex="-1">Convolutional Neural Networks.</h1><p class="standfirst">Extract spatial features using shared filters.</p><div class="body"><p>Notes coming soon.</p></div><!-- site:sequence -->
+<nav class="endbar" aria-label="Lesson navigation">
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/embeddings/">← 6.1 · Embeddings</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/">Topic overview</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/">6.3 · Recurrent Neural Networks →</a>
+</nav>
+<!-- /site:sequence --></main></div></div></body></html>
