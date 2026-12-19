@@ -42,7 +42,7 @@ function render(n) {
       const cell = make("div", "");
       const piece = make(
         "span",
-        p === "." ? "" : "♟♞♜♛♚"["PNRQK".indexOf(p.toUpperCase())],
+        p === "." ? "" : "♟♞♜♛♚"["PNRQK".indexOf(p.toUpperCase())] + "\uFE0E",
       );
       cell.append(piece);
       if (
@@ -201,17 +201,31 @@ function draw(data) {
   matches.replaceChildren();
   const qualifying = Object.values(data.qualifiers || {}).includes("pending");
   for (const [i, s] of data.submissions.entries()) {
-    const row = make(
-      "div",
-      "Run " +
-        (data.submissions.length - i) +
-        " · " +
-        new Date(s.created_at).toLocaleString() +
-        " · " +
-        (s.error_category || s.status) +
-        (s.metrics ? " · " + Math.round(s.metrics.elo) + " Elo" : ""),
-    );
-    row.className = "attempt";
+    const row = make("div", "");
+    row.className = "model-attempt attempt";
+    const identity = make("div", "");
+    identity.className = "run-identity";
+    const title = make("span", "Run " + (data.submissions.length - i));
+    title.className = "run-title";
+    const date = make("span", new Date(s.created_at).toLocaleString());
+    date.className = "run-date";
+    identity.append(title, date);
+    const overview = make("div", "");
+    overview.className = "run-overview";
+    if (s.metrics) {
+      const score = make("span", Math.round(s.metrics.elo) + " Elo");
+      score.className = "run-score";
+      overview.append(score);
+    }
+    const badge = make("span", s.error_category || s.status);
+    badge.className = "run-status status-" + s.status;
+    overview.append(badge);
+    if (s.selected) {
+      const published = make("span", "Published");
+      published.className = "run-published";
+      overview.append(published);
+    }
+    row.append(identity, overview);
     if (s.status === "completed") {
       const status = data.qualifiers?.[s.id];
       const challenge = data.incumbent && data.incumbent !== s.id;
@@ -234,14 +248,23 @@ function draw(data) {
       );
       button.onclick = () =>
         run(() => api("publish", { id: s.selected ? null : s.id }));
-      row.append(button);
+      overview.append(button);
     }
     attempts.append(row);
+  }
+  if (!attempts.childElementCount) {
+    const empty = make(
+      "p",
+      "Your runs will appear here after you upload a model.",
+    );
+    empty.className = "model-empty";
+    attempts.append(empty);
   }
   for (const [i, p] of data.leaderboard.entries()) {
     const tr = document.createElement("tr"),
       m = p.metrics,
       count = m.wins + m.draws + m.losses;
+    if (p.is_current) tr.className = "own";
     for (const v of [
       i + 1,
       p.name + (p.is_current ? " (you)" : ""),

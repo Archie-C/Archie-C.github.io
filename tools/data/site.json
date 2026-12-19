@@ -219,6 +219,7 @@
             "url": "/courses/deep-learning-aau/topics/02-classification/exercises/practical-exercise/",
             "title": "Classification practical exercise — Rocket control",
             "short": "Rocket control",
+            "layout": "practical",
             "description": "Train a classifier in Python to guide a simulated rocket to a safe landing. Explore the training data, test your controller and review flight replays."
           },
           {
@@ -319,6 +320,7 @@
             "url": "/courses/deep-learning-aau/topics/03-neural-networks/exercises/practical-exercise/",
             "title": "Neural networks practical exercise — Rocket control",
             "short": "Rocket control",
+            "layout": "practical",
             "description": "Train a neural network in Python to guide a simulated rocket to a safe landing. Explore the training data, test your controller and review flight replays."
           }
         ],
@@ -448,7 +450,7 @@
       },
       {
         "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/",
-        "title": "Neural Network Architectures",
+        "title": "Neural network architectures",
         "description": "Embeddings, convolutional layers and recurrent networks.",
         "summary": "Learn how neural networks represent categories, recognise spatial patterns and process sequences.",
         "lessons": [
@@ -462,7 +464,7 @@
           },
           {
             "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/",
-            "title": "Convolutional Neural Networks",
+            "title": "Convolutional neural networks",
             "description": "Extract spatial features using shared filters.",
             "summary": "Extract spatial features using shared filters.",
             "status": "coming soon",
@@ -470,7 +472,7 @@
           },
           {
             "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/",
-            "title": "Recurrent Neural Networks",
+            "title": "Recurrent neural networks",
             "description": "Model sequences using a recurrent hidden state.",
             "summary": "Model sequences using a recurrent hidden state.",
             "status": "coming soon",
@@ -480,7 +482,7 @@
         "resources": [
           {
             "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/",
-            "title": "Neural Network Architectures exercises",
+            "title": "Neural network architectures exercises",
             "short": "Exercises",
             "description": "Practise using embeddings, CNNs and RNNs."
           },
@@ -488,6 +490,7 @@
             "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/",
             "title": "Twin Gates",
             "short": "Twin Gates",
+            "layout": "practical",
             "description": "Train a PyTorch model to play a new chess variant and compete in the class arena."
           }
         ],

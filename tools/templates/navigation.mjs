@@ -21,18 +21,20 @@ export function footer(p) {
 <span>${cv}© archie carpenter</span>
 </div>`;
 }
+const practical = (p) => p.layout === "practical";
+
 export function header(p) {
-  const rocket = p.short === "Rocket control";
+  const useCourseLayout = practical(p);
   const path = p.crumbs.map((l) =>
     link(l, l === course ? "Deep Learning" : l.short || l.title),
   );
   path.push(
     `<span aria-current="page">${esc(p === course ? "Deep Learning" : p.short || p.title)}</span>`,
   );
-  return `<div class="${rocket ? "course-" : ""}topbar">
-<a href="/" class="${rocket ? "course-" : ""}mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
-<span class="${rocket ? "course-" : ""}crumb" role="navigation" aria-label="Breadcrumb">${path.join('<span class="sep" aria-hidden="true"> › </span>')}</span>
-<nav class="${rocket ? "course-links" : "topbar-links"}" aria-label="Course navigation">
+  return `<div class="${useCourseLayout ? "course-" : ""}topbar">
+<a href="/" class="${useCourseLayout ? "course-" : ""}mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="${useCourseLayout ? "course-" : ""}crumb" role="navigation" aria-label="Breadcrumb">${path.join('<span class="sep" aria-hidden="true"> › </span>')}</span>
+<nav class="${useCourseLayout ? "course-links" : "topbar-links"}" aria-label="Course navigation">
 ${link(course, "syllabus", current(p, course, "active"))}
 <button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
 <a href="/contact/">contact</a>
@@ -52,7 +54,7 @@ Deep Learning · ${esc(course.term)}
 <span class="h">topic</span>
 <div class="nav-group">${t.number} · ${esc(t.title.toLowerCase())}</div>`
     : "";
-  const list = `<nav class="${p.short === "Rocket control" ? "course-" : ""}nav-list" aria-label="${esc(t.title)} sections">
+  const list = `<nav class="${practical(p) ? "course-" : ""}nav-list" aria-label="${esc(t.title)} sections">
 ${[...t.lessons, ...t.resources].map((l) => link(l, numbered(l), current(p, l))).join("\n")}
 </nav>`;
   return `<div class="desktop-list">${context}${list}</div>

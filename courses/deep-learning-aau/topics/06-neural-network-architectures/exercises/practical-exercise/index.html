@@ -11,7 +11,7 @@
 <meta name="twitter:description" content="Train a PyTorch model to play a new chess variant and compete in the class arena.">
 <meta property="og:image" content="https://archie-c.github.io/design_system/social/06.png">
 <meta name="twitter:image" content="https://archie-c.github.io/design_system/social/06.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Twin Gates","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/","description":"Train a PyTorch model to play a new chess variant and compete in the class arena."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Neural Network Architectures","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/"},{"@type":"ListItem","position":4,"name":"Neural Network Architectures exercises","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/"},{"@type":"ListItem","position":5,"name":"Twin Gates","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Twin Gates","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/","description":"Train a PyTorch model to play a new chess variant and compete in the class arena."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Neural network architectures","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/"},{"@type":"ListItem","position":4,"name":"Neural network architectures exercises","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/"},{"@type":"ListItem","position":5,"name":"Twin Gates","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/"}]}]}</script>
 <link rel="icon" href="/design_system/assets/favicon.svg">
 <link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,12 +21,12 @@
 <link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
 <script defer src="/courses/deep-learning-aau/search.js"></script>
 <!-- /site:head -->
-<link rel="stylesheet" href="/courses/deep-learning-aau/styles/topics.css"><meta name="model-submission-exercise" content="twin-gates"><link rel="stylesheet" href="arena.css"><script defer src="arena.js"></script></head><body>
-<a class="skip-site" href="#page-title">Skip to content</a><div class="frame"><!-- site:header -->
-<div class="topbar">
-<a href="/" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
-<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/">Neural Network Architectures</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/">Exercises</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Twin Gates</span></span>
-<nav class="topbar-links" aria-label="Course navigation">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/practical.css"><meta name="model-submission-exercise" content="twin-gates"><link rel="stylesheet" href="arena.css"><script defer src="arena.js"></script></head><body>
+<a class="skip-site" href="#page-title">Skip to content</a><div class="course-frame"><!-- site:header -->
+<div class="course-topbar">
+<a href="/" class="course-mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="course-crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/">Neural network architectures</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/">Exercises</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Twin Gates</span></span>
+<nav class="course-links" aria-label="Course navigation">
 <a href="/courses/deep-learning-aau/">syllabus</a>
 <button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
 <a href="/contact/">contact</a>
@@ -38,41 +38,116 @@
 <p role="status"></p><ol></ol>
 </dialog>
 <!-- /site:header -->
+<div class="course-layout">
+<aside class="course-sidebar" aria-label="Neural network architectures topic navigation">
+<span class="course-sidebar-label">course</span>
+<p>Deep Learning · Winter 2026</p>
+<span class="course-sidebar-label">topic</span>
+<div class="course-nav-group">06 · neural network architectures</div>
+<!-- site:lessons -->
+<div class="desktop-list"><nav class="course-nav-list" aria-label="Neural network architectures sections">
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/embeddings/">6.1 · Embeddings</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/">6.2 · Convolutional neural networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/">6.3 · Recurrent neural networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/">6.4 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/" class="current" aria-current="page">Twin Gates</a>
+</nav></div>
+<details class="mobile-list"><summary>Twin Gates</summary><nav class="course-nav-list" aria-label="Neural network architectures sections">
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/embeddings/">6.1 · Embeddings</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/">6.2 · Convolutional neural networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/">6.3 · Recurrent neural networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/">6.4 · Exercises</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/" class="current" aria-current="page">Twin Gates</a>
+</nav></details>
+<!-- /site:lessons -->
+</aside>
+<div class="course-content">
+<header><div>
+<h1 id="page-title" tabindex="-1">Practical exercise 2026: Twin Gates</h1>
+<p>Does a model that predicts the engine’s moves more accurately also win more games?</p>
+</div></header>
 <main id="lab">
-<header><span class="tag">06 · Practical exercise</span><h1 id="page-title" tabindex="-1">Twin Gates.</h1><p class="lead">Does a model that predicts the engine’s moves more accurately also win more games?</p></header>
-<div class="intro">
-<figure id="viewer"><label for="games">Game replay</label><select id="games"></select>
+<section class="panel controller-panel" aria-labelledby="task">
+<div class="task-layout">
+<div>
+<h2 id="task">Task</h2>
+<div class="problem-card">
+<span class="problem-eyebrow">Practical exercise</span>
+<p class="problem-body">Train a model to play Twin Gates using 20,000 games generated by Fairy-Stockfish. The training target is the engine’s preferred move in each position. The engine sometimes played a different move to explore a wider range of positions.</p>
+<p class="problem-body">Use the supplied MLP as your baseline. You’ll compare the two models on the validation set and in games against each other before entering the class tournament.</p>
+<p class="problem-body">Download the <a href="./twin-gates.zip" download>complete exercise ZIP</a>. It includes the PyTorch notebook, starter model, all 20,000 games and a smaller set of 500 for your first run.</p>
+</div>
+<h2>Two ways to win</h2>
+<p>Twin Gates is played on a 6 × 6 board. You can win by checkmate or by moving your king safely onto either of the gates marked with purple corners. White’s gates are <b>b5 and e5</b>, and Black’s are <b>b2 and e2</b>.</p>
+<details class="exercise-help">
+<summary>Movement and draw rules</summary>
+<p>The pieces move as they do in chess, with a few changes for the smaller board. Pawns can only move one square forward, even on their first move. They capture diagonally and become queens when they reach the far side. There’s no castling or en passant.</p>
+<p>The game ends in a draw if there’s a stalemate, if the same position comes up three times with the same side to move, or if the two players make 80 moves between them without a winner.</p>
+</details>
+</div>
+<figure id="viewer">
+<label for="games">Game replay</label>
+<select id="games"></select>
 <div id="board" role="img" aria-label="Starting position"></div>
 <div class="controls"><button id="prev" aria-label="Previous move">←</button><button id="play">Play</button><button id="next" aria-label="Next move">→</button><input id="seek" aria-label="Move number" type="range" min="0" value="0"></div>
-<figcaption id="caption"></figcaption></figure>
-<div><h2>The task</h2>
-<p>Train a model to play Twin Gates using 20,000 games generated by Fairy-Stockfish. The training target is the engine’s preferred move in each position. The engine sometimes played a different move to explore a wider range of positions.</p>
-<p>Use the supplied MLP as your baseline. You’ll compare the two models on the validation set and in games against each other before entering the class tournament.</p>
-<h2>Two ways to win</h2>
-<p>Twin Gates is played on a 6 × 6 board. You can win by checkmate or by moving your king safely onto either of the gates marked in gold. White’s gates are <b>b5 and e5</b>, and Black’s are <b>b2 and e2</b>.</p>
-<a class="primary" href="twin-gates.zip" download>Download the practical ↓</a>
-<p class="small">You’ll use Python 3.11 and PyTorch. The download includes all 20,000 games, with a smaller set of 500 to get you started.</p></div></div>
-<section><h2>How the pieces move</h2>
-<p>The pieces move as they do in chess, with a few changes for the smaller board. Pawns can only move one square forward, even on their first move. They capture diagonally and become queens when they reach the far side. There’s no castling or en passant.</p>
-<p>The game ends in a draw if there’s a stalemate, if the same position comes up three times with the same side to move, or if the two players make 80 moves between them without a winner.</p></section>
-<section><h2>Training and evaluation</h2>
-<p>Follow the setup instructions in <code>README.md</code> and run <code>train.ipynb</code> with the supplied <code>model.py</code>. The notebook keeps a copy of the trained MLP so you can test later versions against it.</p>
-<h3>Board and move encoding</h3>
+<figcaption id="caption"></figcaption>
+</figure>
+</div>
+<div class="training">
+<h2>Training and evaluation</h2>
+<p>Follow the Python 3.11 setup instructions in <code>README.md</code> and run <code>train.ipynb</code> with the supplied <code>model.py</code>. The notebook keeps a copy of the trained MLP so you can test later versions against it.</p>
+<details class="exercise-help">
+<summary>Board and move encoding</summary>
 <p>The input has shape <code>(B, 8, 6, 6)</code>. Each example contains the eight most recent board positions, ordered from oldest to newest and viewed from the perspective of the player about to move. The MLP flattens these boards into 288 values.</p>
 <p>Your model should return logits of shape <code>(B, 1296)</code>. Each of the 36 source squares can be paired with any of the 36 destination squares. The training loop masks illegal moves before computing the loss, and the referee selects the highest-scoring legal move during play.</p>
-<h3>Choosing an architecture</h3>
+</details>
+<details class="exercise-help">
+<summary>Choosing an architecture</summary>
 <p>The MLP receives piece IDs as numbers, even though their order is arbitrary. An embedding lets the model learn a representation for each piece. A CNN can share filters across the board to recognise patterns such as a defended pawn, although the location of that pawn relative to a gate may also matter.</p>
 <p>The current position already determines which moves are legal in Twin Gates. Does the sequence of moves that led to it help predict the engine’s choice? You could test this by comparing a model that uses only the current board with one that processes the sequence using an RNN.</p>
-<p>Choose a change you can test in isolation. Keep the training conditions consistent and compare validation accuracy with results from games played from the same openings in both colours.</p></section>
-<section><h2>Enter the arena</h2><p>Save a display name before submitting your model. This is the name your classmates will see in the standings. You can use a nickname.</p>
-<form id="nameForm"><label>Public display name<input id="nickname" required maxlength="40" autocomplete="off"></label><button disabled>Save name</button></form>
-<p>Upload <code>model.py</code> and <code>weights.safetensors</code> from the same training run. Once the arena has checked the files, you can publish your player. Use the same browser when you come back so you can manage your entries.</p>
-<p>Your first player goes straight into the tournament. If you want to replace it, the two versions play each other twice from the same opening, once as White and once as Black. Your new player takes the spot if it wins both games or wins one and draws the other. It then faces up to nine opponents. Otherwise, your previous player stays in the tournament.</p>
+<p>Choose a change you can test in isolation. Keep the training conditions consistent and compare validation accuracy with results from games played from the same openings in both colours.</p>
+</details>
+</div>
+</section>
+<section class="panel model-panel" aria-labelledby="submission">
+<h2 id="submission">Submit a PyTorch model</h2>
+<p class="hint">Save a display name before submitting your model. This is the name your classmates will see in the standings. You can use a nickname.</p>
+<form class="model-name" id="nameForm"><label>Public display name<input id="nickname" required maxlength="40" autocomplete="off"></label><button disabled>Save name</button></form>
+<p class="hint">Upload <code>model.py</code> and <code>weights.safetensors</code> from the same training run. Once the arena has checked the files, you can publish your player. Use the same browser when you come back so you can manage your entries.</p>
+<form id="upload">
+<div class="upload-grid">
+<label class="model-drop"><strong>model.py</strong><span>Choose your model architecture</span><input required type="file" id="source" accept=".py"></label>
+<label class="model-drop"><strong>weights.safetensors</strong><span>Choose your trained parameters</span><input required type="file" id="weights" accept=".safetensors"></label>
+</div>
+<button class="primary" disabled>Validate model</button>
+</form>
+<p class="hint" id="message" role="status">Connecting to the arena…</p>
+<section class="model-section" aria-labelledby="runs-title">
+<div class="model-section-heading"><div><p class="section-label">Evaluation history</p><h2 id="runs-title">Your runs</h2></div></div>
+<details class="exercise-help"><summary>How to qualify a replacement model</summary>
+<p>Your firstplayer goes straight into the tournament. If you want to replace it, the two versions play each other twice from the same opening, once as White and once as Black. Your new player takes the spot if it wins both games or wins one and draws the other. It then faces up to nine opponents. Otherwise, your previous player stays in the tournament.</p>
 <p>Only you can see these two games, and they don’t affect either player’s rating.</p>
-<form id="upload"><label>model.py<input required type="file" id="source" accept=".py"></label><label>weights.safetensors<input required type="file" id="weights" accept=".safetensors"></label><button class="primary" disabled>Validate model</button></form>
-<p id="message" role="status">Connecting to the arena…</p><div id="attempts"></div></section>
-<section><h2>Class standings</h2><p>Each model starts at 1200 Elo. An asterisk marks ratings based on fewer than 40 ranked games.</p>
+</details>
+<div id="attempts" class="model-history"></div>
+</section>
+<section class="model-section" aria-labelledby="standings">
+<div class="model-section-heading"><div><p class="section-label">Class standings</p><h2 id="standings">Leaderboard</h2>
+<p class="hint">Each model starts at 1200 Elo. An asterisk marks ratings based on fewer than 40 ranked games.</p></div></div>
+<div class="result-table model-standings"><table><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Elo</th><th scope="col">Games</th><th scope="col">W–D–L</th></tr></thead><tbody id="players"></tbody></table></div>
+<details class="exercise-help"><summary>How matches are scheduled</summary>
 <p>Every four hours, the arena pairs your player with another entry. They play the same opening twice and swap colours for the second game. You’ll usually face someone close to your rating, although the arena picks about 15% of opponents at random.</p>
-<p>If there’s an odd number of players, you’ll take turns sitting out a round. The class plays one last round after the submission deadline. You can watch any of your games by selecting it below.</p>
-<div class="scroll"><table><thead><tr><th>Rank</th><th>Player</th><th>Elo</th><th>Games</th><th>W–D–L</th></tr></thead><tbody id="players"></tbody></table></div>
-<h3>Your matches</h3><div id="matches">No matches yet.</div></section></main></div></body></html>
+<p>If there’s an odd number of players, you’ll take turns sitting out a round. The class plays one last round after the submission deadline.</p>
+</details>
+</section>
+<section class="model-section" aria-labelledby="replays">
+<div class="model-section-heading"><div><p class="section-label">Game replays</p><h2 id="replays">Your matches</h2>
+<p class="hint">Select a match to replay it on the board.</p></div></div>
+<div id="matches" class="hint">No matches yet.</div>
+</section>
+</section>
+</main>
+<nav class="course-endbar" aria-label="Exercise navigation">
+<a href="../">← Neural network architectures exercises</a>
+<a href="../../">Neural network architectures topic guide →</a>
+</nav>
+</div></div></div></body></html>

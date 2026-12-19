@@ -1,17 +1,17 @@
 <!doctype html><html lang="en" data-palette="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><!-- site:head -->
-<title>Recurrent Neural Networks — Deep Learning — Archie Carpenter</title>
+<title>Recurrent neural networks — Deep Learning — Archie Carpenter</title>
 <meta name="description" content="Model sequences using a recurrent hidden state.">
 <link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Recurrent Neural Networks — Deep Learning — Archie Carpenter">
-<meta name="twitter:title" content="Recurrent Neural Networks — Deep Learning — Archie Carpenter">
+<meta property="og:title" content="Recurrent neural networks — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Recurrent neural networks — Deep Learning — Archie Carpenter">
 <meta property="og:description" content="Model sequences using a recurrent hidden state.">
 <meta name="twitter:description" content="Model sequences using a recurrent hidden state.">
 <meta property="og:image" content="https://archie-c.github.io/design_system/social/06.png">
 <meta name="twitter:image" content="https://archie-c.github.io/design_system/social/06.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Recurrent Neural Networks","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/","description":"Model sequences using a recurrent hidden state."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Neural Network Architectures","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/"},{"@type":"ListItem","position":4,"name":"Recurrent Neural Networks","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Recurrent neural networks","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/","description":"Model sequences using a recurrent hidden state."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Neural network architectures","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/"},{"@type":"ListItem","position":4,"name":"Recurrent neural networks","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/"}]}]}</script>
 <link rel="icon" href="/design_system/assets/favicon.svg">
 <link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/design_system/fonts/source-serif-4-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,7 +26,7 @@
 <a class="skip-site" href="#page-title">Skip to content</a><div class="frame"><!-- site:header -->
 <div class="topbar">
 <a href="/" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
-<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/">Neural Network Architectures</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Recurrent Neural Networks</span></span>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/">Neural network architectures</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Recurrent neural networks</span></span>
 <nav class="topbar-links" aria-label="Course navigation">
 <a href="/courses/deep-learning-aau/">syllabus</a>
 <button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
@@ -43,28 +43,28 @@
 <div class="desktop-list"><span class="h">course</span>
 Deep Learning · Winter 2026
 <span class="h">topic</span>
-<div class="nav-group">06 · neural network architectures</div><nav class="nav-list" aria-label="Neural Network Architectures sections">
+<div class="nav-group">06 · neural network architectures</div><nav class="nav-list" aria-label="Neural network architectures sections">
 <a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/embeddings/">6.1 · Embeddings</a>
-<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/">6.2 · Convolutional Neural Networks</a>
-<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/" class="current" aria-current="page">6.3 · Recurrent Neural Networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/">6.2 · Convolutional neural networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/" class="current" aria-current="page">6.3 · Recurrent neural networks</a>
 <a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/">6.4 · Exercises</a>
 <a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/">Twin Gates</a>
 </nav></div>
-<details class="mobile-list"><summary>6.3 · Recurrent Neural Networks</summary><span class="h">course</span>
+<details class="mobile-list"><summary>6.3 · Recurrent neural networks</summary><span class="h">course</span>
 Deep Learning · Winter 2026
 <span class="h">topic</span>
-<div class="nav-group">06 · neural network architectures</div><nav class="nav-list" aria-label="Neural Network Architectures sections">
+<div class="nav-group">06 · neural network architectures</div><nav class="nav-list" aria-label="Neural network architectures sections">
 <a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/embeddings/">6.1 · Embeddings</a>
-<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/">6.2 · Convolutional Neural Networks</a>
-<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/" class="current" aria-current="page">6.3 · Recurrent Neural Networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/">6.2 · Convolutional neural networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/recurrent-neural-networks/" class="current" aria-current="page">6.3 · Recurrent neural networks</a>
 <a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/">6.4 · Exercises</a>
 <a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/practical-exercise/">Twin Gates</a>
 </nav></details>
 <!-- /site:lessons --></aside><main class="main"><!-- site:position -->
 <div class="crumb"><a href="/courses/deep-learning-aau/">syllabus</a><span class="sep">›</span><a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/">topic 06</a><span class="sep">›</span>subtopic 6.3</div>
-<!-- /site:position --><h1 id="page-title" tabindex="-1">Recurrent Neural Networks.</h1><p class="standfirst">Model sequences using a recurrent hidden state.</p><div class="body"><p>Notes coming soon.</p></div><!-- site:sequence -->
+<!-- /site:position --><h1 id="page-title" tabindex="-1">Recurrent neural networks.</h1><p class="standfirst">Model sequences using a recurrent hidden state.</p><div class="body"><p>Notes coming soon.</p></div><!-- site:sequence -->
 <nav class="endbar" aria-label="Lesson navigation">
-<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/">← 6.2 · Convolutional Neural Networks</a>
+<a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/">← 6.2 · Convolutional neural networks</a>
 <a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/">Topic overview</a>
 <a href="/courses/deep-learning-aau/topics/06-neural-network-architectures/exercises/">6.4 · Exercises →</a>
 </nav>
