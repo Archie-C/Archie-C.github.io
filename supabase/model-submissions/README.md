@@ -16,6 +16,11 @@ Exercise configuration is stored in `model_exercises`. The browser defaults to `
 
 ## Modal notification
 
+The gateway attaches the exercise ID to the protected notification URL.
+Deploy the gateway before updating the Modal worker so chess notifications
+reach the correct queue. The rocket worker runs only on demand. The chess
+worker also handles the [four-hour tournament rounds](TWIN_GATES.md).
+
 After `model_queue` succeeds, the submission function sends an authenticated, asynchronous notification to Modal. Configure `MODEL_MODAL_TRIGGER_URL`, `MODEL_MODAL_PROXY_KEY` and `MODEL_MODAL_PROXY_SECRET` as Supabase Edge Function secrets, then redeploy `model-submissions`. The [Modal setup guide](../model-worker/README.md) gives the deployment order and values. A failed notification does not roll back an accepted submission; queued work requires a later notification or manual intervention. No SQL changes are required for an existing installation.
 
 ## Worker contract

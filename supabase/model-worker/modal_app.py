@@ -2,6 +2,7 @@
 from pathlib import Path, PurePosixPath
 import os
 import sys
+import time
 
 import modal
 
@@ -51,23 +52,31 @@ def consume_queue():
         worker.run_job(api, claim, 1800)
 
 
-# Proxy authentication is enforced by Modal before this endpoint runs.
-# The request carries no job data or Supabase credentials.
 @app.function(image=worker_image, secrets=[modal.Secret.from_name("rocket-model-worker")],
-              timeout=1000, max_containers=4, schedule=modal.Period(minutes=15))
+              timeout=3600, max_containers=4, schedule=modal.Cron('0 */4 * * *'))
 def consume_gates():
-    # A periodic tick also recovers expired leases after a worker interruption.
+    # Match the UTC boundaries used by gate_tick. Notifications also wake this worker.
     sys.path.insert(0, str(REMOTE_WORKER))
     import gates
     import worker
     api = worker.API(os.environ.get("MODEL_WORKER_URL", ""), os.environ.get("MODEL_WORKER_TOKEN", ""))
-    if gates.consume(api):
-        consume_gates.spawn()
+    # Reuse this invocation while work remains. Reserve enough time for
+    # a full 15-minute lease plus cleanup before the function timeout.
+    cutoff = time.monotonic() + 2500
+    while time.monotonic() < cutoff:
+        if not gates.consume(api):
+            return
+    consume_gates.spawn()
 
 
 @app.function(image=modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[standard]"), timeout=60)
 @modal.fastapi_endpoint(method="POST", requires_proxy_auth=True)
-def notify_queued():
-    consume_queue.spawn()
-    consume_gates.spawn()
+def notify_queued(exercise: str = "nn-rocket"):
+    # The proxy-authenticated endpoint accepts only an exercise selector.
+    if exercise == "twin-gates":
+        consume_gates.spawn()
+    elif exercise == "nn-rocket":
+        consume_queue.spawn()
+    else:
+        return {"accepted": False}
     return {"accepted": True}

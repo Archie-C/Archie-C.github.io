@@ -104,11 +104,19 @@ begin
  if n>=6 then raise exception 'Please wait before submitting again'; end if;
  insert into model_rate_events(participant_id,action) values(p_participant,p_action);
 end $$;
+-- The shared browser identity starts as Anonymous. Only Twin Gates requires a name.
+create or replace function public.model_has_name(p_participant uuid) returns boolean
+language sql stable set search_path=public,pg_temp as $$
+ select exists(select from model_participants where id=p_participant
+  and lower(regexp_replace(display_name,'^[[:space:]]+|[[:space:]]+$','','g')) not in ('','anonymous'))
+$$;
+revoke all on function public.model_has_name(uuid) from public,anon,authenticated;
 create or replace function public.model_create(p_participant uuid,p_exercise text) returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
 declare c model_exercises; s uuid:=gen_random_uuid(); n integer;
 begin
  perform 1 from model_participants where id=p_participant for update;
  if not found then raise exception 'Invalid participant'; end if;
+ if p_exercise='twin-gates' and not model_has_name(p_participant) then raise exception 'Save a display name first'; end if;
  select * into c from model_exercises where id=p_exercise;
  if not found or (c.deadline is not null and now()>c.deadline) then raise exception 'Submissions are closed'; end if;
  update model_submissions set status='failed',completed_at=now(),error_category='upload_error' where participant_id=p_participant and exercise_id=p_exercise and status='uploading' and created_at < now()-interval '30 minutes';
@@ -146,6 +154,7 @@ declare s model_submissions; c model_exercises; a storage.objects; b storage.obj
 begin
  select * into s from model_submissions where id=p_submission and participant_id=p_participant for update;
  if not found or s.status<>'uploading' then raise exception 'Submission cannot be queued'; end if;
+ if s.exercise_id='twin-gates' and not model_has_name(p_participant) then raise exception 'Save a display name first'; end if;
  select * into c from model_exercises where id=s.exercise_id;
  if c.deadline is not null and now()>c.deadline then raise exception 'Submissions are closed'; end if;
  select * into a from storage.objects where bucket_id='model-artifacts' and name=s.model_path;
@@ -166,6 +175,7 @@ create or replace function public.model_publish(p_participant uuid,p_exercise te
 declare s model_submissions; c model_exercises; v jsonb;
 begin
  if p_submission is null then delete from model_leaderboard where participant_id=p_participant and exercise_id=p_exercise; return; end if;
+ if p_exercise='twin-gates' and not model_has_name(p_participant) then raise exception 'Save a display name first'; end if;
  select * into c from model_exercises where id=p_exercise and leaderboard_visible;
  select * into s from model_submissions where id=p_submission and participant_id=p_participant and exercise_id=p_exercise and status='completed';
  v:=s.result->c.primary_metric;
@@ -187,7 +197,9 @@ begin
  select * into c from model_exercises where id=p_exercise;
  if not found then raise exception 'Unknown exercise'; end if;
  update model_submissions set status='failed',completed_at=now(),error_category='infrastructure',queue_wait_ms=queue_wait_ms+greatest(0,(extract(epoch from (now()-lease_until))*1000)::bigint),claim_token=null,lease_until=null where exercise_id=p_exercise and status='running' and lease_until<now() and attempt_count>=c.max_attempts;
- select * into s from model_submissions where exercise_id=p_exercise and (status='queued' or (status='running' and lease_until<now() and attempt_count<c.max_attempts)) order by queued_at,id for update skip locked limit 1;
+ select * into s from model_submissions where exercise_id=p_exercise
+ and (p_exercise<>'twin-gates' or model_has_name(participant_id))
+ and (status='queued' or (status='running' and lease_until<now() and attempt_count<c.max_attempts)) order by queued_at,id for update skip locked limit 1;
  if not found then return null; end if;
  update model_submissions set status='running',started_at=now(),queue_wait_ms=queue_wait_ms+greatest(0,(extract(epoch from (now()-case when s.status='queued' then s.queued_at else s.lease_until end))*1000)::bigint),attempt_count=attempt_count+1,claim_token=token,lease_until=now()+make_interval(secs=>c.lease_seconds) where id=s.id returning * into s;
  return jsonb_build_object('submission_id',s.id,'exercise_id',s.exercise_id,'claim_token',token,'attempt',s.attempt_count,'lease_until',s.lease_until,'bucket','model-artifacts','model_path',s.model_path,'weights_path',s.weights_path,'model_sha256',s.model_sha256,'weights_sha256',s.weights_sha256);

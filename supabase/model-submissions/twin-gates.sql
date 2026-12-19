@@ -58,6 +58,7 @@ insert into gate_entries(participant,incumbent)
 
 create or replace view public.gate_ready as
  select p.id from gate_pairs p where p.finished is null and
+ not exists(select from model_submissions s where s.id in (p.a,p.b) and not model_has_name(s.participant_id)) and
  case when p.qualifier then exists(select from gate_entries e where e.pending=p.id and e.incumbent=p.b)
  else exists(select from model_leaderboard where submission_id=p.a)
  and (p.b is null or exists(select from model_leaderboard where submission_id=p.b)) end;
@@ -98,7 +99,7 @@ begin
  select new.submission_id,opponent,bot from (
    select s.id opponent,null::text bot,abs((s.result->>'elo')::numeric-1200) distance
    from model_leaderboard l join model_submissions s on s.id=l.submission_id
-   where l.exercise_id='twin-gates' and l.participant_id<>new.participant_id
+   where l.exercise_id='twin-gates' and l.participant_id<>new.participant_id and model_has_name(l.participant_id)
    union all select null,'Greedy',10000
    union all select null,'Random',10001
  ) pool order by distance,random() limit opponents on conflict do nothing;
@@ -127,10 +128,10 @@ begin
  -- Let the final roster settle before drawing the last round.
  if due=last_slot and exists(
   select from gate_entries e join gate_pairs p on p.id=e.pending
-  where p.finished is null and (p.attempts<3 or p.expires>p_now)
+  where p.finished is null and model_has_name(e.participant) and (p.attempts<3 or p.expires>p_now)
  ) then return; end if;
  select array_agg(submission_id order by random()) into pool
- from model_leaderboard where exercise_id='twin-gates';
+ from model_leaderboard where exercise_id='twin-gates' and model_has_name(participant_id);
  if cardinality(pool)%2=1 then
   select l.submission_id into sitting from model_leaderboard l
   where l.submission_id=any(pool)
@@ -252,6 +253,7 @@ language sql stable security definer set search_path=public,pg_temp as $$
   where p_participant in (a.participant_id,b.participant_id)
  )
  select model_dashboard(p_participant,p_exercise)||jsonb_build_object(
+ 'name',case when model_has_name(p_participant) then (select display_name from model_participants where id=p_participant) end,
  'closed',exists(select from model_exercises where id='twin-gates' and deadline<=now()),
  'incumbent',(select incumbent from gate_entries where participant=p_participant),
  'qualifiers',coalesce((select jsonb_object_agg(m.a::text,

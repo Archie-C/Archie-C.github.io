@@ -136,6 +136,7 @@ const endpoint =
 const message = el("message"),
   upload = el("upload");
 let config,
+  savedName = "",
   closedForUploads = false,
   busy = false,
   refreshTimer;
@@ -160,14 +161,38 @@ async function api(action, body, file) {
   if (!response.ok) throw Error(data.error || "Arena unavailable");
   return data;
 }
+const nickname = el("nickname");
+function displayName(value) {
+  const name = (value || "").trim();
+  return name.toLowerCase() === "anonymous" ? "" : name;
+}
+function canSubmit() {
+  return Boolean(
+    config &&
+      !closedForUploads &&
+      savedName &&
+      nickname.value.trim() === savedName,
+  );
+}
+function updateControls() {
+  upload.querySelector("button").disabled = busy || !canSubmit();
+  el("nameForm").querySelector("button").disabled =
+    busy ||
+    !config ||
+    !displayName(nickname.value) ||
+    nickname.value.trim() === savedName;
+}
+nickname.addEventListener("input", updateControls);
 function draw(data) {
   config = data.arena ? data.config : null;
   if (!config)
     throw Error(
       "Arena pending deployment. You can train locally and watch the examples.",
     );
-  if (document.activeElement !== el("nickname"))
-    el("nickname").value = data.name || "";
+  const wasEditing = nickname.value !== savedName;
+  savedName = displayName(data.name);
+  if (!wasEditing || nickname.value.trim() === savedName)
+    nickname.value = savedName;
   const attempts = el("attempts"),
     players = el("players"),
     matches = el("matches");
@@ -205,7 +230,7 @@ function draw(data) {
               : "Publish"),
       );
       button.disabled = Boolean(
-        status || ((data.closed || qualifying) && !s.selected),
+        status || ((!savedName || data.closed || qualifying) && !s.selected),
       );
       button.onclick = () =>
         run(() => api("publish", { id: s.selected ? null : s.id }));
@@ -274,7 +299,11 @@ async function run(action) {
     draw(data);
     closedForUploads = !!data.closed;
     message.textContent =
-      (data.closed ? "Submissions closed. " : "") +
+      (data.closed
+        ? "Submissions closed. "
+        : !savedName
+          ? "Save a display name to submit your model. "
+          : "") +
       (data.pending
         ? "Matches in progress. Standings refresh automatically."
         : "Private attempts · " + data.submissions.length);
@@ -282,18 +311,19 @@ async function run(action) {
     message.textContent = "Arena unavailable or request failed. " + e.message;
   } finally {
     busy = false;
-    buttons.forEach((b) => {
-      b.disabled = !config || (closedForUploads && !!b.closest("#upload"));
-    });
+    buttons.forEach((b) => (b.disabled = !config));
+    updateControls();
     refreshTimer = setTimeout(() => run(), config ? 15000 : 60000);
   }
 }
 el("nameForm").onsubmit = (e) => {
   e.preventDefault();
-  run(() => api("name", { name: el("nickname").value.trim() }));
+  const name = displayName(nickname.value);
+  if (name && name !== savedName) run(() => api("name", { name }));
 };
 upload.onsubmit = (e) => {
   e.preventDefault();
+  if (!canSubmit()) return;
   run(async () => {
     const files = [el("source").files[0], el("weights").files[0]];
     if (files[0].name !== "model.py" || files[1].name !== "weights.safetensors")

@@ -14,6 +14,7 @@ try {
     actions = [];
   page.on("pageerror", (err) => failures.push(err.message));
   const data = {
+    name: "Anonymous",
     config: { model_max_bytes: 131072, weights_max_bytes: 20971520 },
     submissions: [],
     leaderboard: [],
@@ -25,6 +26,7 @@ try {
     if (!url.pathname.endsWith("/model-submissions")) return r.abort();
     const action = url.searchParams.get("action");
     actions.push(action);
+    if (action === "name") data.name = r.request().postDataJSON().name;
     assert.equal(url.searchParams.get("exercise"), "twin-gates");
     if (action === "queue")
       data.submissions = [
@@ -84,6 +86,22 @@ try {
     await page.locator("#seek").press("End");
     assert.match(await page.textContent("#caption"), /gate/);
   }
+  await page.getByText(/Save a display name to submit/).waitFor();
+  assert.equal(await page.inputValue("#nickname"), "");
+  assert.ok(await page.isDisabled("#upload button"));
+  for (const name of ["   ", " Anonymous ", "anONYmous"]) {
+    await page.fill("#nickname", name);
+    assert.ok(await page.isDisabled("#nameForm button"));
+  }
+  await page.fill("#nickname", "Ada");
+  assert.ok(await page.isDisabled("#upload button"));
+  assert.ok(!actions.includes("create"));
+  await page.click("#nameForm button");
+  await page.waitForSelector("#upload button:enabled");
+  assert.equal(data.name, "Ada");
+  await page.reload();
+  await page.waitForSelector("#upload button:enabled");
+  assert.equal(await page.inputValue("#nickname"), "Ada");
   for (const [id, name] of [
     ["source", "model.py"],
     ["weights", "weights.safetensors"],

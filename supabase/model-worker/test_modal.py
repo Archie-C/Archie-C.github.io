@@ -55,7 +55,7 @@ class ModalTests(unittest.TestCase):
         modal.Image = mock.Mock()
         modal.Image.debian_slim.return_value = image
         modal.Secret = mock.Mock()
-        modal.Period = mock.Mock()
+        modal.Cron = mock.Mock()
         modal.is_local = mock.Mock(return_value=True)
         modal.fastapi_endpoint = mock.Mock(side_effect=lambda **kwargs: lambda function: function)
         app = mock.Mock()
@@ -73,6 +73,13 @@ class ModalTests(unittest.TestCase):
         with mock.patch.dict(sys.modules, {'modal': modal}):
             spec.loader.exec_module(module)
             self.assertEqual(module.notify_queued(), {'accepted': True})
+            module.consume_gates.spawn.assert_not_called()
+            self.assertEqual(module.notify_queued('twin-gates'), {'accepted': True})
+            self.assertEqual(module.notify_queued('other'), {'accepted': False})
+            gates = types.SimpleNamespace(consume=mock.Mock(side_effect=[True, True, False]))
+            with mock.patch.dict(sys.modules, {'gates': gates, 'worker': mock.Mock()}):
+                module.consume_gates()
+                self.assertEqual(gates.consume.call_count, 3)
             worker = types.SimpleNamespace(test_version=mock.Mock(), API=mock.Mock(), run_job=mock.Mock())
             worker.API.return_value.json.return_value = {'claim': {'submission_id': 'queued-job'}}
             with mock.patch.dict(sys.modules, {'worker': worker}), mock.patch.dict(module.os.environ, {}, clear=False):
@@ -81,7 +88,8 @@ class ModalTests(unittest.TestCase):
             worker.run_job.assert_called_once_with(worker.API.return_value, {'submission_id': 'queued-job'}, 1800)
         module.consume_queue.spawn.assert_called_once_with()
         module.consume_gates.spawn.assert_called_once_with()
-        modal.Period.assert_called_once_with(minutes=15)
+        modal.Cron.assert_called_once_with('0 */4 * * *')
+        self.assertIs(dict(registered)['consume_gates']['schedule'], modal.Cron.return_value)
         for call in image.add_local_file.call_args_list:
             self.assertTrue(call.args[1].startswith('/'), call.args[1])
             self.assertNotIn('\\', call.args[1])
@@ -96,7 +104,7 @@ class ModalTests(unittest.TestCase):
         modal.Image = mock.Mock()
         modal.Image.debian_slim.return_value = image
         modal.Secret = mock.Mock()
-        modal.Period = mock.Mock()
+        modal.Cron = mock.Mock()
         modal.is_local = mock.Mock(return_value=False)
         modal.fastapi_endpoint = mock.Mock(side_effect=lambda **kwargs: lambda function: function)
         app = mock.Mock()

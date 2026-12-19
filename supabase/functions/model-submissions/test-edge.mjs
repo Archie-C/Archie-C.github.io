@@ -20,6 +20,13 @@ const validId='22222222-2222-4222-8222-222222222222';
 const queue=()=>handler(req('queue',{method:'POST',headers:{cookie:cookiePair},body:JSON.stringify({id:validId})}));
 response=await queue();assert.equal(response.status,200);await Promise.all(pending.splice(0));
 assert.equal(notifications.length,1);assert.equal(notifications[0].options.headers['Modal-Key'],'proxy-key');assert.equal(notifications[0].options.headers['Modal-Secret'],'proxy-secret');assert.equal(notifications[0].options.redirect,'error');assert.equal(notifications[0].options.body,undefined);
+assert.equal(new URL(notifications[0].url).searchParams.get('exercise'),'nn-rocket');
+for (const action of ['queue','publish']) {
+ const response=await handler(req(action+'&exercise=twin-gates',{method:'POST',headers:{cookie:cookiePair},body:JSON.stringify({id:validId})}));
+ assert.equal(response.status,200);
+ await Promise.all(pending.splice(0));
+ assert.equal(new URL(notifications.pop().url).searchParams.get('exercise'),'twin-gates');
+}
 failQueue=true;response=await queue();assert.equal(response.status,409);assert.equal(notifications.length,1);failQueue=false;
 notifyStatus=503;response=await queue();assert.equal(response.status,200);await Promise.all(pending.splice(0));assert.equal(notifications.length,2);
 settings.MODEL_MODAL_TRIGGER_URL='https://evil.example/steal';response=await queue();assert.equal(response.status,200);await Promise.all(pending.splice(0));assert.equal(notifications.length,2);

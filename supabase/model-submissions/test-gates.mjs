@@ -25,11 +25,33 @@ try {
       [String(i)],
     );
     first ??= id;
+    if (i === 0) {
+      assert.equal(
+        (await one("select gate_dashboard($1,'twin-gates') d", [id])).d.name,
+        null,
+      );
+      await assert.rejects(
+        one("select model_create($1,'twin-gates')", [id]),
+        /Save a display name/,
+      );
+      await one("select model_create($1,'nn-rocket')", [id]);
+      await one("select model_name($1,'  aNoNyMoUs  ')", [id]);
+      await assert.rejects(
+        one("select model_create($1,'twin-gates')", [id]),
+        /Save a display name/,
+      );
+    }
     const s = await one(
       `insert into model_submissions(participant_id,exercise_id,status,model_path,weights_path,result)
    values ($1,'twin-gates','completed',$2,$3,'{"elo":1200,"wins":0,"losses":0,"draws":0}') returning id`,
       [id, i + "m", i + "w"],
     );
+    if (i === 0)
+      await assert.rejects(
+        one("select model_publish($1,'twin-gates',$2)", [id, s.id]),
+        /Save a display name/,
+      );
+    await one("select model_name($1,$2)", [id, "Student " + i]);
     await one("select model_publish($1,'twin-gates',$2)", [id, s.id]);
   }
   let count = 0;
@@ -74,6 +96,9 @@ try {
    values ($1,'twin-gates','queued','replacement/model','replacement/weights',null) returning id`,
     [first],
   );
+  await one("select model_name($1,'Anonymous')", [first]);
+  assert.equal((await one("select model_claim('twin-gates') job")).job, null);
+  await one("select model_name($1,'Student 0')", [first]);
   const { job } = await one("select model_claim('twin-gates') job");
   assert.equal(job.submission_id, replacement);
   await one(

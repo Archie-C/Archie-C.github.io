@@ -11,7 +11,7 @@ class UserError extends Error { status: number; constructor(message: string,stat
 async function rpc(name: string, data: object) {
  const r = await fetch(`${base}/rest/v1/rpc/${name}`,{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(data)});
  if (!r.ok) { const err = await r.json().catch(()=>({}));
-   const allowed = ['Submissions are closed','Too many active submissions','Please wait before submitting again','Upload unavailable','Submission cannot be queued','Both valid files are required','Name must be 1 to 40 characters','Only completed submissions with a score can be published'];
+   const allowed = ['Save a display name first','Submissions are closed','Too many active submissions','Please wait before submitting again','Upload unavailable','Submission cannot be queued','Both valid files are required','Name must be 1 to 40 characters','Only completed submissions with a score can be published'];
    if (allowed.includes(err.message)) throw new UserError(err.message,409);
    throw Error('Database request failed');
  }
@@ -19,13 +19,15 @@ async function rpc(name: string, data: object) {
 }
 // Best-effort wake-up: the database queue remains authoritative. A failed
 // notification requires a later trigger or manual intervention.
-async function notifyModal() {
+async function notifyModal(exercise: string) {
+ if (exercise!=='twin-gates' && exercise!=='nn-rocket') return;
  const endpoint = Deno.env.get('MODEL_MODAL_TRIGGER_URL') || '';
  const proxyKey = Deno.env.get('MODEL_MODAL_PROXY_KEY') || '';
  const proxySecret = Deno.env.get('MODEL_MODAL_PROXY_SECRET') || '';
  try {
   const url = new URL(endpoint);
   if (url.protocol !== 'https:' || !url.hostname.endsWith('.modal.run') || url.username || url.password || url.port || url.search || url.hash || !proxyKey || !proxySecret) throw Error();
+  url.searchParams.set('exercise',exercise);
   const response = await fetch(url.href, {method:'POST', headers:{'Modal-Key':proxyKey,'Modal-Secret':proxySecret}, redirect:'error', signal:AbortSignal.timeout(25000)});
   if (!response.ok) throw Error();
  } catch { console.error('Modal notification failed; queued work requires another trigger or manual intervention'); }
@@ -93,9 +95,14 @@ Deno.serve(async (request: Request) => {
   }
   const data=await readJson(request);
   if (action==='create') return reply(await rpc('model_create',{p_participant:participant,p_exercise:exercise}));
-  if (action==='queue' || action==='abort') { if(action==='queue') await rpc('model_rate',{p_participant:participant,p_action:'queue'}); await rpc(`model_${action}`,{p_participant:participant,p_submission:getId(data.id)}); if(action==='queue') EdgeRuntime.waitUntil(notifyModal()); return reply({ok:true}); }
-  if (action==='name') { if(typeof data.name!=='string') throw new UserError('Invalid name'); await rpc('model_name',{p_participant:participant,p_name:data.name}); return reply({ok:true}); }
-  if (action==='publish') { const id=data.id===null?null:getId(data.id); await rpc('model_publish',{p_participant:participant,p_exercise:exercise,p_submission:id}); if(exercise==='twin-gates' && id) EdgeRuntime.waitUntil(notifyModal()); return reply({ok:true}); }
+  if (action==='queue' || action==='abort') { if(action==='queue') await rpc('model_rate',{p_participant:participant,p_action:'queue'}); await rpc(`model_${action}`,{p_participant:participant,p_submission:getId(data.id)}); if(action==='queue') EdgeRuntime.waitUntil(notifyModal(exercise)); return reply({ok:true}); }
+  if (action==='name') {
+   if(typeof data.name!=='string') throw new UserError('Invalid name');
+   if(exercise==='twin-gates' && (!data.name.trim() || data.name.trim().toLowerCase()==='anonymous'))
+    throw new UserError('Choose a display name other than Anonymous.');
+   await rpc('model_name',{p_participant:participant,p_name:data.name}); return reply({ok:true});
+  }
+  if (action==='publish') { const id=data.id===null?null:getId(data.id); await rpc('model_publish',{p_participant:participant,p_exercise:exercise,p_submission:id}); if(exercise==='twin-gates' && id) EdgeRuntime.waitUntil(notifyModal(exercise)); return reply({ok:true}); }
   throw new UserError('Unknown action',404);
  } catch(error) {
   if (error instanceof UserError) return reply({error:error.message},error.status);

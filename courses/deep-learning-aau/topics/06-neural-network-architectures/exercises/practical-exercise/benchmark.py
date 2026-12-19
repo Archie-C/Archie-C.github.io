@@ -2,16 +2,18 @@ import random,time
 import numpy as np
 import torch
 from reference import Policy
-from lab import Games,epoch,policy,play
+from lab import Games,epoch,policy,play,training_device
 from game import START,state
 
 torch.set_num_threads(4)
+device = training_device()
+print('Training device', device)
 data=Games()
 players=[]
 for history in (False,True):
     torch.manual_seed(7)
     np.random.seed(7)
-    model=Policy(history)
+    model=Policy(history).to(device)
     opt=torch.optim.Adam(model.parameters(),lr=.003)
     start=time.monotonic()
     for i in range(4):

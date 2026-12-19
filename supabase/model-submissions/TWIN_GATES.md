@@ -5,7 +5,7 @@ the arena. Deploy the services below to enable online submissions.
 
 ## Existing rocket installation
 
-1. Apply [twin-gates.sql](twin-gates.sql) in the Supabase SQL editor as the
+1. Apply [setup.sql](setup.sql) and then [twin-gates.sql](twin-gates.sql) in the Supabase SQL editor as the
    database owner. For a fresh project first follow [setup](README.md) and
    the [Modal setup](../model-worker/README.md). The migration is repeatable.
 2. From the repository root, using the existing linked Supabase project and
@@ -17,9 +17,11 @@ the arena. Deploy the services below to enable online submissions.
 
    Both functions do their own authentication. Preserve the existing
    MODEL_WORKER_TOKEN, site origin, Modal proxy settings and rocket secrets.
-   The same protected notification URL now wakes both consumers. The
-   15-minute recovery schedule runs only for Twin Gates. Budget for those
-   checks even when the arena is idle.
+   Deploy the submission function before the Modal app. The protected
+   notification URL now receives the exercise ID as a query parameter.
+   Rocket uploads start only the rocket worker. Twin Gates submissions and
+   publications start only the chess worker. An untagged legacy request
+   defaults to the rocket worker.
 3. Publish the static site through the normal Pages workflow. Confirm the
    configured origin matches the domain. Test using two browser profiles.
    Upload two completed models with matching weights, wait for validation,
@@ -37,11 +39,18 @@ the arena. Deploy the services below to enable online submissions.
 
 ## Four-hour rounds
 
-For an existing installation, reapply twin-gates.sql, redeploy the Modal
-worker and publish the site. No additional cron job is needed. Each claim
-checks the current UTC slot (00, 04, 08, 12, 16 or 20). The existing 15-minute
-worker schedule normally starts each round within 15 minutes of the boundary.
-An outage skips missed rounds and resumes with the latest due round.
+For the scheduling update alone, deploy model-submissions and then the
+Modal app. No database changes are needed. Modal runs the chess worker
+at 00, 04, 08, 12, 16 and 20 UTC using `0 */4 * * *`. Each match claim
+checks the current UTC slot, so a notification near a round boundary
+cannot duplicate a draw. An outage skips missed rounds and resumes with
+the latest due round.
+
+The worker processes consecutive jobs until the queue is empty, then
+returns immediately. After about 42 minutes of continuous processing it
+hands off to another invocation to leave time for sandbox cleanup.
+There is no separate recovery timer. A missed notification or an expired
+lease can wait until the next chess event or four-hour round.
 
 **A null deadline keeps rounds running indefinitely.** Set an absolute
 timestamp with a timezone in the Supabase SQL editor. Replace the placeholder
@@ -54,7 +63,8 @@ with the actual submission cutoff.
 The deadline blocks uploads and new challenges. Pending qualifiers finish
 before the final draw on the first UTC boundary strictly after the cutoff.
 Already queued games drain normally. No further rounds are created. The
-15-minute recovery checks continue. To inspect recent draws, run
+four-hour schedule still wakes the worker to check for work until you
+disable it. To inspect recent draws, run
 
     select r.slot, r.bye, count(p.id) as pairings, count(p.finished) as completed
     from public.gate_rounds r left join public.gate_pairs p on p.round_slot=r.slot
@@ -78,7 +88,10 @@ The ledger uses a 1200 starting rating and sequential Elo updates with K=32.
 Random and Greedy are fixed reference opponents at 900 and 1200. Peer
 ratings move in opposite directions. Ratings below 40 ranked games are provisional.
 
-Reapply twin-gates.sql to upgrade an existing arena. The first publication
+For the display name requirement, reapply both SQL files in order, redeploy
+the model-submissions function and publish the site. Twin Gates uses the
+existing browser identity. Anonymous entries need a saved display name
+before the worker can claim validation or match jobs. The first publication
 gets up to ten ranked opponents. Replacements first face the last published
 model, even when it is hidden. Only a score above 1 out of 2 promotes the
 challenger and schedules up to nine ranked opponents for a new entry.
