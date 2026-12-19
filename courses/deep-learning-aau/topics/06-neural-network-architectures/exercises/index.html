@@ -15,13 +15,41 @@
 <link rel="icon" href="/design_system/assets/favicon.svg">
 <link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preload" href="/design_system/fonts/local.css" as="style">
 <link rel="stylesheet" href="/design_system/colors_and_type.css">
 <link rel="stylesheet" href="/design_system/accessibility.css">
 <link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
 <script defer src="/courses/deep-learning-aau/search.js"></script>
 <!-- /site:head -->
-<link rel="stylesheet" href="/courses/deep-learning-aau/styles/exercises.css"></head><body>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.querySelector('main'), {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/exercises.css">
+<style>
+  .instructions { margin-bottom: var(--space-5); }
+  .question-content > ol > li { margin-block: var(--space-5); }
+  .matrices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    justify-content: center;
+    align-items: center;
+    margin-block: var(--space-4);
+  }
+  .question-content .katex-display { overflow-x: auto; }
+  .question-content figure { margin: var(--space-4) 0; }
+  .question-content img { display: block; width: 100%; }
+  .question-content figcaption { margin-top: var(--space-2); font-size: var(--text-sm); }
+  @media (max-width: 600px) {
+    .question-content .katex-display { padding: var(--space-2); font-size: 0.88em; }
+    .question-content figure { margin-left: -26px; }
+  }
+  @media (max-width: 370px) {
+    .question .question-content { margin-left: -50px; }
+  }
+</style></head><body>
 <a class="skip-site" href="#page-title">Skip to content</a><div class="frame"><!-- site:header -->
 <div class="topbar">
 <a href="/" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
@@ -40,12 +68,188 @@
 <!-- /site:header -->
 <main class="content">
 <h1 id="page-title" tabindex="-1">Neural network architectures exercises 2026</h1>
-<p class="standfirst">Exercises on embeddings, convolutional networks and recurrent networks.</p>
+<p class="standfirst">Each question starts with the intuition behind a layer, then moves from small calculations to the mathematics of learning.</p>
+<nav class="exercise-nav" aria-label="Exercise navigation">
+<a href="#question-1">Convolutions</a>
+<a href="#question-2">Recurrent layers</a>
+<a href="#question-3">Embeddings</a>
+<a href="#practical">Practical exercise</a>
+</nav>
+<div class="question-content instructions">
+<p>When a part asks for intuition, answer in words. You don’t need equations for those parts. Unless stated otherwise, assume that the learning rate $\eta$ is positive. All figures are illustrative.</p>
+<p>Gradients of scalar losses with respect to vectors are column vectors. For matrices, the gradient has the same shape as the matrix.</p>
+<p><strong>Submit your answers to questions 1–3 on Moodle as a single PDF.</strong> Other formats, including .docx, won’t be accepted.</p>
+</div>
 <ol class="question-list">
 <li class="question">
-<span class="question-number">1–3</span>
-<div><h2 class="question-title">Written exercises</h2>
-<div class="question-content"><p>The three written exercises will follow.</p></div></div>
+<span class="question-number">01</span>
+<div><h2 class="question-title" id="question-1">Convolutional layers</h2>
+<div class="question-content">
+<p>You want a network that recognises cats in $224 \times 224$ greyscale photos.</p>
+<ol type="a">
+<li><strong>Why convolution?</strong>
+<ol type="i">
+<li>A first idea is a fully connected layer with $224 \times 224$ inputs and the same number of hidden units. Roughly how many weights is that? Why is this a problem, beyond memory alone?</li>
+<li>Useful clues, such as an ear’s edge or the texture of fur, occupy only a small part of the image. Explain why it makes sense for each unit to look at a small <em>local</em> patch instead of the whole image.</li>
+<li>A cat’s ear looks the same whether it appears at the top left or the bottom right of the photo. Explain why it then makes sense to use the same detector at every position (<em>weight sharing</em>).</li>
+</ol></li>
+<li><strong>A kernel is a pattern detector.</strong> A $2 \times 2$ kernel produces one number for each $2 \times 2$ patch. Multiply the patch and the kernel elementwise and add up the results. Consider the kernel
+$$\mathbf K = \begin{pmatrix}1 &amp; -1 \\ 1 &amp; -1\end{pmatrix}$$
+and the four patches below. Brighter pixels have larger values.
+<div class="matrices">
+<span>$\mathbf P_1=\begin{pmatrix}3 &amp; 3 \\ 3 &amp; 3\end{pmatrix}$</span>
+<span>$\mathbf P_2=\begin{pmatrix}5 &amp; 0 \\ 5 &amp; 0\end{pmatrix}$</span>
+<span>$\mathbf P_3=\begin{pmatrix}0 &amp; 5 \\ 0 &amp; 5\end{pmatrix}$</span>
+<span>$\mathbf P_4=\begin{pmatrix}5 &amp; 5 \\ 0 &amp; 0\end{pmatrix}$</span>
+</div>
+<ol type="i">
+<li>Calculate the response of $\mathbf K$ to each patch.</li>
+<li>Describe in words the pattern that $\mathbf K$ detects. Why does it give zero on $\mathbf P_1$ and $\mathbf P_4$?</li>
+</ol></li>
+<li><strong>Sliding the kernel.</strong> Apply $\mathbf K$ from (b) with stride 1 and no padding to each of the $4 \times 4$ images below.
+<div class="matrices">
+<span>$\mathbf X=\begin{pmatrix}5&amp;5&amp;0&amp;0\\5&amp;5&amp;0&amp;0\\5&amp;5&amp;0&amp;0\\5&amp;5&amp;0&amp;0\end{pmatrix}$</span>
+<span>$\mathbf X'=\begin{pmatrix}5&amp;5&amp;5&amp;0\\5&amp;5&amp;5&amp;0\\5&amp;5&amp;5&amp;0\\5&amp;5&amp;5&amp;0\end{pmatrix}$</span>
+</div>
+<ol type="i">
+<li>What is the size of each output feature map? Calculate both feature maps.</li>
+<li>$\mathbf X'$ is $\mathbf X$ with the edge moved one column to the right. Describe what happened to the feature map. This property is called <em>translation equivariance</em>. Explain why weight sharing guarantees it.</li>
+<li>Now take the <em>maximum</em> over each whole feature map (global max pooling). Compare the two results. Explain the difference between equivariance and <em>invariance</em>, and why a classifier usually wants invariance at the end.</li>
+</ol></li>
+<li><strong>Counting and seeing.</strong>
+<ol type="i">
+<li>A layer has $C_{\mathrm{in}}$ input channels and $C_{\mathrm{out}}$ kernels of size $k \times k$, each with one bias. How many parameters does it have? Evaluate this for $C_{\mathrm{in}}=3$, $C_{\mathrm{out}}=16$, $k=3$, and explain why the answer does not depend on the image size.</li>
+<li>Two $3 \times 3$ convolutional layers are stacked (stride 1). Sketch how many input pixels a single output unit of the <em>second</em> layer depends on. Why do deeper layers tend to detect larger, more complex patterns?</li>
+</ol></li>
+<li><strong>Learning a kernel.</strong> A $2 \times 2$ kernel with bias, followed by ReLU, is applied to a $3 \times 3$ input.
+$$Z_{ij}=\sum_{p=1}^2\sum_{q=1}^2 K_{pq}\,X_{i+p-1,j+q-1}+b$$
+$$H_{ij}=\operatorname{ReLU}(Z_{ij})$$
+Use the following values.
+<div class="matrices">
+<span>$\mathbf X=\begin{pmatrix}1&amp;2&amp;0\\0&amp;1&amp;3\\2&amp;1&amp;0\end{pmatrix}$</span>
+<span>$\mathbf K=\begin{pmatrix}1&amp;0\\-1&amp;2\end{pmatrix}$</span>
+<span>$b=-2$</span>
+</div>
+The loss is
+$$E=\frac12\sum_{i,j}(H_{ij}-2)^2.$$
+<ol type="i">
+<li>Calculate $\mathbf Z$, $\mathbf H$ and $E$.</li>
+<li>Calculate $\delta_{ij}=\frac{\partial E}{\partial Z_{ij}}$ for each output position. Which positions contribute nothing to learning, and why?</li>
+<li>Use
+$$\frac{\partial E}{\partial K_{pq}}=\sum_{i,j}\delta_{ij}\,X_{i+p-1,j+q-1}$$
+to calculate $\frac{\partial E}{\partial \mathbf K}$ and $\frac{\partial E}{\partial b}$. Explain why the gradient of a shared weight is a <em>sum</em> over all positions where it was used.</li>
+</ol></li>
+</ol>
+</div></div>
+</li>
+<li class="question">
+<span class="question-number">02</span>
+<div><h2 class="question-title" id="question-2">Recurrent layers</h2>
+<div class="question-content">
+<ol type="a">
+<li><strong>Why recurrence?</strong>
+<ol type="i">
+<li>A recurrent layer reads one token at a time and updates a hidden state $h_t$ from the previous state $h_{t-1}$ and the current input $x_t$. Explain in words what the hidden state is for.</li>
+<li>In “The keys that the man left on the table ____”, the network must choose between <em>was</em> and <em>were</em>. Which earlier word does it need to remember, and how many steps back is it? Why is this hard?</li>
+<li>The same weights are used at every time step. Explain why, and relate this to weight sharing in a convolutional layer.</li>
+</ol></li>
+<li><strong>Remembering and forgetting.</strong> Consider the simplest recurrent layer
+$$h_t=w\,h_{t-1}+x_t,\qquad h_0=0,$$
+and the input sequence $(x_1,x_2,x_3,x_4)=(1,0,0,0)$. There’s a single “event” at the start, then silence.
+<ol type="i">
+<li>Calculate $h_1,\ldots,h_4$ for $w=0.5$, $w=1$ and $w=1.5$.</li>
+<li>Describe in words what happens to the memory of the event in each case. Without calculating every step, estimate $h_{20}$ in each case.</li>
+<li>Which value of $w$ would you want if the network must remember the event for a long time? What goes wrong with each of the other two?</li>
+</ol></li>
+<li><strong>A forward pass.</strong> Now consider a recurrent layer with a ReLU and an output.
+$$a_t=w\,h_{t-1}+u\,x_t$$
+$$h_t=\operatorname{ReLU}(a_t),\qquad \hat y=v\,h_T$$
+<p>Use $h_0=0$, $T=3$, $(x_1,x_2,x_3)=(1,2,-1)$, $w=0.5$, $u=1$, $v=2$, $y=1$ and the loss $E=\frac12(\hat y-y)^2$.</p>
+<p>Draw the network <em>unrolled</em> in time, as a chain of three copies of the same cell. Calculate $a_t$ and $h_t$ for $t=1,2,3$, then $\hat y$ and $E$.</p></li>
+<li><strong>Reading gradient flow.</strong> During training, the error at the last step must travel backwards through the chain to reach earlier steps. Figure 1 shows how strongly the error at step $T$ still reaches step $k$, as a function of the distance $T-k$, for three recurrent networks. Note the logarithmic vertical axis.
+<figure>
+<img src="./gradient-flow.png" alt="All three curves start at 1. At a lag of 50 steps, A falls to about 0.0003, B stays at 1 and C rises to about 50. Each curve is straight on the logarithmic scale.">
+<figcaption>Figure 1. Gradient flow backwards through time in three recurrent networks.</figcaption>
+</figure>
+<ol type="i">
+<li>Describe the behaviour of each network in words, and match each one by behaviour to a value of $w$ in (b).</li>
+<li>Which network suffers from <em>vanishing</em> gradients and which from <em>exploding</em> gradients? Which network would struggle most to learn the <em>keys/were</em> dependency from (a), and why?</li>
+</ol></li>
+<li><strong>Backpropagation through time.</strong> For the network and numbers in (c), define $\delta_t=\frac{\partial E}{\partial a_t}$.
+<ol type="i">
+<li>Use the backward recursion
+$$\delta_3=(\hat y-y)\,v\,\operatorname{ReLU}'(a_3)$$
+$$\delta_t=\delta_{t+1}\,w\,\operatorname{ReLU}'(a_t)\quad(t&lt;3)$$
+to calculate $\delta_3$, $\delta_2$ and $\delta_1$. Explain in words where the factor $w$ comes from.</li>
+<li>Calculate $\frac{\partial E}{\partial w}=\sum_t\delta_t\,h_{t-1}$, $\frac{\partial E}{\partial u}=\sum_t\delta_t\,x_t$ and $\frac{\partial E}{\partial v}$. Explain why the first two are sums over time steps.</li>
+<li>How much does $|\delta_t|$ shrink at each step backwards, and why? Connect this to (b) and (d).</li>
+</ol></li>
+<li><strong>How LSTMs help.</strong> Part (e) shows that in a plain recurrent layer the error signal is multiplied by $w$ at every step backwards. With $w=0.5$ only $0.5^{100}\approx8\times10^{-31}$ of it survives over 100 steps. An LSTM keeps a separate cell state, updated <em>additively</em>,
+$$c_t=f_t\,c_{t-1}+i_t\,g_t,$$
+where the forget gate $f_t\in(0,1)$ is learned.
+<ol type="i">
+<li>Following only the path through the cell state, and treating the gates as constants, show that
+$$\frac{\partial c_T}{\partial c_k}=\prod_{t=k+1}^T f_t.$$</li>
+<li>If every $f_t=0.99$, what fraction of the error signal survives over 100 steps? Compare this with the plain recurrent layer, and explain in words why the LSTM can remember the <em>keys</em> in (a) for much longer.</li>
+</ol></li>
+</ol>
+</div></div>
+</li>
+<li class="question">
+<span class="question-number">03</span>
+<div><h2 class="question-title" id="question-3">Embedding layers</h2>
+<div class="question-content">
+<p>A vocabulary has $K$ words, and each word is first represented by a one-hot vector of length $K$.</p>
+<ol type="a">
+<li><strong>Why embeddings?</strong>
+<ol type="i">
+<li>What is the dot product between the one-hot vectors for <em>cat</em> and <em>dog</em>? For <em>cat</em> and <em>car</em>? What does this say about how one-hot vectors represent similarity?</li>
+<li>Why would it help a model if <em>cat</em> and <em>dog</em> had <em>similar</em> representations? Think about a sentence the model has seen with <em>cat</em> but never with <em>dog</em>.</li>
+</ol></li>
+<li><strong>A lookup table.</strong> Take a vocabulary of $K=4$ words, <em>cat</em>, <em>dog</em>, <em>car</em>, <em>the</em>, in that order. The rows of the embedding matrix $\mathbf V\in\mathbb R^{4\times2}$ are the word vectors.
+$$\mathbf V=\begin{pmatrix}1&amp;2\\1.2&amp;1.8\\-2&amp;0.5\\0.1&amp;0.1\end{pmatrix}.$$
+<ol type="i">
+<li>Compute $\mathbf x^\top\mathbf V$ for the one-hot vector $\mathbf x$ of <em>dog</em>. Explain why multiplying by a one-hot vector simply selects a row, and why libraries implement this as a lookup instead of a matrix product.</li>
+<li>Compute the cosine similarity of <em>cat</em> with <em>dog</em> and of <em>cat</em> with <em>car</em>. Compare with your answer to (a).</li>
+</ol></li>
+<li><strong>Geometry of meaning.</strong> The table below shows trained three-dimensional embeddings.
+<table>
+<thead><tr><th scope="col">Word</th><th scope="col">Vector</th></tr></thead>
+<tbody>
+<tr><th scope="row">man</th><td>$(2,1,0)$</td></tr>
+<tr><th scope="row">woman</th><td>$(2,-1,0)$</td></tr>
+<tr><th scope="row">king</th><td>$(2,1,3)$</td></tr>
+<tr><th scope="row">queen</th><td>$(2.1,-0.9,2.8)$</td></tr>
+<tr><th scope="row">prince</th><td>$(1.5,1,2.5)$</td></tr>
+<tr><th scope="row">apple</th><td>$(-1,0,0.5)$</td></tr>
+</tbody>
+</table>
+Compute $\mathbf q=\mathbf v_{\text{king}}-\mathbf v_{\text{man}}+\mathbf v_{\text{woman}}$. Which other word is it closest to? Explain the result in words.</li>
+<li><strong>Where the geometry comes from.</strong> Consider the training sentences “I fed the cat”, “I fed the dog”, “The cat slept”, “The dog slept” and “I parked the car”.
+<ol type="i">
+<li>The <em>distributional hypothesis</em> says that words appearing in similar contexts have similar meanings. Which pairs of words should end up with similar embeddings, and why?</li>
+<li>In each training step, only the embeddings of the words in the current batch are changed. What does this mean for words that appear very rarely?</li>
+</ol></li>
+<li><strong>Learning embeddings with skip-gram.</strong> Each word has an input vector $\mathbf v_w$ and an output vector $\mathbf u_w$. The model is trained to give a high score $\mathbf u_o^\top\mathbf v_c$ when $o$ really appears near centre word $c$, and a low score for a randomly sampled “negative” word $n$.
+$$E=-\ln\sigma(\mathbf u_o^\top\mathbf v_c)-\ln\sigma(-\mathbf u_n^\top\mathbf v_c),$$
+where $\sigma$ is the logistic sigmoid. Use the following vectors.
+<div class="matrices">
+<span>$\mathbf v_c=\begin{pmatrix}1\\1\end{pmatrix}$</span>
+<span>$\mathbf u_o=\begin{pmatrix}1\\0\end{pmatrix}$</span>
+<span>$\mathbf u_n=\begin{pmatrix}0\\-1\end{pmatrix}$</span>
+</div>
+<ol type="i">
+<li>Calculate $E$ to three decimal places.</li>
+<li>The gradient with respect to the centre word’s vector is
+$$\begin{aligned}
+\frac{\partial E}{\partial\mathbf v_c}&amp;=(\sigma(\mathbf u_o^\top\mathbf v_c)-1)\,\mathbf u_o\\
+&amp;\quad+\sigma(\mathbf u_n^\top\mathbf v_c)\,\mathbf u_n.
+\end{aligned}$$
+Evaluate it to three decimal places.</li>
+<li>Describe in words which way this gradient step moves $\mathbf v_c$ relative to $\mathbf u_o$ and $\mathbf u_n$. Use this to explain your answer to (d)(i) mathematically. Why do two words with the same context words end up with similar input vectors?</li>
+</ol></li>
+</ol>
+</div></div>
 </li>
 <li class="question">
 <span class="question-number">04</span>
