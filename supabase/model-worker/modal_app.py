@@ -3,6 +3,7 @@ from pathlib import Path, PurePosixPath
 import os
 import sys
 import time
+from functools import lru_cache
 
 import modal
 
@@ -10,6 +11,16 @@ REMOTE_ROOT = PurePosixPath("/opt/rocket-repo")
 REMOTE_WORKER = REMOTE_ROOT / "supabase/model-worker"
 REMOTE_PRACTICAL = REMOTE_ROOT / "courses/deep-learning-aau/topics/03-neural-networks/exercises/practical-exercise"
 app = modal.App("rocket-model-worker")
+
+@lru_cache(maxsize=1)
+def get_sandbox_image():
+    # Twin Gates runs inside the Function. Rocket runs in a child process.
+    # Only the worker image has the repository copy at REMOTE_WORKER.
+    directory = Path(__file__).resolve().parent if modal.is_local() else REMOTE_WORKER
+    return (modal.Image.debian_slim(python_version="3.11")
+        .run_commands("pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1")
+        .pip_install("safetensors==0.4.5")
+        .add_local_file(directory / "sandbox.py", "/opt/worker/sandbox.py", copy=True))
 
 # Modal imports this module from /root in each Function container, including the
 # lightweight web endpoint, which does not contain the repository. Only build
@@ -19,10 +30,6 @@ if modal.is_local():
     ROOT = Path(__file__).resolve().parents[2]
     WORKER = ROOT / "supabase/model-worker"
     PRACTICAL = ROOT / "courses/deep-learning-aau/topics/03-neural-networks/exercises/practical-exercise"
-    sandbox_image = (modal.Image.debian_slim(python_version="3.11")
-        .run_commands("pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1")
-        .pip_install("safetensors==0.4.5")
-        .add_local_file(WORKER / "sandbox.py", "/opt/worker/sandbox.py", copy=True))
     worker_image = modal.Image.debian_slim(python_version="3.11").pip_install("numpy==1.26.4", "modal==1.6.4")
     for filename in ("worker.py", "evaluate.py", "modal_app.py", "sandbox.py", "gates.py", "private_cases.py", "Dockerfile"):
         worker_image = worker_image.add_local_file(WORKER / filename, str(REMOTE_WORKER / filename), copy=True)
@@ -33,7 +40,6 @@ if modal.is_local():
         worker_image = worker_image.add_local_file(PRACTICAL / filename, str(REMOTE_PRACTICAL / filename), copy=True)
 else:
     # The images are already selected when the deployed Functions start.
-    sandbox_image = None
     worker_image = modal.Image.debian_slim(python_version="3.11")
 
 

@@ -2,6 +2,7 @@ import importlib.util
 import sys
 import types
 import unittest
+import numpy  # Load once before patch.dict restores sys.modules between tests.
 from unittest import mock
 from pathlib import Path
 
@@ -34,12 +35,13 @@ class ModalTests(unittest.TestCase):
         stream_type = types.ModuleType('modal.stream_type')
         stream_type.StreamType = types.SimpleNamespace(DEVNULL='discard')
         app = types.ModuleType('modal_app')
-        app.sandbox_image = object()
+        app.get_sandbox_image = mock.Mock(return_value=object())
         with mock.patch.dict(sys.modules, {'modal': modal, 'modal.stream_type': stream_type, 'modal_app': app}):
             model = self.evaluate.ModalModel('artifacts', 'job-name')
             self.assertEqual(model.predict(self.evaluate.np.zeros(12)), (0.5, 0.1))
             model.close()
         kwargs = modal.Sandbox.create.call_args.kwargs
+        self.assertIs(kwargs['image'], app.get_sandbox_image.return_value)
         self.assertTrue(kwargs['block_network'])
         self.assertNotIn('secrets', kwargs)
         self.assertEqual(sandbox.filesystem.copy_from_local.call_count, 2)
@@ -115,7 +117,11 @@ class ModalTests(unittest.TestCase):
         with mock.patch.dict(sys.modules, {'modal': modal}):
             exec(compile(source, namespace['__file__'], 'exec'), namespace)
         image.add_local_file.assert_not_called()
-        self.assertIsNone(namespace['sandbox_image'])
+        image.run_commands.return_value = image
+        sandbox = namespace['get_sandbox_image']()
+        self.assertIs(sandbox, image.add_local_file.return_value)
+        self.assertEqual(str(image.add_local_file.call_args.args[0]),
+                         '/opt/rocket-repo/supabase/model-worker/sandbox.py')
         self.assertTrue(callable(namespace['notify_queued']))
 
     def test_batch_uses_one_flush_for_multiple_observations(self):
@@ -143,7 +149,7 @@ class ModalTests(unittest.TestCase):
         stream_type = types.ModuleType('modal.stream_type')
         stream_type.StreamType = types.SimpleNamespace(DEVNULL='discard')
         app = types.ModuleType('modal_app')
-        app.sandbox_image = object()
+        app.get_sandbox_image = mock.Mock(return_value=object())
         with mock.patch.dict(sys.modules, {'modal': modal, 'modal.stream_type': stream_type, 'modal_app': app}):
             with self.assertRaises(OSError):
                 self.evaluate.ModalModel('artifacts', 'job-name')
