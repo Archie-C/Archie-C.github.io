@@ -1,5 +1,10 @@
 # Twin Gates | Neural Network Architectures
 
+You must make **two informed changes** to the supplied MLP or its training procedure. At least one change must introduce **a CNN, an RNN or a learned embedding**.
+For each change, explain what you expect it to improve and why. Then check your prediction against validation accuracy and results from games against the baseline.
+
+For example, try a CNN with 3 × 3 filters to recognise nearby threats. Then test whether removing pooling helps the model distinguish a threat beside a gate from one in the centre.
+
 Train a model to predict Fairy-Stockfish’s preferred move and compare its
 playing strength with the supplied MLP. The download includes the recorded
 games and a local referee. You can run the exercise on a CPU without
