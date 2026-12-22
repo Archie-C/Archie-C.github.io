@@ -381,7 +381,20 @@
             "live": false
           }
         ],
-        "resources": []
+        "resources": [
+          {
+            "url": "/courses/deep-learning-aau/topics/04-gradient-descent/exercises/",
+            "title": "Gradient descent exercises 2026",
+            "description": "Explore learning rates, convergence and preconditioning using quadratic losses and training curves.",
+            "short": "Exercises"
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/04-gradient-descent/exercises/answers/",
+            "title": "Gradient descent exercise answers 2026",
+            "description": "Worked solutions to the 2026 gradient descent exercises. Explore learning rates, convergence and preconditioning using quadratic losses and training curves.",
+            "short": "Written answers"
+          }
+        ]
       },
       {
         "url": "/courses/deep-learning-aau/topics/05-backpropagation/",
@@ -446,7 +459,20 @@
             "live": false
           }
         ],
-        "resources": []
+        "resources": [
+          {
+            "url": "/courses/deep-learning-aau/topics/05-backpropagation/exercises/",
+            "title": "Backpropagation exercises 2026",
+            "description": "Work through a two-layer network, derive mini-batch gradients and study gradient propagation in deep networks.",
+            "short": "Exercises"
+          },
+          {
+            "url": "/courses/deep-learning-aau/topics/05-backpropagation/exercises/answers/",
+            "title": "Backpropagation exercise answers 2026",
+            "description": "Worked solutions to the 2026 backpropagation exercises. Work through a two-layer network, derive mini-batch gradients and study gradient propagation in deep networks.",
+            "short": "Written answers"
+          }
+        ]
       },
       {
         "url": "/courses/deep-learning-aau/topics/06-neural-network-architectures/",

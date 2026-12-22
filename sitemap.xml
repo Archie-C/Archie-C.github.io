@@ -47,6 +47,8 @@
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/adaptive-optimization/</loc></url>
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/parameter-initialization-and-data-normalization/</loc></url>
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/batch-normalization-and-layer-normalization/</loc></url>
+  <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/exercises/</loc></url>
+  <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/exercises/answers/</loc></url>
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/</loc></url>
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/why-backpropagation/</loc></url>
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/chain-rule-and-local-gradients/</loc></url>
@@ -55,6 +57,8 @@
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/numerical-differentiation-and-gradient-checking/</loc></url>
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/automatic-differentiation/</loc></url>
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/jacobians-hessians-and-higher-order-derivatives/</loc></url>
+  <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/exercises/</loc></url>
+  <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/exercises/answers/</loc></url>
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/</loc></url>
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/embeddings/</loc></url>
   <url><loc>https://archie-c.github.io/courses/deep-learning-aau/topics/06-neural-network-architectures/convolutional-neural-networks/</loc></url>
