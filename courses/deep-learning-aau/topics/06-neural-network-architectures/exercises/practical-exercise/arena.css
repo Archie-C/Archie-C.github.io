@@ -73,6 +73,24 @@
   place-items: center;
   z-index: 1;
 }
+#board span:not(:empty) {
+  padding-top: 10%;
+}
+#board span:not(:empty)::after {
+  content: "";
+  position: absolute;
+  top: 15%;
+  left: 32%;
+  width: 46%;
+  aspect-ratio: 48 / 32;
+  transform-origin: 39% 70%;
+  transform: var(--hat-transform);
+  background: url("santa-hat.svg") center / contain no-repeat;
+}
+#board span.pawn::after,
+#board span.knight::after {
+  top: 19%;
+}
 #board .dark {
   background: color-mix(in srgb, var(--fg-4) 54%, var(--bg-2));
 }

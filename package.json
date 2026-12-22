@@ -5,6 +5,8 @@
   "scripts": {
     "build": "node tools/generate-site.mjs",
     "dev": "node tools/dev.mjs",
+    "tex": "latexmk -cd -pdf",
+    "tex:watch": "latexmk -cd -pdf -pvc -view=none",
     "check": "node tools/generate-site.mjs --check && node tools/validate-site.mjs",
     "test": "npm run check && node tools/browser.mjs"
   },

@@ -1,0 +1,1157 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\title{Gradient Descent and Backpropagation Exercise Answers 2026}
+\author{Archie}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Question 1}
+Given a loss function $E(w) = \frac{1}{2}(w-3)^2$.
+
+\subsubsection{Part a}
+The derivative $\frac{dE}{dw} = w - 3$. 
+For this function there is only one minimum, therefore it is a global minimum. Found where the derivative is equal to 0.
+Therefore the global minimum $w^*$ is $w^* = 3$. Writing the update rule for the gradient descent gives:
+\begin{equation}
+  w_{t+1} = w_t - \eta \frac{dE}{dw} = w_t - \eta (w_t - 3).
+\end{equation}
+
+\subsubsection{Part b}
+To show that the update rule can be written as:
+\begin{equation}
+  w_{t+1} - 3 = (1 - \eta)(w_t - 3),
+\end{equation}
+we first subtract 3 from both side, then rearrange and factor out the $(w_t - 3)$ term:
+\begin{align}
+  w_{t+1} - 3 &= w_t - \eta (w_t - 3) - 3 \\
+  &= w_t - 3 - \eta (w_t - 3) \\
+  &= (1 - \eta)(w_t - 3).
+\end{align}
+
+If we consider the first update then we have:
+\begin{equation}
+  w_1 - 3 = (1 - \eta)(w_0 - 3).
+\end{equation}
+and the second:
+\begin{equation}
+  w_2 - 3 = (1 - \eta)(w_1 - 3) = (1 - \eta)^2(w_0 - 3).
+\end{equation}
+If we continue this pattern then we arrive at the general form for $w_t$ in terms of the starting weight:
+\begin{equation}
+  w_t - 3 = (1 - \eta)^t(w_0 - 3).
+\end{equation}
+
+\subsubsection{Part c}
+In order to determine the range of learning rates $\eta$ for which the gradient descent converges to the global minimum. E.g. the left hand side of the above equation is 0.
+We must consider what controls the convergence or divergence of this equation.
+Assuming that the term $(w_0 - 3)$ is non-zero, then the convergence or divergence of the equation is controlled by the term $(1 - \eta)^t$.
+If $|1 - \eta| < 1$ then the term $(1 - \eta)^t$ will get smaller and smaller as $t$ increases.
+Taking the limit as $t \to \infty$ gives:
+\begin{equation}
+  \lim_{t \to \infty} (1 - \eta)^t = 0.
+\end{equation}
+So we can use this to find the range of $\eta$ for which the gradient descent converges.
+Expanding the absolute value gives:
+\begin{align}
+  |1 - \eta| < 1 &\implies -1 < 1 - \eta < 1 \\
+  &\implies -2 < -\eta < 0 \\
+  &\implies 0 < \eta < 2.
+\end{align}
+So the range of learning rates for this gradient descent update must be between 0 and 2 for convergence. 
+Obviously, in general you don't know the global minimum, or the analytical form for the loss function. So you cannot know the range of learning rates for convergence.
+Instead, you can use the loss or metric plots to determine roughly the range of learning rates for your problem.
+
+\subsubsection{Part d}
+\begin{table}[h!]
+\centering
+\begin{tabular}{c|c|c}
+Learning Rate $\eta$ & Converges? & Notes \\
+\hline
+0.1 & Yes & Converges slowly \\
+1.0 & Yes & Converges in one step as $(1 - \eta) = 0$ \\
+1.5 & Yes & Converges but oscillates \\
+2.0 & No & As $(1-\eta) = -1$, the update oscillates without converging. \\
+2.5 & No & Diverges \\
+\end{tabular}
+\end{table}
+
+\subsubsection{Part e}
+The loss function is now the general quadratic function:
+\begin{equation}
+  E(w) = \frac{\lambda}{2}(w-c)^2,
+\end{equation}
+where $\lambda > 0$ and $c$ are constants. The derivative of this is:
+\begin{equation}
+  \frac{dE}{dw} = \lambda(w-c).
+\end{equation}
+Therefore the update rule for gradient descent is:
+\begin{equation}
+  w_{t+1} = w_t - \eta \lambda (w_t - c).
+\end{equation}
+We can rearrange this to give:
+\begin{equation}
+  w_{t+1} - c = (1 - \eta \lambda)(w_t - c).
+\end{equation}
+So as before the convergence or divergence of the gradient descent is controlled by the term $(1 - \eta \lambda)^t$.
+Therefore the range of learning rates for convergence is given by:
+\begin{align}
+  |1 - \eta \lambda| < 1 &\implies -1 < 1 - \eta \lambda < 1 \\
+  &\implies -2 < -\eta \lambda < 0 \\
+  &\implies 0 < \eta < \frac{2}{\lambda}.
+\end{align}
+This is independent of the constant $c$ as this just controls the position of the minimum, not the steepness of the loss function.
+
+
+\section{Question 2}
+
+\subsection{Part a}
+For the 2 dimensional loss function $E(w_1, w_2) = \frac{1}{2}(w_1^2 + 16 w_2^2)$.
+The gradient is given by:
+\begin{equation}
+  \nabla E(w_1, w_2) = \begin{bmatrix}
+  \frac{\partial E}{\partial w_1} \\
+  \frac{\partial E}{\partial w_2}
+  \end{bmatrix} = \begin{bmatrix}
+  w_1 \\
+  16 w_2
+  \end{bmatrix}.
+\end{equation}
+Again setting this to the zero vector gives the global minimum at $(w_1^*, w_2^*) = (0, 0)$.
+
+\subsection{Part b}
+The gradient of the loss function is the slope of the function at a given point. The slope at a point is always perpendicular to the contour of constant loss.
+Therefore the gradient is always perpendicular to the contour of constant loss.
+However, this does not mean that the negative gradient always points towards the global minimum.
+For example, consider the point $(w_1, w_2) = (1, 1)$.
+The negative gradient at this point is given by:
+\begin{equation}
+  -\nabla E(1, 1) = \begin{bmatrix}
+  -1 \\
+  -16
+  \end{bmatrix}.
+\end{equation}
+But the global minimum is at $(0, 0)$, so the vector pointing from $(1, 1)$ to $(0, 0)$ is given by:
+\begin{equation}
+  \begin{bmatrix}
+  0 - 1 \\
+  0 - 1
+  \end{bmatrix} = \begin{bmatrix}
+  -1 \\
+  -1
+  \end{bmatrix}.
+\end{equation}
+And therefore the negative gradient does not point towards the global minimum.
+
+\subsection{Part c}
+If we look at the update rule for this 2D function. We get:
+\begin{equation}
+  \begin{bmatrix}
+  w_{1, t+1} \\
+  w_{2, t+1}
+  \end{bmatrix} = \begin{bmatrix}
+  w_{1, t} \\
+  w_{2, t}
+  \end{bmatrix} - \eta \begin{bmatrix}
+  w_{1, t} \\
+  16 w_{2, t}
+  \end{bmatrix} = \begin{bmatrix}
+  (1 - \eta) w_{1, t} \\
+  (1 - 16\eta) w_{2, t}
+  \end{bmatrix}.
+\end{equation}
+So convergence is controlled by both the terms $(1 - \eta)$ and $(1 - 16\eta)$. In order to converge in both dimensions we must have:
+\begin{align}
+  |1 - \eta| < 1 &\implies 0 < \eta < 2 \\
+  |1 - 16\eta| < 1 &\implies 0 < \eta < \frac{1}{8}.
+\end{align}
+We need the subset that satisfies both conditions. Therefore the range of learning rates for convergence in both dimensions is given by:
+\begin{equation}
+  0 < \eta < \frac{1}{8}.
+\end{equation}
+
+\subsection{Part d}
+Looking at the trajectory for the left graph. $\eta = 0.03$ means that the steepest dimension has an update of $(1-16\eta) = 0.52$ and the shallowest dimension has an update of $(1-\eta) = 0.97$.
+So they will converge in both directions without oscillating.
+
+For the middle graph, $\eta = 0.09$ means that the steepest dimension has an update of $(1-16\eta) = -0.44$ and the shallowest dimension has an update of $(1-\eta) = 0.91$.
+So the steepest dimension will oscillate as it converges, but the shallowest dimension will converge without oscillating.
+
+For the right graph, $\eta = 0.14$ means that the steepest dimension has an update of $(1-16\eta) = -1.24$ and the shallowest dimension has an update of $(1-\eta) = 0.86$.
+So the steepest dimension will diverge as it oscillates, but the shallowest dimension will still converge without oscillating.
+
+\subsection{Part e}
+For the general quadratic case things get a bit more complicated.
+If we consider a general quadratic loss function of the form:
+\begin{equation}
+  E(\mathbf{w}) = \frac{1}{2} \mathbf{w}^T A \mathbf{w},
+\end{equation}
+where $A$ is a symmetric positive definite matrix.
+Firstly, the gradient is given by:
+\begin{equation}
+  \nabla E(\mathbf{w}) = \frac{1}{2}(A + A^T) \mathbf{w} = A \mathbf{w}.
+\end{equation}
+Which means that the update rule for gradient descent is given by:
+\begin{equation}
+  \mathbf{w}_{t+1} = \mathbf{w}_t - \eta A \mathbf{w}_t = (I - \eta A) \mathbf{w}_t.
+\end{equation}
+In order for this to converge we must have:
+\begin{equation}
+  \lim_{t \to \infty} (I - \eta A)^t = 0.
+\end{equation}
+However, this is a matrix and not a scalar, so we cannot just take the absolute value of the term $(I - \eta A)$.
+Instead, we can use the eigenvalues of the matrix $A$ to determine the convergence.
+If we consider the eigenvalue decomposition of $A$:
+\begin{equation}
+  A = Q \Lambda Q^T,
+\end{equation}
+where $Q$ is an orthogonal matrix and $\Lambda$ is a diagonal matrix containing the eigenvalues of $A$.
+Then we can write:
+\begin{equation}
+  I - \eta A = I - \eta Q \Lambda Q^T = Q (I - \eta \Lambda) Q^T.
+\end{equation}
+Therefore we can write:
+\begin{equation}
+  (I - \eta A)^t = Q (I - \eta \Lambda)^t Q^T.
+\end{equation}
+So the convergence of the gradient descent is controlled by the term $(I - \eta \Lambda)^t$.
+Since $\Lambda$ is a diagonal matrix, and only has the eigenvalues of $A$ on the diagonal, we can write:
+\begin{equation}
+  I - \eta \Lambda = \begin{bmatrix}
+  1 - \eta \lambda_1 & 0 & \cdots & 0 \\
+  0 & 1 - \eta \lambda_2 & \cdots & 0 \\
+  \vdots & \vdots & \ddots & \vdots \\
+  0 & 0 & \cdots & 1 - \eta \lambda_n
+  \end{bmatrix},
+\end{equation}
+where $\lambda_i$ are the eigenvalues of $A$.
+Therefore the convergence of the gradient descent is controlled by the eigenvalues of $A$.
+In order for the gradient descent to converge we must have:
+\begin{equation}
+  |1 - \eta \lambda_i| < 1 \quad \forall i.
+\end{equation}
+This gives the range of learning rates for convergence as:
+\begin{equation}
+  0 < \eta < \frac{2}{\lambda_{\text{max}}},
+\end{equation}
+where $\lambda_{\text{max}}$ is the largest eigenvalue of $A$.
+
+\subsection{Part f}
+The contraction factor is given by the term $(I - \eta A)$.
+In the worst case, this value is the largest. To get the two largest values we can consider the eigenvalues of $A$.
+The largest eigenvalue of $A$ is $\lambda_{\text{max}}$ and the smallest eigenvalue of $A$ is $\lambda_{\text{min}}$.
+Therefore the worst case contraction factor is given by:
+\begin{equation}
+  \rho = \max(|1 - \eta \lambda_{\text{max}}|, |1 - \eta \lambda_{\text{min}}|).
+\end{equation}
+To find the learning rate that minimises this contraction factor we can set the two terms equal to each other:
+\begin{equation}
+  |1 - \eta \lambda_{\text{max}}| = |1 - \eta \lambda_{\text{min}}|.
+\end{equation}
+This gives two cases:
+\begin{enumerate}
+  \item $1 - \eta \lambda_{\text{max}} = 1 - \eta \lambda_{\text{min}} \implies \lambda_{\text{max}} = \lambda_{\text{min}}$, which is not the case here.
+  \item $1 - \eta \lambda_{\text{max}} = -(1 - \eta \lambda_{\text{min}}) \implies 1 - \eta \lambda_{\text{max}} = -1 + \eta \lambda_{\text{min}} \implies 2 = \eta (\lambda_{\text{max}} + \lambda_{\text{min}}) \implies \eta = \frac{2}{\lambda_{\text{max}} + \lambda_{\text{min}}}$.
+\end{enumerate}
+If we substitute this value of $\eta$ back into the contraction factor we get:
+\begin{equation}
+  \rho = |1 - \eta \lambda_{\text{max}}| = |1 - \frac{2 \lambda_{\text{max}}}{\lambda_{\text{max} + \lambda_{\text{min}}}}| = |\frac{\lambda_{\text{max}} - \lambda_{\text{min}}}{\lambda_{\text{max}} + \lambda_{\text{min}}}|.
+\end{equation}
+We can also write this in terms of the condition number $\kappa = \frac{\lambda_{\text{max}}}{\lambda_{\text{min}}}$:
+\begin{equation}
+  \rho = |\frac{\lambda_{\text{max}} - \lambda_{\text{min}}}{\lambda_{\text{max}} + \lambda_{\text{min}}}| = |\frac{\kappa - 1}{\kappa + 1}|.
+\end{equation}
+
+I won't go through evaluating the numbers for the above question as it's very straightforward (just subbing in numbers).
+
+Ill-conditioned problems are those where the condition number is large (e.g. if the ratio between the largest and the smallest eigenvalue is large). 
+This means that the loss function is very steep in some directions and very shallow in others.
+Which leads to a slow convergence in the shallow direction, as the learning rate has to be small to prevent divgergence in the steep direction.
+
+\subsection{Part g}
+To avoid the issues with ill-conditioned problems, we can use a preconditioner.
+The idea is to transform the loss function (or the gradient of the loss function) to a new space where the condition number is smaller.
+For example, we can use the eigenvalue decomposition of $A$ to transform the loss function into a new space where the eigenvalues are all equal (or at least closer together).
+This can be done by using the transformation $\mathbf{w}' = Q^T \mathbf{w}$
+Then the loss function becomes:
+\begin{equation}
+  E(\mathbf{w}') = \frac{1}{2} \mathbf{w}'^T \Lambda \mathbf{w}'.
+\end{equation}
+In this new space, the condition number is 1 (or at least smaller than in the original space), and the gradient descent will converge faster.
+This is because the steepest and shallowest directions are now equal, and the learning rate can be larger without causing divergence.
+
+In this question the preconditioned update looks like this:
+\begin{equation}
+  \mathbf{w}_{t+1} = \mathbf{w}_t - \eta P  \nabla E(\mathbf{w}_t).
+\end{equation}
+Where $P$ is the preconditioner matrix. In this case, $P = \begin{bmatrix}
+  1 & 0 \\
+  0 & \frac{1}{16}
+  \end{bmatrix}$.
+If we substitute this into the update rule we get:
+\begin{equation}
+  \mathbf{w}_{t+1} = \mathbf{w}_t - \eta \begin{bmatrix}
+  1 & 0 \\
+  0 & \frac{1}{16}
+  \end{bmatrix} \begin{bmatrix}
+  w_{1, t} \\
+  16 w_{2, t}
+  \end{bmatrix} = \begin{bmatrix}
+  (1 - \eta) w_{1, t} \\
+  (1 - \eta) w_{2, t}
+  \end{bmatrix}.
+\end{equation}
+So the preconditioner has transformed the loss function into a new space where the condition number is 1, and the gradient descent will converge faster.
+
+This is the idea behind newton's method, where the preconditioner is the inverse of the Hessian matrix of the loss function. However, this is expensive to compute for large problems, so in practice we use approximations of the Hessian (e.g. L-BFGS).
+So instead, more practical methods are to use adaptive learning rates (e.g. Adam, RMSProp) or momentum methods (e.g. Nesterov accelerated gradient).
+
+\section{Question 3}
+
+\subsection{Part a}
+Looking at Run A, the training loss decreases smoothly, but quite slowly.
+So the optimisation appears to be stable, but it is still making slow progress at the end of the plotted epochs.
+This is consistent with a learning rate that is too small, as each update only moves the parameters a small distance.
+
+For Run B, the training loss decreases much faster, and then levels off at a lower value than the other runs.
+There are no large fluctuations in the loss, so this run appears to make the fastest reliable progress.
+However, the curve alone does not tell us whether it has reached the global minimum.
+
+For Run C, the training loss initially decreases quickly, but then oscillates repeatedly and has some large spikes.
+So although it makes fast progress at the start, it does not settle down to a stable low loss.
+This suggests that the learning rate is too large, causing the updates to overshoot regions of low loss.
+Since these are full-batch updates and the curves show the full training loss, we cannot explain these fluctuations by random mini-batch sampling.
+Run C therefore shows signs of instability, although the plot does not show the loss diverging indefinitely.
+
+\subsection{Part b}
+A plausible ordering of the learning rates is:
+\begin{equation}
+  \eta_A < \eta_B < \eta_C.
+\end{equation}
+Run A makes slow but steady progress, which suggests that its learning rate is the smallest.
+Run B makes faster progress while remaining stable, which suggests a larger learning rate that is still suitable for the loss function.
+Run C initially decreases quickly, but then repeatedly overshoots and produces spikes in the loss.
+This suggests that its learning rate is the largest.
+
+However, we cannot determine this ordering with certainty from the plots alone.
+Even though the runs start from the same parameters, different learning rates can take them along different paths through the loss function.
+The gradients and curvatures encountered along those paths can therefore be different.
+So the ordering above is a reasonable interpretation of the curves, but it is not a proof of the relative learning rates, and we cannot use the curves to find their numerical values.
+
+\subsection{Part c}
+For Run A, we can try increasing the learning rate.
+This would make the parameter updates larger, and could allow the training loss to decrease faster.
+However, we should increase it gradually and check the loss curve, as increasing it too far could lead to the instability seen in Run C.
+
+For Run C, we can try decreasing the learning rate.
+This would make the parameter updates smaller, reducing the amount of overshooting and ideally removing the large oscillations and spikes.
+Although each update would be smaller, the optimisation could make more reliable progress and reach a lower loss.
+
+\subsection{Part d}
+If we use stochastic mini-batches, then each update uses an estimate of the full gradient based on a subset of the training examples.
+For a uniformly sampled mini-batch, this gradient estimate is unbiased, meaning that its expectation is the full gradient.
+However, individual estimates can point in different directions depending on which examples are sampled.
+
+With a smaller mini-batch, we average over fewer examples, so the gradient estimate generally has a larger variance.
+This means that the parameter updates are more variable, and even the full training loss evaluated after each epoch can fluctuate.
+If we instead plot the loss of each individual mini-batch, there is also variability because different batches contain different examples.
+
+Therefore a short-term increase in loss does not necessarily mean that stochastic gradient descent is failing.
+An individual update may increase the full training loss, even though the updates make progress on average.
+So we should look at the overall trend across many updates, rather than expecting every update or epoch to reduce the loss.
+Persistent growth or large sustained oscillations would still be a reason to check the learning rate.
+
+\section{Question 4}
+
+\subsection{Part a}
+Firstly, if we substitute the input and the first layer parameters into the forward pass we get:
+\begin{equation}
+  z = W^{(1)}x + b^{(1)} =
+  \begin{bmatrix}
+    1 & -1 \\
+    2 & 1
+  \end{bmatrix}
+  \begin{bmatrix} 1 \\ 2 \end{bmatrix}
+  + \begin{bmatrix} 0 \\ -1 \end{bmatrix}
+  = \begin{bmatrix} -1 \\ 3 \end{bmatrix}.
+\end{equation}
+The ReLU function sets negative values to zero and leaves positive values unchanged. Therefore the hidden activations are:
+\begin{equation}
+  h = \operatorname{ReLU}(z) = \begin{bmatrix} 0 \\ 3 \end{bmatrix}.
+\end{equation}
+The output is linear, so we have:
+\begin{equation}
+  \hat{y} = W^{(2)}h + b^{(2)} =
+  \begin{bmatrix} 2 & -1 \end{bmatrix}
+  \begin{bmatrix} 0 \\ 3 \end{bmatrix} + 1 = -2.
+\end{equation}
+Since the target is $t = 1$, the loss is given by:
+\begin{equation}
+  E = \frac{1}{2}(\hat{y} - t)^2 = \frac{1}{2}(-2 - 1)^2 = \frac{9}{2} = 4.5.
+\end{equation}
+
+\subsection{Part b}
+The derivative of the loss with respect to the output is:
+\begin{equation}
+  \frac{\partial E}{\partial \hat{y}} = \hat{y} - t = -3.
+\end{equation}
+For each output weight, the derivative of $\hat{y}$ with respect to that weight is the corresponding hidden activation.
+So using the chain rule gives:
+\begin{equation}
+  \frac{\partial E}{\partial W^{(2)}_j}
+  = \frac{\partial E}{\partial \hat{y}} \frac{\partial \hat{y}}{\partial W^{(2)}_j}
+  = (\hat{y} - t)h_j.
+\end{equation}
+Therefore the gradient with respect to the output weights is:
+\begin{equation}
+  \frac{\partial E}{\partial W^{(2)}} = (\hat{y} - t)h^T
+  = -3\begin{bmatrix} 0 & 3 \end{bmatrix}
+  = \begin{bmatrix} 0 & -9 \end{bmatrix}.
+\end{equation}
+For the output bias, $\frac{\partial \hat{y}}{\partial b^{(2)}} = 1$, so:
+\begin{equation}
+  \frac{\partial E}{\partial b^{(2)}}
+  = \frac{\partial E}{\partial \hat{y}} \frac{\partial \hat{y}}{\partial b^{(2)}}
+  = -3.
+\end{equation}
+
+\subsection{Part c}
+To backpropagate through the hidden layer, we first consider the derivative of the loss with respect to the hidden activations:
+\begin{equation}
+  \frac{\partial E}{\partial h} = (W^{(2)})^T\frac{\partial E}{\partial \hat{y}}
+  = \begin{bmatrix} 2 \\ -1 \end{bmatrix}(-3)
+  = \begin{bmatrix} -6 \\ 3 \end{bmatrix}.
+\end{equation}
+However, we also need to differentiate through the ReLU function.
+For a negative input its derivative is 0, and for a positive input its derivative is 1.
+Since $z_1 = -1$ and $z_2 = 3$, we get:
+\begin{equation}
+  \operatorname{ReLU}'(z) = \begin{bmatrix} 0 \\ 1 \end{bmatrix}.
+\end{equation}
+Therefore the gradient with respect to the hidden preactivations is:
+\begin{equation}
+  \frac{\partial E}{\partial z}
+  = \frac{\partial E}{\partial h} \odot \operatorname{ReLU}'(z)
+  = \begin{bmatrix} -6 \\ 3 \end{bmatrix}
+    \odot \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+  = \begin{bmatrix} 0 \\ 3 \end{bmatrix},
+\end{equation}
+where $\odot$ means elementwise multiplication.
+For each first layer weight we have $\frac{\partial z_i}{\partial W^{(1)}_{ij}} = x_j$.
+So the gradient with respect to the first layer weights is given by the outer product:
+\begin{equation}
+  \frac{\partial E}{\partial W^{(1)}}
+  = \frac{\partial E}{\partial z}x^T
+  = \begin{bmatrix} 0 \\ 3 \end{bmatrix}\begin{bmatrix} 1 & 2 \end{bmatrix}
+  = \begin{bmatrix} 0 & 0 \\ 3 & 6 \end{bmatrix}.
+\end{equation}
+Each hidden bias contributes directly to its corresponding preactivation, so:
+\begin{equation}
+  \frac{\partial E}{\partial b^{(1)}} = \frac{\partial E}{\partial z}
+  = \begin{bmatrix} 0 \\ 3 \end{bmatrix}.
+\end{equation}
+
+\subsection{Part d}
+The update rule for each parameter is its original value minus the learning rate times its gradient.
+Using $\eta = 0.1$ and the gradients calculated above gives:
+\begin{align}
+  W^{(1)}_{\text{new}}
+  &= \begin{bmatrix} 1 & -1 \\ 2 & 1 \end{bmatrix}
+     - 0.1\begin{bmatrix} 0 & 0 \\ 3 & 6 \end{bmatrix}
+   = \begin{bmatrix} 1 & -1 \\ 1.7 & 0.4 \end{bmatrix}, \\
+  b^{(1)}_{\text{new}}
+  &= \begin{bmatrix} 0 \\ -1 \end{bmatrix}
+     - 0.1\begin{bmatrix} 0 \\ 3 \end{bmatrix}
+   = \begin{bmatrix} 0 \\ -1.3 \end{bmatrix}.
+\end{align}
+For the output layer we get:
+\begin{align}
+  W^{(2)}_{\text{new}}
+  &= \begin{bmatrix} 2 & -1 \end{bmatrix}
+     - 0.1\begin{bmatrix} 0 & -9 \end{bmatrix}
+   = \begin{bmatrix} 2 & -0.1 \end{bmatrix}, \\
+  b^{(2)}_{\text{new}} &= 1 - 0.1(-3) = 1.3.
+\end{align}
+All of these gradients were evaluated at the original parameters.
+We do not recalculate the hidden gradients using the updated output weights, as this would mix gradients from different parameter values.
+
+\subsection{Part e}
+The first hidden neuron has a negative preactivation for this input, so its ReLU derivative is zero.
+This blocks the gradient to its incoming weights and its bias, even though the derivative of the loss with respect to its activation is nonzero.
+Its outgoing weight also receives zero gradient, as the hidden activation $h_1$ is zero.
+
+However, this does not mean that these weights can never change during training.
+For example, if we consider a different input $x = (2,1)^T$, then with the original parameters the first hidden preactivation is:
+\begin{equation}
+  z_1 = 1(2) - 1(1) + 0 = 1.
+\end{equation}
+So the first hidden neuron would be active, and its weights could receive nonzero gradients if the output error is nonzero.
+The zero gradients in this question are specific to this example and the current parameters.
+A neuron that stays inactive for every training example is a different problem, as it can stop receiving the gradients needed to learn.
+
+\subsection{Part f}
+If the first hidden bias is changed to 1, then $z_1 = 0$ exactly.
+At zero, the slope of ReLU from the left is 0, but the slope from the right is 1.
+Since these are different, there is no single classical derivative at this point.
+The set of subgradients is:
+\begin{equation}
+  \partial\operatorname{ReLU}(0) = [0,1].
+\end{equation}
+So a backward pass can choose a value $s$ between 0 and 1 at this point.
+The hidden activation is still zero, so the output and the output error are unchanged from Part a.
+For the first hidden neuron this gives:
+\begin{equation}
+  \frac{\partial E}{\partial z_1} = -6s.
+\end{equation}
+Using the conventional value $s = 0$ therefore gives zero gradient to its incoming weights and bias.
+
+If the preactivations follow a continuous distribution, the probability of a preactivation being exactly zero is zero.
+So the choice at this single point typically has little effect.
+However, it can matter when the model produces exact zeros systematically.
+For example, if a hidden neuron's incoming weights and bias are initialised to zero, its preactivation is zero for every input.
+With a nonzero outgoing weight and a nonzero output error, choosing $s = 0$ blocks the gradient to those incoming parameters, while a positive value of $s$ can allow them to receive a gradient.
+
+\subsection{Part g}
+
+\subsubsection{Part 1}
+We now return to all of the original parameters, but apply a sigmoid to the output preactivation.
+The hidden activations are still $h = (0,3)^T$, so:
+\begin{equation}
+  a = W^{(2)}h + b^{(2)} = -2,
+  \qquad
+  \hat{y} = \sigma(a) = \frac{1}{1 + e^{-a}} = \frac{1}{1 + e^2} \approx 0.119.
+\end{equation}
+For binary cross-entropy, the derivative with respect to the prediction is:
+\begin{equation}
+  \frac{\partial E_{\mathrm{CE}}}{\partial \hat{y}}
+  = -\frac{t}{\hat{y}} + \frac{1-t}{1-\hat{y}}.
+\end{equation}
+The derivative of the sigmoid is $\frac{\partial \hat{y}}{\partial a} = \hat{y}(1-\hat{y})$.
+Therefore, using the chain rule gives:
+\begin{align}
+  \frac{\partial E_{\mathrm{CE}}}{\partial a}
+  &= \left(-\frac{t}{\hat{y}} + \frac{1-t}{1-\hat{y}}\right)\hat{y}(1-\hat{y}) \\
+  &= -t(1-\hat{y}) + (1-t)\hat{y} \\
+  &= \hat{y} - t.
+\end{align}
+For this example the output error signal is therefore:
+\begin{equation}
+  \frac{\partial E_{\mathrm{CE}}}{\partial a} = \hat{y} - 1 \approx -0.881.
+\end{equation}
+The output preactivation $a$ depends on the output weights and bias in the same way as the linear output did before.
+So the output parameter gradients, to three decimal places, are:
+\begin{align}
+  \frac{\partial E_{\mathrm{CE}}}{\partial W^{(2)}}
+  &= (\hat{y}-t)h^T \approx \begin{bmatrix} 0.000 & -2.642 \end{bmatrix}, \\
+  \frac{\partial E_{\mathrm{CE}}}{\partial b^{(2)}}
+  &= \hat{y}-t \approx -0.881.
+\end{align}
+Backpropagating through the hidden layer gives:
+\begin{equation}
+  \frac{\partial E_{\mathrm{CE}}}{\partial z}
+  = (W^{(2)})^T(\hat{y}-t) \odot \operatorname{ReLU}'(z)
+  \approx \begin{bmatrix} 0.000 \\ 0.881 \end{bmatrix}.
+\end{equation}
+Therefore the remaining parameter gradients are:
+\begin{align}
+  \frac{\partial E_{\mathrm{CE}}}{\partial W^{(1)}}
+  &= \frac{\partial E_{\mathrm{CE}}}{\partial z}x^T
+   \approx \begin{bmatrix} 0.000 & 0.000 \\ 0.881 & 1.762 \end{bmatrix}, \\
+  \frac{\partial E_{\mathrm{CE}}}{\partial b^{(1)}}
+  &= \frac{\partial E_{\mathrm{CE}}}{\partial z}
+   \approx \begin{bmatrix} 0.000 \\ 0.881 \end{bmatrix}.
+\end{align}
+These values are calculated using the unrounded sigmoid output, then rounded to three decimal places at the end.
+
+\subsubsection{Part 2}
+If we instead use squared error with the same sigmoid output, then the derivative with respect to the prediction is:
+\begin{equation}
+  \frac{\partial E_{\mathrm{SE}}}{\partial \hat{y}} = \hat{y} - t.
+\end{equation}
+However, we still need to multiply by the sigmoid derivative to get the derivative with respect to $a$.
+So we get:
+\begin{equation}
+  \frac{\partial E_{\mathrm{SE}}}{\partial a}
+  = (\hat{y}-t)\hat{y}(1-\hat{y}).
+\end{equation}
+For $a = -2$ and $t = 1$, this gives:
+\begin{equation}
+  \frac{\partial E_{\mathrm{SE}}}{\partial a}
+  \approx (-0.880797)(0.119203)(0.880797)
+  \approx -0.092.
+\end{equation}
+
+\subsubsection{Part 3}
+The magnitude of the cross-entropy output error signal is approximately $0.881$, while for squared error it is approximately $0.092$.
+So the cross-entropy signal is about 9.5 times larger for this example.
+The difference is the extra factor $\hat{y}(1-\hat{y})$ in the squared error derivative.
+
+When the sigmoid is saturated, its output is close to 0 or 1, and this factor is close to zero.
+For example, if the target is 1 but the prediction is close to 0, then the prediction is confidently wrong.
+In this case:
+\begin{equation}
+  \frac{\partial E_{\mathrm{CE}}}{\partial a} = \hat{y}-1 \to -1,
+  \qquad
+  \frac{\partial E_{\mathrm{SE}}}{\partial a} = (\hat{y}-1)\hat{y}(1-\hat{y}) \to 0.
+\end{equation}
+So squared error can give a very small output error signal even when the prediction is badly wrong.
+This also makes the gradients passed back to the parameters small, which can slow learning.
+For cross-entropy, the sigmoid factor cancels in the derivative, so the output error signal remains large when the prediction is confidently wrong.
+
+\section{Question 5}
+
+\subsection{Part a}
+For the linear output, $\hat{y} = a$, so we can write the loss as:
+\begin{equation}
+  E = \frac{1}{2}\sum_{i=1}^{k}(a_i-t_i)^2.
+\end{equation}
+Differentiating with respect to each output preactivation gives the output error signal:
+\begin{equation}
+  \delta_2 = \frac{\partial E}{\partial a} = a-t = \hat{y}-t.
+\end{equation}
+If we consider one output preactivation, then we have:
+\begin{equation}
+  a_i = \sum_{j=1}^{m}(W_2)_{ij}h_j + (b_2)_i.
+\end{equation}
+Therefore $\frac{\partial a_i}{\partial (W_2)_{ij}} = h_j$.
+Using the chain rule gives:
+\begin{equation}
+  \frac{\partial E}{\partial (W_2)_{ij}} = (\delta_2)_i h_j.
+\end{equation}
+So the matrix expression for the weight gradient is the outer product:
+\begin{equation}
+  \frac{\partial E}{\partial W_2} = \delta_2 h^T.
+\end{equation}
+Each output bias contributes directly to its corresponding preactivation, so:
+\begin{equation}
+  \frac{\partial E}{\partial b_2} = \delta_2.
+\end{equation}
+
+\subsection{Part b}
+Each hidden activation can affect every output neuron.
+So in order to find the derivative with respect to a hidden activation, we must add the contributions from all of the outputs:
+\begin{equation}
+  \frac{\partial E}{\partial h_i}
+  = \sum_{j=1}^{k}\frac{\partial E}{\partial a_j}\frac{\partial a_j}{\partial h_i}
+  = \sum_{j=1}^{k}(\delta_2)_j(W_2)_{ji}.
+\end{equation}
+In vector form this gives:
+\begin{equation}
+  \frac{\partial E}{\partial h} = W_2^T\delta_2.
+\end{equation}
+However, we also need to differentiate through the hidden activation function.
+Since $h_i = \sigma(z_i)$, the hidden error signal is:
+\begin{equation}
+  (\delta_1)_i = \frac{\partial E}{\partial z_i}
+  = \left(\sum_{j=1}^{k}(W_2)_{ji}(\delta_2)_j\right)\sigma'(z_i).
+\end{equation}
+Therefore the vector expression is:
+\begin{equation}
+  \delta_1 = (W_2^T\delta_2)\odot\sigma'(z),
+\end{equation}
+where $\odot$ means elementwise multiplication.
+The matrix multiplication by $W_2^T$ performs the sum over output neurons automatically.
+Using only one output's contribution would ignore the other ways that the hidden activation affects the loss.
+
+\subsection{Part c}
+For the first layer, each preactivation is given by:
+\begin{equation}
+  z_i = \sum_{j=1}^{d}(W_1)_{ij}x_j + (b_1)_i.
+\end{equation}
+So $\frac{\partial z_i}{\partial (W_1)_{ij}} = x_j$, and the chain rule gives:
+\begin{equation}
+  \frac{\partial E}{\partial (W_1)_{ij}} = (\delta_1)_i x_j.
+\end{equation}
+Therefore the first layer gradients are:
+\begin{equation}
+  \frac{\partial E}{\partial W_1} = \delta_1 x^T,
+  \qquad
+  \frac{\partial E}{\partial b_1} = \delta_1.
+\end{equation}
+The shapes of all four parameter gradients are:
+\begin{align}
+  \frac{\partial E}{\partial W_1} &\in \mathbb{R}^{m\times d}, &
+  \frac{\partial E}{\partial b_1} &\in \mathbb{R}^{m}, \\
+  \frac{\partial E}{\partial W_2} &\in \mathbb{R}^{k\times m}, &
+  \frac{\partial E}{\partial b_2} &\in \mathbb{R}^{k}.
+\end{align}
+So each parameter gradient has the same shape as the parameter it corresponds to.
+
+\subsection{Part d}
+For a dense network, the forward pass uses each weight in a multiplication and a sum.
+So for one example, its computational cost is of order $P$, where $P$ is the total number of parameters.
+
+Backpropagation starts from the scalar loss and works backwards through the operations used in the forward pass.
+It reuses the stored activations and combines the error contributions at each layer, rather than calculating each parameter derivative independently.
+The matrix products and outer products in the backward pass have costs of the same order as the corresponding forward operations.
+Therefore calculating all of the parameter gradients also has a cost of order $P$.
+There is extra work compared with just evaluating the network, but the cost is only a constant factor larger for this dense network.
+
+If we instead use finite differences, then for each parameter $\theta_j$ we could estimate its derivative using:
+\begin{equation}
+  \frac{\partial E}{\partial \theta_j}
+  \approx \frac{E(\theta+\varepsilon e_j)-E(\theta-\varepsilon e_j)}{2\varepsilon},
+\end{equation}
+where $e_j$ is the vector that changes only parameter $j$.
+This requires two forward evaluations for every parameter, so approximately $2P$ forward evaluations to obtain the whole gradient.
+Since each forward evaluation costs order $P$, this gives an overall cost of order $P^2$.
+So finite differences are useful for checking gradients on small examples, but become much more expensive than backpropagation as the network grows.
+
+\subsection{Part e}
+We now stack the examples as columns, so $X\in\mathbb{R}^{d\times N}$ and $T\in\mathbb{R}^{k\times N}$.
+Let $\mathbf{1}\in\mathbb{R}^{N}$ be the column vector of ones.
+Then the forward pass becomes:
+\begin{align}
+  Z &= W_1X+b_1\mathbf{1}^T, & Z &\in\mathbb{R}^{m\times N}, \\
+  H &= \sigma(Z), & H &\in\mathbb{R}^{m\times N}, \\
+  A &= W_2H+b_2\mathbf{1}^T, & A &\in\mathbb{R}^{k\times N}, \\
+  \hat{Y} &= A, & \hat{Y} &\in\mathbb{R}^{k\times N}.
+\end{align}
+The products with $\mathbf{1}^T$ add the same bias vector to every example.
+For the mean squared error loss we have:
+\begin{equation}
+  E = \frac{1}{2N}\sum_{n=1}^{N}\sum_{i=1}^{k}(\hat{Y}_{in}-T_{in})^2.
+\end{equation}
+Differentiating with respect to the output preactivations gives:
+\begin{equation}
+  \Delta_2 = \frac{\partial E}{\partial A}
+  = \frac{1}{N}(\hat{Y}-T) \in\mathbb{R}^{k\times N}.
+\end{equation}
+So the output parameter gradients are:
+\begin{equation}
+  \frac{\partial E}{\partial W_2} = \Delta_2 H^T,
+  \qquad
+  \frac{\partial E}{\partial b_2} = \Delta_2\mathbf{1}.
+\end{equation}
+Backpropagating through the hidden layer gives:
+\begin{equation}
+  \Delta_1 = \frac{\partial E}{\partial Z}
+  = (W_2^T\Delta_2)\odot\sigma'(Z) \in\mathbb{R}^{m\times N}.
+\end{equation}
+Therefore the first layer parameter gradients are:
+\begin{equation}
+  \frac{\partial E}{\partial W_1} = \Delta_1 X^T,
+  \qquad
+  \frac{\partial E}{\partial b_1} = \Delta_1\mathbf{1}.
+\end{equation}
+The shapes of these four parameter gradients are the same as in Part c.
+The factor $1/N$ is already included in $\Delta_2$, and therefore also in $\Delta_1$, so we do not divide the parameter gradients by $N$ again.
+
+If we expand the matrix products, we can see how the contributions from the different examples are combined:
+\begin{align}
+  (\Delta_2H^T)_{ij} &= \sum_{n=1}^{N}(\Delta_2)_{in}H_{jn}, \\
+  (\Delta_1X^T)_{ij} &= \sum_{n=1}^{N}(\Delta_1)_{in}X_{jn}, \\
+  (\Delta_2\mathbf{1})_i &= \sum_{n=1}^{N}(\Delta_2)_{in}, \\
+  (\Delta_1\mathbf{1})_i &= \sum_{n=1}^{N}(\Delta_1)_{in}.
+\end{align}
+So the weight gradients sum the per-example outer products, and the bias gradients sum the error signals across examples.
+This happens automatically inside the matrix multiplications.
+
+These operations run efficiently on GPUs because many entries of a matrix product can be calculated in parallel.
+The same weights are reused across the examples in the batch, and optimised matrix multiplication routines can handle the calculations together.
+So we avoid having to process each training example separately in a loop.
+
+\subsection{Part f}
+The output is now given by softmax, so:
+\begin{equation}
+  \hat{y}_i = \frac{e^{a_i}}{\sum_{\ell=1}^{k}e^{a_\ell}}.
+\end{equation}
+Let $S = \sum_{\ell=1}^{k}e^{a_\ell}$.
+Differentiating with respect to $a_j$ using the quotient rule gives:
+\begin{align}
+  \frac{\partial\hat{y}_i}{\partial a_j}
+  &= \frac{\delta_{ij}e^{a_i}S-e^{a_i}e^{a_j}}{S^2} \\
+  &= \hat{y}_i(\delta_{ij}-\hat{y}_j),
+\end{align}
+where $\delta_{ij}$ is 1 when $i=j$ and 0 otherwise.
+Therefore the diagonal entries of the Jacobian are $\hat{y}_i(1-\hat{y}_i)$, and the off-diagonal entries are $-\hat{y}_i\hat{y}_j$.
+In matrix form we can write this as:
+\begin{equation}
+  \frac{\partial\hat{y}}{\partial a} = \operatorname{diag}(\hat{y})-\hat{y}\hat{y}^T.
+\end{equation}
+
+For cross-entropy the loss is $E = -\sum_{i=1}^{k}t_i\ln\hat{y}_i$, so:
+\begin{equation}
+  \frac{\partial E}{\partial\hat{y}_i} = -\frac{t_i}{\hat{y}_i}.
+\end{equation}
+Using the chain rule and summing over all output components gives:
+\begin{align}
+  \frac{\partial E}{\partial a_j}
+  &= \sum_{i=1}^{k}\frac{\partial E}{\partial\hat{y}_i}
+     \frac{\partial\hat{y}_i}{\partial a_j} \\
+  &= -\sum_{i=1}^{k}t_i(\delta_{ij}-\hat{y}_j) \\
+  &= -t_j + \hat{y}_j\sum_{i=1}^{k}t_i \\
+  &= \hat{y}_j-t_j.
+\end{align}
+The last step follows because a one-hot target has $\sum_i t_i = 1$.
+Therefore the output error signal is:
+\begin{equation}
+  \delta_2 = \frac{\partial E}{\partial a} = \hat{y}-t.
+\end{equation}
+This has the same form as the output error signal for the linear output with squared error, although the predictions are now softmax probabilities.
+The definition of $\delta_2$ is the derivative with respect to the preactivations $a$, so it already includes the effect of the softmax and the loss.
+All of the operations before $a$ are unchanged, so the same chain rule calculations give:
+\begin{align}
+  \frac{\partial E}{\partial W_2} &= \delta_2h^T,
+  & \frac{\partial E}{\partial b_2} &= \delta_2, \\
+  \delta_1 &= (W_2^T\delta_2)\odot\sigma'(z), \\
+  \frac{\partial E}{\partial W_1} &= \delta_1x^T,
+  & \frac{\partial E}{\partial b_1} &= \delta_1.
+\end{align}
+So changing the output activation and loss changes how we obtain the output error signal, but the parameter-gradient expressions and the hidden-layer error recurrence retain the same form.
+
+\section{Question 6}
+
+\subsection{Part a}
+
+\subsubsection*{(i)}
+Firstly, if we consider the first layer then we have $h^{(1)} = W^{(1)}h^{(0)}$.
+For the second layer we can substitute in the value we just found for $h^{(1)}$.
+Doing the same again for the third layer gives
+\begin{align}
+  h^{(2)} &= W^{(2)}h^{(1)} = W^{(2)}W^{(1)}h^{(0)}, \\
+  h^{(3)} &= W^{(3)}h^{(2)} = W^{(3)}W^{(2)}W^{(1)}h^{(0)}.
+\end{align}
+So if we continue this pattern up to layer $L$ we get
+\begin{equation}
+  h^{(L)} = W^{(L)}W^{(L-1)}\cdots W^{(1)}h^{(0)}.
+\end{equation}
+The first matrix we multiply the input by is $W^{(1)}$, which is why it appears on the right of the product.
+
+\subsubsection*{(ii)}
+To save writing out the gradient at each layer in full, let $g^{(l)} = \nabla_{h^{(l)}}E$.
+If we change the first input to a layer, this can change every output of that layer.
+So to find the effect on the loss we must add up the contributions from all of these outputs.
+
+For example, for input $j$ to the last layer, the chain rule gives
+\begin{align}
+  \frac{\partial E}{\partial h^{(L-1)}_j}
+  &= \sum_{i=1}^d \frac{\partial E}{\partial h^{(L)}_i}
+     \frac{\partial h^{(L)}_i}{\partial h^{(L-1)}_j} \\
+  &= \sum_{i=1}^d g^{(L)}_i W^{(L)}_{ij}.
+\end{align}
+If we look at the indices of $W^{(L)}_{ij}$, we are keeping the column $j$ fixed and summing down the rows.
+This is where the transpose comes from. Writing this for all of the inputs gives
+\begin{align}
+  g^{(L-1)} &= (W^{(L)})^Tg^{(L)}, \\
+  g^{(L-2)} &= (W^{(L-1)})^Tg^{(L-1)}
+  = (W^{(L-1)})^T(W^{(L)})^Tg^{(L)}.
+\end{align}
+Therefore the gradient with respect to the input to the network is
+\begin{equation}
+  \nabla_{h^{(0)}}E = (W^{(1)})^T(W^{(2)})^T\cdots(W^{(L)})^T\nabla_{h^{(L)}}E.
+\end{equation}
+
+\subsubsection*{(iii)}
+If $W^{(l)} = aI$ then $(W^{(l)})^T = aI$. So going backwards through one layer just multiplies each component of the gradient by $a$.
+Going backwards through all $L$ layers gives
+\begin{align}
+  g^{(0)} &= (aI)^L g^{(L)} = a^L g^{(L)}, \\
+  \|g^{(0)}\|_2 &= |a|^L \|g^{(L)}\|_2.
+\end{align}
+As in Question 1 we now have a single term raised to a power.
+Since the magnitude of the output gradient is fixed and non-zero, we just need to consider what happens to $|a|^L$ as $L$ increases.
+
+If $|a|<1$ the gradient vanishes. E.g. for $a=0.5$ we halve the magnitude at each layer, so after 10 layers we have $\frac{1}{1024}$ of the original magnitude.
+
+If $|a|=1$ the magnitude stays the same. For $a=-1$ the gradient changes sign at each layer, but this makes no difference to its length.
+
+If $|a|>1$ the gradient explodes. E.g. for $a=2$ the gradient is now $1024$ times as large after the same 10 layers.
+
+\subsection{Part b}
+
+\subsubsection*{(i)}
+For the general case the weight matrices can all be different.
+Using the inequality given in the question for the first layer gives
+\begin{align}
+  \|g^{(0)}\|_2 &= \|(W^{(1)})^Tg^{(1)}\|_2 \\
+  &\leq \|(W^{(1)})^T\|_2\|g^{(1)}\|_2
+  = \|W^{(1)}\|_2\|g^{(1)}\|_2.
+\end{align}
+The last equality follows as a matrix and its transpose have the same largest singular value.
+We can now do exactly the same thing for $g^{(1)}$. Substituting this into the above inequality gives
+\begin{equation}
+  \|g^{(0)}\|_2 \leq \|W^{(1)}\|_2\|W^{(2)}\|_2\|g^{(2)}\|_2.
+\end{equation}
+Repeating this for each of the remaining layers gives
+\begin{equation}
+  \|\nabla_{h^{(0)}}E\|_2 \leq
+  \left(\prod_{l=1}^L\|W^{(l)}\|_2\right)\|\nabla_{h^{(L)}}E\|_2.
+\end{equation}
+
+\subsubsection*{(ii)}
+If each of the $L$ terms in the product is at most $q$, then the whole product is at most $q^L$.
+Since the output gradient is uniformly bounded we can choose a constant $M$ such that $\|g^{(L)}\|_2\leq M$ for every depth $L$.
+Therefore
+\begin{equation}
+  0 \leq \|g^{(0)}\|_2 \leq q^L\|g^{(L)}\|_2 \leq Mq^L.
+\end{equation}
+As $0\leq q<1$, the right hand side tends to 0 as $L\to\infty$.
+So the magnitude of the input gradient must also tend to 0.
+
+\subsubsection*{(iii)}
+You might expect that if every weight matrix has a norm greater than 1 then the opposite must also be true.
+However, the norm tells us the largest factor by which the matrix can stretch a vector. How much it actually stretches the gradient depends on the direction of the gradient.
+
+For example, consider the following weight matrix at every layer and a fixed output gradient
+\begin{equation}
+  W^{(l)} = \begin{bmatrix}2&0\\0&1/2\end{bmatrix},
+  \qquad g^{(L)} = \begin{bmatrix}0\\1\end{bmatrix}.
+\end{equation}
+The norm of each matrix is 2. However, if we work backwards we get
+\begin{equation}
+  g^{(L-1)} = \begin{bmatrix}0\\1/2\end{bmatrix},
+  \qquad g^{(L-2)} = \begin{bmatrix}0\\1/4\end{bmatrix},
+  \qquad g^{(0)} = \begin{bmatrix}0\\(1/2)^L\end{bmatrix}.
+\end{equation}
+So the upper bound grows as $2^L$ whilst the gradient actually vanishes.
+Therefore having $\|W^{(l)}\|_2>1$ for every layer is insufficient to guarantee exploding gradients.
+
+\subsection{Part c}
+
+\subsubsection*{(i)}
+We now have $z^{(l)}=W^{(l)}h^{(l-1)}+b^{(l)}$ and $h^{(l)}=\phi(z^{(l)})$.
+If we consider just the $i$th neuron we can write this as
+\begin{equation}
+  h_i^{(l)} = \phi\left(\sum_{r=1}^d W_{ir}^{(l)}h_r^{(l-1)}+b_i^{(l)}\right).
+\end{equation}
+Differentiating with respect to $h_j^{(l-1)}$, the only term inside the brackets that depends on this input is $W_{ij}^{(l)}h_j^{(l-1)}$.
+So using the chain rule gives
+\begin{equation}
+  J_{ij}^{(l)} = \frac{\partial h_i^{(l)}}{\partial h_j^{(l-1)}}
+  = \phi'(z_i^{(l)})W_{ij}^{(l)}.
+\end{equation}
+For a given neuron $i$, every weight in row $i$ is multiplied by the same derivative.
+We can do this by multiplying $W^{(l)}$ on the left by a diagonal matrix. Therefore
+\begin{equation}
+  D^{(l)} = \operatorname{diag}\big(\phi'(z_1^{(l)}),\ldots,\phi'(z_d^{(l)})\big),
+  \qquad J^{(l)} = D^{(l)}W^{(l)}.
+\end{equation}
+
+\subsubsection*{(ii)}
+As before we multiply by the transpose of the Jacobian when going backwards through a layer. So
+\begin{equation}
+  g^{(l-1)} = (J^{(l)})^Tg^{(l)}
+  = (W^{(l)})^TD^{(l)}g^{(l)},
+\end{equation}
+as the transpose of a diagonal matrix is just the matrix itself.
+Applying this to all $L$ layers gives
+\begin{equation}
+  \nabla_{h^{(0)}}E = (J^{(1)})^T\cdots(J^{(L)})^T\nabla_{h^{(L)}}E.
+\end{equation}
+
+\subsubsection*{(iii)}
+To see the effect of the activation function, firstly suppose that all of the weight matrices are the identity.
+Then the only thing changing each component of the gradient as we go backwards is the corresponding derivative in $D^{(l)}$.
+
+For the sigmoid function we have
+\begin{equation}
+  \sigma'(z) = \sigma(z)(1-\sigma(z))
+  = \frac{1}{4}-\left(\sigma(z)-\frac{1}{2}\right)^2.
+\end{equation}
+So even at its largest the derivative is only $\frac{1}{4}$.
+With identity weights, after 10 layers we have at most $(1/4)^{10}$ of the original gradient magnitude, i.e. less than a millionth.
+
+For $\tanh$ the derivative is $1-\tanh^2(z)$. At $z=0$ this is 1, so we can pass the gradient through unchanged at this point.
+However, for large positive or negative values of $z$, $\tanh(z)$ tends to 1 or $-1$ respectively.
+So the derivative tends to 0, which is also what happens when the sigmoid saturates.
+
+For ReLU, if $z>0$ the derivative is 1 and if $z<0$ the derivative is 0.
+So an active neuron passes its gradient through the activation unchanged, whereas an inactive neuron blocks it completely.
+At $z=0$ the derivative is undefined and we use 0 in the backward pass as given in the question.
+
+In general we also multiply by the transposed weight matrices. So even if all of the ReLUs are active we are back to the situation in Part b, where the weights alone can cause the gradient to vanish or explode.
+
+\subsection{Part d}
+
+\subsubsection*{(i)}
+Let $\delta^{(l)} = \nabla_{z^{(l)}}E$. So $\delta_i^{(l)}$ tells us how the loss changes with the input to the activation function of neuron $i$.
+If we write out the sum for this neuron in full we have
+\begin{equation}
+  z_i^{(l)} = W_{i1}^{(l)}h_1^{(l-1)} + \cdots +
+  W_{id}^{(l)}h_d^{(l-1)} + b_i^{(l)}.
+\end{equation}
+If we differentiate with respect to the first weight we get $h_1^{(l-1)}$, for the second we get $h_2^{(l-1)}$ and so on.
+Therefore for weight $j$ we have
+\begin{equation}
+  \frac{\partial E}{\partial W_{ij}^{(l)}} =
+  \frac{\partial E}{\partial z_i^{(l)}}\frac{\partial z_i^{(l)}}{\partial W_{ij}^{(l)}}
+  = \delta_i^{(l)}h_j^{(l-1)}.
+\end{equation}
+So the first row of the gradient is the previous layer's activations multiplied by $\delta_1^{(l)}$, the second row by $\delta_2^{(l)}$ etc.
+Writing this as a matrix gives
+\begin{equation}
+  \nabla_{W^{(l)}}E =
+  \begin{bmatrix}\delta_1^{(l)}\\ \vdots\\ \delta_d^{(l)}\end{bmatrix}
+  \begin{bmatrix}h_1^{(l-1)} & \cdots & h_d^{(l-1)}\end{bmatrix}
+  = \delta^{(l)}(h^{(l-1)})^T.
+\end{equation}
+For the bias the derivative of $z_i^{(l)}$ with respect to $b_i^{(l)}$ is just 1.
+Therefore
+\begin{equation}
+  \frac{\partial E}{\partial b_i^{(l)}}=\delta_i^{(l)}(1)
+  \quad\implies\quad \nabla_{b^{(l)}}E=\delta^{(l)}.
+\end{equation}
+
+\subsubsection*{(ii)}
+Firstly, at the last layer we have $\delta^{(L)} = g^{(L)}\odot\phi'(z^{(L)})$, where $\odot$ denotes elementwise multiplication.
+To go back another layer we need to consider how neuron $i$ in layer $l$ affects each neuron $j$ in layer $l+1$.
+The connection between these two neurons has weight $W_{ji}^{(l+1)}$. So
+\begin{align}
+  \frac{\partial E}{\partial h_i^{(l)}}
+  &= \sum_{j=1}^d \frac{\partial E}{\partial z_j^{(l+1)}}
+  \frac{\partial z_j^{(l+1)}}{\partial h_i^{(l)}} \\
+  &= \sum_{j=1}^d \delta_j^{(l+1)}W_{ji}^{(l+1)}.
+\end{align}
+This gives us the derivative with respect to the output of the activation function.
+To get the derivative with respect to its input we multiply by $\phi'(z_i^{(l)})$. Therefore
+\begin{align}
+  \delta_i^{(l)} &= \left(\sum_{j=1}^d W_{ji}^{(l+1)}\delta_j^{(l+1)}\right)\phi'(z_i^{(l)}), \\
+  \delta^{(l)} &= \left((W^{(l+1)})^T\delta^{(l+1)}\right)\odot\phi'(z^{(l)}).
+\end{align}
+So given the error at layer $L$ we can now calculate the error at layer $L-1$, then $L-2$ and so on until we reach the first layer.
+
+\subsubsection*{(iii)}
+For example, suppose each step backwards halves the magnitude of the error signal.
+For a network with 11 layers we have to go back 10 steps to find the error at the first layer. So
+\begin{equation}
+  \|\delta^{(1)}\|_2 = \frac{1}{1024}\|\delta^{(11)}\|_2.
+\end{equation}
+From Part d(i) this is also the ratio of the magnitudes of the bias gradients.
+For the weights we also have to take into account the size of the activations going into each layer.
+
+So for comparable activations and a fixed learning rate, the first layer weights will hardly change whilst the last layer weights are still learning.
+If instead the error doubles at every step, the first layer error is $1024$ times as large.
+Now a learning rate which gives a sensible update in the last layer could give a very large update in the first layer, causing the loss to increase or even diverge.
+
+\subsection{Part e}
+To see why the number of inputs matters, consider a single neuron with $n_{\text{in}}$ inputs and a bias of 0.
+Suppose we initialise the weights independently with mean 0 and variance $v$, independently of the inputs.
+For a fixed input $h$ the variance over the different possible initial weights is
+\begin{align}
+  z &= w_1h_1 + w_2h_2 + \cdots + w_{n_{\text{in}}}h_{n_{\text{in}}}, \\
+  \operatorname{Var}(z\mid h) &= h_1^2v + h_2^2v + \cdots + h_{n_{\text{in}}}^2v.
+\end{align}
+So if the average of the squared inputs is 1, the variance of $z$ is $n_{\text{in}}v$.
+E.g. if we have 100 inputs and a weight variance of 1 then the variance of $z$ is 100.
+If instead we use a weight variance of $1/100$ then the variance of $z$ is 1.
+
+Going backwards we saw in Part d(ii) that we sum over the neurons in the next layer.
+So for a weight matrix with $n_{\text{in}}$ columns and $n_{\text{out}}$ rows, we add $n_{\text{in}}$ terms going forwards and $n_{\text{out}}$ terms going backwards.
+These are the fan-in and fan-out respectively.
+
+If the variance is too small the activations and gradients can get smaller and smaller as we go through the layers.
+If it is too large they can grow very quickly. For sigmoid and $\tanh$, large inputs can also saturate the activation function, giving us very small derivatives even though the weights are large.
+
+For an activation which is approximately linear with slope 1 near 0, we would like $n_{\text{in}}v$ to be close to 1 going forwards and, under similar independence assumptions, $n_{\text{out}}v$ to be close to 1 going backwards.
+If the two widths are different we cannot satisfy both exactly.
+Xavier initialisation takes the average of the two widths and uses
+\begin{equation}
+  v = \frac{1}{(n_{\text{in}}+n_{\text{out}})/2}
+    = \frac{2}{n_{\text{in}}+n_{\text{out}}}.
+\end{equation}
+
+For ReLU we have to account for the fact that we set all of the negative values to 0.
+If $z$ has a distribution symmetric about 0 then the positive and negative values contribute equally to the average of $z^2$. Therefore
+\begin{equation}
+  \mathbb{E}[\operatorname{ReLU}(z)^2] = \frac{1}{2}\mathbb{E}[z^2].
+\end{equation}
+So to keep the average squared activation roughly the same from one layer to the next we want
+\begin{equation}
+  \frac{1}{2}n_{\text{in}}v = 1 \quad\implies\quad v = \frac{2}{n_{\text{in}}}.
+\end{equation}
+This is the fan-in form of He initialisation. For the network in this question all the widths are $d$, so Xavier gives a variance of $1/d$ and He gives $2/d$.
+
+These calculations tell us what happens on average at initialisation.
+As soon as we start training we change the weights, which also changes the inputs to the activation functions and therefore their derivatives.
+Also, as we saw in Part b, different directions can be stretched by very different amounts.
+So even if the average squared activation stays the same, we cannot guarantee that a particular gradient will remain stable throughout training.
+
+\subsection{Part f}
+
+\subsubsection*{(i)}
+We now add the input to the layer directly to the output of $f^{(l)}$.
+For the $i$th component we have
+\begin{equation}
+  h_i^{(l)} = h_i^{(l-1)} + f_i^{(l)}(h^{(l-1)}).
+\end{equation}
+The derivative of the first term with respect to $h_j^{(l-1)}$ is 1 if $i=j$ and 0 otherwise.
+So this term just adds 1 to each diagonal entry of the Jacobian.
+Writing $F^{(l)}$ for the Jacobian of $f^{(l)}$ evaluated at $h^{(l-1)}$ gives
+\begin{equation}
+  J^{(l)} = I + F^{(l)}.
+\end{equation}
+If we look at the gradient going backwards through one layer we get
+\begin{equation}
+  g^{(l-1)} = (I+F^{(l)})^Tg^{(l)}
+  = g^{(l)} + (F^{(l)})^Tg^{(l)}.
+\end{equation}
+So we get a copy of the gradient from the layer above plus the contribution from the residual branch.
+Substituting into the expression from Part c gives
+\begin{equation}
+  \nabla_{h^{(0)}}E = (I+F^{(1)})^T\cdots(I+F^{(L)})^T\nabla_{h^{(L)}}E.
+\end{equation}
+
+\subsubsection*{(ii)}
+If $F^{(l)}=0$ at initialisation then $J^{(l)}=I+0=I$.
+Therefore
+\begin{equation}
+  \nabla_{h^{(0)}}E = I^L\nabla_{h^{(L)}}E = \nabla_{h^{(L)}}E.
+\end{equation}
+So however many layers we add, at initialisation we get exactly the same gradient back at the input.
+
+\subsubsection*{(iii)}
+If $F^{(l)}=cI$ then the Jacobian of the whole layer is $I+cI=(1+c)I$.
+This is exactly the same as Part a(iii) with $a=1+c$. Therefore
+\begin{equation}
+  \|g^{(0)}\|_2 = |1+c|^L\|g^{(L)}\|_2.
+\end{equation}
+For the gradient to vanish we need
+\begin{align}
+  |1+c|<1 &\implies -1<1+c<1 \\
+          &\implies -2<c<0.
+\end{align}
+For example, if $c=-1$ then the two terms in the backward pass cancel each other out completely and we get a zero gradient after just one layer.
+
+For the magnitude to stay the same we need
+\begin{equation}
+  |1+c|=1 \implies 1+c=1 \text{ or } 1+c=-1
+  \implies c=0 \text{ or } c=-2.
+\end{equation}
+For $c=0$ we get the result from Part f(ii). For $c=-2$ the gradient changes sign at every layer.
+
+Finally, for the gradient to explode we need
+\begin{equation}
+  |1+c|>1 \implies 1+c<-1 \text{ or } 1+c>1
+  \implies c<-2 \text{ or } c>0.
+\end{equation}
+
+\subsubsection*{(iv)}
+Suppose the derivative of each branch is $0.01I$. Without the residual connection, after just 3 layers the magnitude of the gradient would be multiplied by $0.01^3=0.000001$.
+With the residual connection it is multiplied by $1.01^3\approx 1.03$.
+So in this case we get back almost exactly the gradient we started with.
+
+However, if we repeat this over 1000 layers then $1.01^{1000}$ is over $20000$.
+So even a small increase at each layer can still give us an exploding gradient.
+Similarly, if the branch derivative is $-0.01I$ then the factor is $0.99^{1000}$ and the gradient is very small.
+
+One way of reducing this effect is to multiply the residual branch by a small positive constant $\alpha$. This gives
+\begin{align}
+  h^{(l)} &= h^{(l-1)} + \alpha f^{(l)}(h^{(l-1)}), \\
+  J^{(l)} &= I + \alpha F^{(l)}.
+\end{align}
+So for a given $F^{(l)}$, reducing $\alpha$ brings the Jacobian closer to the identity.
+E.g. in the above example taking $\alpha=0.1$ changes the factor over 1000 layers from $1.01^{1000}$ to $1.001^{1000}\approx 2.72$.
+
+We can also normalise the inputs to the residual branch, e.g. using layer normalisation.
+This centres and rescales the activations across the features of each example, which helps control the size of the values going into the branch as the network gets deeper.
+This can also help keep activation functions out of saturation.
+The derivatives still depend on the weights and the normalisation itself, so we have no guarantee that every layer will preserve the magnitude of the gradient.
+\end{document}

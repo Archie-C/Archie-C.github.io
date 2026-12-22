@@ -70,7 +70,9 @@ Pipfile.lock
 # =========================
 # VSCode
 # =========================
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 
 # =========================
 # PyCharm / JetBrains

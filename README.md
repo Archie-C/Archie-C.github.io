@@ -19,6 +19,20 @@ generated files when templates, configuration or index pages change. Reload
 the browser to see the result. For a build-free preview of committed files
 run `python a-level/tools/serve.py` from the root.
 
+## LaTeX and PDFs
+
+With `latexmk` and `pdflatex` installed, compile a document from the root:
+
+```sh
+npm run tex -- latex/example.tex
+```
+
+The PDF is written to `latex/build/example.pdf`. Use `npm run tex:watch --
+latex/example.tex` to rebuild while editing. VS Code users can install the
+recommended LaTeX Workshop extension for builds on save and a PDF preview.
+See the [LaTeX instructions](latex/README.md) for setup, new documents and
+publishing PDFs on the site.
+
 ## Editing pages
 
 Edit content directly in its HTML file. The build replaces only regions

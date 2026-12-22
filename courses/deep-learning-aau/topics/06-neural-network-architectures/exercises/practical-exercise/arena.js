@@ -9,6 +9,12 @@ const squares = Array.from(
   { length: 36 },
   (_, i) => "abcdef"[i % 6] + (1 + Math.floor(i / 6)),
 );
+// Pick each hat once so replaying or seeking keeps it on the same piece.
+const startingHats = squares.map(() => {
+  const direction = Math.random() < 0.5 ? -1 : 1;
+  const tilt = Math.floor(Math.random() * 11) - 5;
+  return `scaleX(${direction}) rotate(${tilt}deg)`;
+});
 let timer,
   records = [],
   previousGame,
@@ -22,6 +28,7 @@ function render(n) {
   const g = records[games.selectedIndex];
   if (!g) return;
   const pieces = [..."RNQKNRPPPPPP............pppppprnqknr"];
+  const hats = startingHats.slice();
   seek.max = g.moves.length;
   seek.value = n;
   n = Number(seek.value);
@@ -31,6 +38,7 @@ function render(n) {
       b = squares.indexOf(move.slice(2, 4));
     pieces[b] = move.length === 5 ? (pieces[a] === "P" ? "Q" : "q") : pieces[a];
     pieces[a] = ".";
+    hats[b] = hats[a];
   }
   board.replaceChildren();
   const labels = [];
@@ -44,6 +52,9 @@ function render(n) {
         "span",
         p === "." ? "" : "♟♞♜♛♚"["PNRQK".indexOf(p.toUpperCase())] + "\uFE0E",
       );
+      if (p.toUpperCase() === "P") piece.classList.add("pawn");
+      if (p.toUpperCase() === "N") piece.classList.add("knight");
+      if (p !== ".") piece.style.setProperty("--hat-transform", hats[i]);
       cell.append(piece);
       if (
         g === previousGame &&
