@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en" data-palette="paper">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- site:head -->
+<title>Backpropagation exercises 2026 — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Work through a two-layer network, derive mini-batch gradients and study gradient propagation in deep networks.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/exercises/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/exercises/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Backpropagation exercises 2026 — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Backpropagation exercises 2026 — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Work through a two-layer network, derive mini-batch gradients and study gradient propagation in deep networks.">
+<meta name="twitter:description" content="Work through a two-layer network, derive mini-batch gradients and study gradient propagation in deep networks.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/05.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/05.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Backpropagation exercises 2026","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/exercises/","description":"Work through a two-layer network, derive mini-batch gradients and study gradient propagation in deep networks."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Backpropagation","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/"},{"@type":"ListItem","position":4,"name":"Backpropagation exercises 2026","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/05-backpropagation/exercises/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" href="/design_system/fonts/local.css" as="style">
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<!-- /site:head -->
+    <link rel="stylesheet" href="../../../styles/exercises.css" />
+    <link rel="stylesheet" href="../../../styles/exercise-answers.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+      onload="renderMathInElement(document.querySelector('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"
+    ></script>
+  </head>
+  <body>
+    <a class="skip-site" href="#page-title">Skip to content</a>
+    <div class="frame">
+      <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/05-backpropagation/">Backpropagation</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Exercises</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
+
+      <main class="content">
+        <h1 id="page-title" tabindex="-1">Backpropagation exercises 2026</h1>
+        <p class="standfirst">
+          Work through a two-layer network, derive mini-batch gradients and
+          study gradient propagation in deep networks. An asterisk marks
+          exam-level questions or parts. Use column vectors for vector gradients
+          and match each matrix gradient to its parameter’s shape.
+        </p>
+        <nav class="exercise-nav" aria-label="Exercise materials">
+          <a href="#question-4">Question 4</a>
+          <a href="#question-5">Question 5</a>
+          <a href="#question-6">Question 6</a>
+          <a href="./answers/">Written answers</a>
+        </nav>
+        <section aria-label="Backpropagation exercises 2026">
+          <ol class="question-list">
+            <li class="question" aria-labelledby="question-4">
+              <span class="question-number" aria-hidden="true">04</span>
+              <div>
+                <h2 class="question-title" id="question-4">Question 4</h2>
+                <div class="question-content">
+                  <p>
+                    Consider two inputs, two ReLU hidden neurons and one linear
+                    output. Apply $\operatorname{ReLU}(u)=\max(0,u)$
+                    elementwise.
+                  </p>
+                  <p>
+                    $$z=W^{(1)}x+b^{(1)},\quad
+                    h=\operatorname{ReLU}(z),\quad\hat y=W^{(2)}h+b^{(2)}.$$
+                  </p>
+                  <p>
+                    $$x=\begin{bmatrix}1\\2\end{bmatrix},\quad
+                    W^{(1)}=\begin{bmatrix}1&amp;-1\\2&amp;1\end{bmatrix},\quad
+                    b^{(1)}=\begin{bmatrix}0\\-1\end{bmatrix}.$$
+                  </p>
+                  <p>
+                    $$W^{(2)}=\begin{bmatrix}2&amp;-1\end{bmatrix},\quad
+                    b^{(2)}=1,\quad t=1,\quad E=\tfrac12(\hat y-t)^2.$$
+                  </p>
+                  <ol type="a">
+                    <li>
+                      Perform the forward pass. Calculate $z$, $h$, $\hat y$ and
+                      $E$.
+                    </li>
+                    <li>
+                      Use the chain rule to calculate $\partial E/\partial
+                      W^{(2)}$ and $\partial E/\partial b^{(2)}$.
+                    </li>
+                    <li>
+                      Backpropagate through the hidden layer to calculate
+                      $\partial E/\partial W^{(1)}$ and $\partial E/\partial
+                      b^{(1)}$. Show where the ReLU derivatives enter.
+                    </li>
+                    <li>
+                      Update every weight and bias once using gradient descent
+                      with $\eta=0.1$. Evaluate all gradients at the original
+                      parameters before updating any parameter.
+                    </li>
+                    <li>
+                      Why do some weights receive zero gradient for this input?
+                      Does this mean they can never change during training?
+                      Justify your answer.
+                    </li>
+                    <li>
+                      * Change $b^{(1)}_1$ to 1 so that $z_1=0$. Why is ReLU not
+                      differentiable here? Find its set of subgradients.
+                      Frameworks typically use 0 in the backward pass. Explain
+                      why the choice usually matters little for continuously
+                      distributed preactivations and give an example where it
+                      matters.
+                    </li>
+                    <li>
+                      Return to the original parameters. Use $\hat y=\sigma(a)$
+                      with logistic sigmoid, $a=W^{(2)}h+b^{(2)}$ and $t=1$.
+                      <ol type="1">
+                        <li>
+                          For $E_{\mathrm{CE}}=-[t\ln\hat y+(1-t)\ln(1-\hat
+                          y)]$, show that $\partial E_{\mathrm{CE}}/\partial
+                          a=\hat y-t$. Recompute all parameter gradients to
+                          three decimal places.
+                        </li>
+                        <li>
+                          Calculate $\partial E_{\mathrm{SE}}/\partial a$ for
+                          $E_{\mathrm{SE}}=\frac12(\hat y-t)^2$ with the same
+                          sigmoid output.
+                        </li>
+                        <li>
+                          Compare the magnitudes of the output error signals.
+                          Why can squared error with a saturating output slow
+                          learning for a confidently wrong prediction?
+                        </li>
+                      </ol>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </li>
+            <li class="question" aria-labelledby="question-5">
+              <span class="question-number" aria-hidden="true">05</span>
+              <div>
+                <h2 class="question-title" id="question-5">Question 5</h2>
+                <div class="question-content">
+                  <p>
+                    Consider a fully connected network with one hidden layer, a
+                    differentiable elementwise activation $\sigma$ and a linear
+                    output.
+                  </p>
+                  <p>
+                    $$z=W_1x+b_1,\quad h=\sigma(z),\quad a=W_2h+b_2,\quad \hat
+                    y=a.$$
+                  </p>
+                  <p>
+                    Let $x\in\mathbb R^d$, $h\in\mathbb R^m$, $\hat
+                    y,t\in\mathbb R^k$, $W_1\in\mathbb R^{m\times d}$ and
+                    $W_2\in\mathbb R^{k\times m}$. For one example use
+                    $E=\frac12\Vert \hat y-t\Vert _2^2$.
+                  </p>
+                  <ol type="a">
+                    <li>
+                      Define $\delta_2=\partial E/\partial a$. Derive matrix and
+                      vector expressions for the gradients of $W_2$ and $b_2$.
+                    </li>
+                    <li>
+                      Derive $\delta_1=\partial E/\partial z$ in terms of $W_2$,
+                      $\delta_2$ and $\sigma'(z)$. Why must contributions from
+                      multiple outputs be combined?
+                    </li>
+                    <li>
+                      Hence derive the gradients of $W_1$ and $b_1$. State the
+                      shapes of all four parameter gradients.
+                    </li>
+                    <li>
+                      Let $P$ be the total number of parameters. Why does
+                      reverse-mode backpropagation in a dense network compute
+                      all gradients at a cost of the same order as a forward
+                      pass? Compare with computing each derivative separately by
+                      finite differences.
+                    </li>
+                    <li>
+                      * Stack $N$ examples as columns of $X\in\mathbb R^{d\times
+                      N}$ and $T\in\mathbb R^{k\times N}$. Use
+                      $E=\frac{1}{2N}\sum_{n=1}^N\Vert \hat y_n-t_n\Vert _2^2$.
+                      Write the forward pass starting with
+                      $Z=W_1X+b_1\mathbf1^T$, where $\mathbf1\in\mathbb R^N$
+                      contains ones. Let $A$ hold the output preactivations.
+                      Derive $\Delta_2=\partial E/\partial A$,
+                      $\Delta_1=\partial E/\partial Z$ and all four parameter
+                      gradients. Show how matrix products sum over examples and
+                      explain why this runs efficiently on GPUs.
+                    </li>
+                    <li>
+                      * Replace the output with $\hat
+                      y=\operatorname{softmax}(a)$ and use $E=-\sum_j t_j\ln\hat
+                      y_j$ for a one-hot target. Derive the Jacobian
+                      $\partial\hat y_i/\partial a_j$ and hence show that
+                      $\partial E/\partial a=\hat y-t$. Why do the gradient
+                      expressions and hidden error recurrence in (a)–(c) retain
+                      their form?
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </li>
+            <li class="question" aria-labelledby="question-6">
+              <span class="question-number" aria-hidden="true">06</span>
+              <div>
+                <h2 class="question-title" id="question-6">Question 6*</h2>
+                <div class="question-content">
+                  <p>
+                    Consider a fully connected network of depth $L$ with
+                    $h^{(l)}\in\mathbb R^d$ and differentiable scalar loss
+                    $E(h^{(L)})$. Use the Euclidean norm for vectors and the
+                    induced spectral norm for matrices.
+                  </p>
+                  <ol type="a">
+                    <li>
+                      Start without biases or nonlinearities. Let
+                      $h^{(l)}=W^{(l)}h^{(l-1)}$ for $l=1,\ldots,L$ and
+                      $W^{(l)}\in\mathbb R^{d\times d}$.
+                      <ol type="i">
+                        <li>
+                          Express $h^{(L)}$ in terms of $h^{(0)}$ and the weight
+                          matrices.
+                        </li>
+                        <li>
+                          Use the chain rule to express $\nabla_{h^{(0)}}E$ in
+                          terms of $\nabla_{h^{(L)}}E$ and the weights.
+                        </li>
+                        <li>
+                          Let $W^{(l)}=aI$ for every layer, with $a\in\mathbb
+                          R$. For a fixed non-zero output gradient magnitude,
+                          what happens to the input gradient magnitude as depth
+                          increases for $|a|&lt;1$, $|a|=1$ and $|a|&gt;1$?
+                        </li>
+                      </ol>
+                    </li>
+                    <li>
+                      Allow the weights to differ between layers.
+                      <ol type="i">
+                        <li>
+                          Use $\Vert Ax\Vert _2\le\Vert A\Vert _2\Vert x\Vert
+                          _2$ to prove $\Vert \nabla_{h^{(0)}}E\Vert
+                          _2\le(\prod_{l=1}^L\Vert W^{(l)}\Vert _2)\Vert
+                          \nabla_{h^{(L)}}E\Vert _2$.
+                        </li>
+                        <li>
+                          Suppose $\Vert W^{(l)}\Vert _2\le q&lt;1$ for every
+                          layer with $q$ independent of depth. If the output
+                          gradient magnitude is uniformly bounded, what happens
+                          to the input gradient as depth increases?
+                        </li>
+                        <li>
+                          Does $\Vert W^{(l)}\Vert _2&gt;1$ for every layer
+                          guarantee exploding gradients for a fixed non-zero
+                          output gradient magnitude? Justify your answer.
+                        </li>
+                      </ol>
+                    </li>
+                    <li>
+                      Now let $z^{(l)}=W^{(l)}h^{(l-1)}+b^{(l)}$ and
+                      $h^{(l)}=\phi(z^{(l)})$ with elementwise $\phi$. Work at
+                      differentiable points. For ReLU at zero use 0 in the
+                      backward pass.
+                      <ol type="i">
+                        <li>
+                          Derive the layer Jacobian $J^{(l)}=\partial
+                          h^{(l)}/\partial h^{(l-1)}$.
+                        </li>
+                        <li>
+                          Express the input gradient using these Jacobians and
+                          the output gradient.
+                        </li>
+                        <li>
+                          Compare the effects of sigmoid, tanh and ReLU on
+                          gradient propagation using their derivatives.
+                        </li>
+                      </ol>
+                    </li>
+                    <li>
+                      Define $\delta^{(l)}=\nabla_{z^{(l)}}E$.
+                      <ol type="i">
+                        <li>
+                          Show that
+                          $\nabla_{W^{(l)}}E=\delta^{(l)}(h^{(l-1)})^T$ and
+                          $\nabla_{b^{(l)}}E=\delta^{(l)}$.
+                        </li>
+                        <li>
+                          Derive the recurrence relating $\delta^{(l)}$ to
+                          $\delta^{(l+1)}$ for $l=1,\ldots,L-1$.
+                        </li>
+                        <li>
+                          Why are earlier layers particularly susceptible to
+                          vanishing and exploding gradients? Discuss the
+                          consequences for optimisation.
+                        </li>
+                      </ol>
+                    </li>
+                    <li>
+                      Explain why weight variances too large or small relative
+                      to fan-in, fan-out and the activation function cause
+                      difficulties. How do Xavier and He initialisation help?
+                      Why can initialisation alone not guarantee stable
+                      gradients throughout training?
+                    </li>
+                    <li>
+                      Consider residual layers
+                      $h^{(l)}=h^{(l-1)}+f^{(l)}(h^{(l-1)})$ for differentiable
+                      $f^{(l)}:\mathbb R^d\to\mathbb R^d$.
+                      <ol type="i">
+                        <li>
+                          Derive the Jacobian of one layer and hence the input
+                          gradient.
+                        </li>
+                        <li>
+                          If every residual branch has zero Jacobian at
+                          initialisation, show that
+                          $\nabla_{h^{(0)}}E=\nabla_{h^{(L)}}E$.
+                        </li>
+                        <li>
+                          Suppose each branch Jacobian is $cI$ for $c\in\mathbb
+                          R$. For which values of $c$ does the input gradient
+                          magnitude vanish, stay constant or explode as depth
+                          increases? Assume a fixed non-zero output gradient
+                          magnitude.
+                        </li>
+                        <li>
+                          Explain why residual connections can improve gradient
+                          propagation without eliminating vanishing or exploding
+                          gradients. How might branch scaling and normalisation
+                          improve stability?
+                        </li>
+                      </ol>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </section>
+        <nav class="page-links" aria-label="Page navigation">
+          <a href="../">&larr; 05 Backpropagation topic guide</a>
+          <a href="./answers/">Written answers &rarr;</a>
+        </nav>
+      </main>
+    </div>
+  </body>
+</html>
