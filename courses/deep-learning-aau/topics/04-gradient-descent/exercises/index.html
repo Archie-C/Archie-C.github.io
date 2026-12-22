@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-palette="paper">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- site:head -->
+<title>Gradient descent exercises 2026 — Deep Learning — Archie Carpenter</title>
+<meta name="description" content="Explore learning rates, convergence and preconditioning using quadratic losses and training curves.">
+<link rel="canonical" href="https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/exercises/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/exercises/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Gradient descent exercises 2026 — Deep Learning — Archie Carpenter">
+<meta name="twitter:title" content="Gradient descent exercises 2026 — Deep Learning — Archie Carpenter">
+<meta property="og:description" content="Explore learning rates, convergence and preconditioning using quadratic losses and training curves.">
+<meta name="twitter:description" content="Explore learning rates, convergence and preconditioning using quadratic losses and training curves.">
+<meta property="og:image" content="https://archie-c.github.io/design_system/social/04.png">
+<meta name="twitter:image" content="https://archie-c.github.io/design_system/social/04.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Gradient descent exercises 2026","url":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/exercises/","description":"Explore learning rates, convergence and preconditioning using quadratic losses and training curves."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://archie-c.github.io/courses/"},{"@type":"ListItem","position":2,"name":"Machine Learning & Deep Learning","item":"https://archie-c.github.io/courses/deep-learning-aau/"},{"@type":"ListItem","position":3,"name":"Gradient descent","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/"},{"@type":"ListItem","position":4,"name":"Gradient descent exercises 2026","item":"https://archie-c.github.io/courses/deep-learning-aau/topics/04-gradient-descent/exercises/"}]}]}</script>
+<link rel="icon" href="/design_system/assets/favicon.svg">
+<link rel="preload" href="/design_system/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design_system/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" href="/design_system/fonts/local.css" as="style">
+<link rel="stylesheet" href="/design_system/colors_and_type.css">
+<link rel="stylesheet" href="/design_system/accessibility.css">
+<link rel="stylesheet" href="/courses/deep-learning-aau/styles/search.css">
+<script defer src="/courses/deep-learning-aau/search.js"></script>
+<!-- /site:head -->
+    <link rel="stylesheet" href="../../../styles/exercises.css" />
+    <link rel="stylesheet" href="../../../styles/exercise-answers.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+      onload="renderMathInElement(document.querySelector('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"
+    ></script>
+  </head>
+  <body>
+    <a class="skip-site" href="#page-title">Skip to content</a>
+    <div class="frame">
+      <!-- site:header -->
+<div class="topbar">
+<a href="/" class="mark" aria-label="a.c - Archie Carpenter home">a<span class="dot">.</span>c</a>
+<span class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/">Deep Learning</a><span class="sep" aria-hidden="true"> › </span><a href="/courses/deep-learning-aau/topics/04-gradient-descent/">Gradient descent</a><span class="sep" aria-hidden="true"> › </span><span aria-current="page">Exercises</span></span>
+<nav class="topbar-links" aria-label="Course navigation">
+<a href="/courses/deep-learning-aau/">syllabus</a>
+<button type="button" class="search-open" aria-haspopup="dialog" hidden>Search</button>
+<a href="/contact/">contact</a>
+</nav>
+</div>
+<dialog id="course-search" aria-labelledby="search-label">
+<form method="dialog"><label id="search-label" for="search-query">Search course materials</label><button aria-label="Close search">Close</button></form>
+<input id="search-query" type="search" autocomplete="off" placeholder="Try softmax or momentum" autofocus>
+<p role="status"></p><ol></ol>
+</dialog>
+<!-- /site:header -->
+
+      <main class="content">
+        <h1 id="page-title" tabindex="-1">Gradient descent exercises 2026</h1>
+        <p class="standfirst">
+          Explore learning rates, convergence and preconditioning using
+          quadratic losses and training curves. Parts marked * are exam-level.
+          Assume a positive learning rate unless stated otherwise.
+        </p>
+        <nav class="exercise-nav" aria-label="Exercise materials">
+          <a href="#question-1">Question 1</a>
+          <a href="#question-2">Question 2</a>
+          <a href="#question-3">Question 3</a>
+          <a href="./answers/">Written answers</a>
+        </nav>
+        <section aria-label="Gradient descent exercises 2026">
+          <ol class="question-list">
+            <li class="question" aria-labelledby="question-1">
+              <span class="question-number" aria-hidden="true">01</span>
+              <div>
+                <h2 class="question-title" id="question-1">Question 1</h2>
+                <div class="question-content">
+                  <p>
+                    Consider the scalar loss $E(w)=\frac12(w-3)^2$. Gradient
+                    descent uses $w_{t+1}=w_t-\eta E'(w_t)$ with $\eta&gt;0$.
+                  </p>
+                  <ol type="a">
+                    <li>
+                      Compute $dE/dw$, identify the global minimiser $w^*$ and
+                      write the explicit gradient descent update.
+                    </li>
+                    <li>
+                      Show that $w_{t+1}-3=(1-\eta)(w_t-3)$. Hence express
+                      $w_t-3$ in terms of $t$, $\eta$ and $w_0$.
+                    </li>
+                    <li>
+                      Determine the exact range of positive learning rates for
+                      which $w_t\to w^*$ from every $w_0\ne w^*$. Justify your
+                      answer.
+                    </li>
+                    <li>
+                      Assume $w_0\ne w^*$. For each
+                      $\eta\in\{0.1,1,1.5,2,2.5\}$, explain whether the iterates
+                      converge, whether they oscillate around the minimum and
+                      how their distance from it changes.
+                    </li>
+                    <li>
+                      Generalise to $E(w)=\frac{\lambda}{2}(w-c)^2$ with
+                      $\lambda&gt;0$ and $c\in\mathbb R$. Find the range of
+                      learning rates for convergence from every $w_0$ and the
+                      rate that reaches $c$ in one step. Why does the stable
+                      range depend on $\lambda$ and not on $c$?
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </li>
+            <li class="question" aria-labelledby="question-2">
+              <span class="question-number" aria-hidden="true">02</span>
+              <div>
+                <h2 class="question-title" id="question-2">Question 2</h2>
+                <div class="question-content">
+                  <p>
+                    Consider $E(w_1,w_2)=\frac12(w_1^2+16w_2^2)$. The plots show
+                    eight gradient descent updates from $\mathbf w_0=(3,0.5)^T$
+                    at three constant learning rates. Contours represent equal
+                    loss. The square marks the initial point, the star the
+                    global minimum and the cross the final iterate.
+                  </p>
+                  <a href="./trajectories.png">
+                    <img
+                      src="./trajectories.png"
+                      width="100%"
+                      alt="Eight steps at learning rates 0.03, 0.09 and 0.14. The paths approach smoothly, zigzag with shrinking steps and zigzag with growing steps respectively."
+                    />
+                  </a>
+                  <ol type="a">
+                    <li>
+                      Calculate $\nabla E(\mathbf w)$ and locate the global
+                      minimum.
+                    </li>
+                    <li>
+                      Explain the geometric relationship between the gradient
+                      and contours of constant loss. Why does the negative
+                      gradient not generally point directly towards the minimum?
+                    </li>
+                    <li>
+                      Derive the exact interval of constant learning rates for
+                      convergence from every initial point. How do the two
+                      curvatures determine this interval?
+                    </li>
+                    <li>
+                      Compare the trajectories. Explain why one approaches the
+                      minimum without alternating across the valley, one
+                      alternates while converging and one becomes unstable.
+                    </li>
+                    <li>
+                      * Let $E(\mathbf w)=\frac12\mathbf w^TA\mathbf w$ for
+                      symmetric positive definite $A$ with eigenvalues
+                      $0&lt;\lambda_{\min}=\lambda_1\le\cdots\le\lambda_n=\lambda_{\max}$.
+                      Show that $\mathbf w_{t+1}=(I-\eta A)\mathbf w_t$. Use the
+                      eigenbasis to prove convergence from every initial point
+                      if and only if $0&lt;\eta&lt;2/\lambda_{\max}$. Check
+                      against part (c).
+                    </li>
+                    <li>
+                      * The worst-case contraction factor in the Euclidean norm
+                      is $\rho(\eta)=\max_i\lvert 1-\eta\lambda_i\rvert$. Show
+                      that $\eta^*=2/(\lambda_{\min}+\lambda_{\max})$ minimises
+                      it and that $\rho(\eta^*)=(\kappa-1)/(\kappa+1)$, where
+                      $\kappa=\lambda_{\max}/\lambda_{\min}$. Evaluate all three
+                      quantities for this loss. How many steps at $\eta^*$
+                      suffice to reduce the distance to the minimum by a factor
+                      of at least $10^3$ from any starting point? Compare
+                      $\eta^*$ with the stability limit and explain why
+                      ill-conditioning slows gradient descent.
+                    </li>
+                    <li>
+                      * Consider $\mathbf w_{t+1}=\mathbf w_t-\eta P\nabla
+                      E(\mathbf w_t)$ with $P=\operatorname{diag}(1,1/16)$. Show
+                      that $\eta=1$ reaches the minimum in one step from any
+                      point. Relate $P$ to Newton’s method. Why are exact Newton
+                      steps impractical for large neural networks? Name one
+                      optimiser that rescales gradients coordinate-wise without
+                      explicitly computing the Hessian.
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </li>
+            <li class="question" aria-labelledby="question-3">
+              <span class="question-number" aria-hidden="true">03</span>
+              <div>
+                <h2 class="question-title" id="question-3">Question 3</h2>
+                <div class="question-content">
+                  <p>
+                    Three full-batch gradient descent runs start from the same
+                    parameters on the same objective. Only the constant learning
+                    rate differs. The curves show the full training loss after
+                    each epoch. Interpret them qualitatively.
+                  </p>
+                  <a href="./training-loss.png">
+                    <img
+                      src="./training-loss.png"
+                      width="100%"
+                      alt="Over 100 epochs A falls gradually. B drops quickly and levels off below A. C drops initially, then oscillates with occasional large spikes."
+                    />
+                  </a>
+                  <ol type="a">
+                    <li>
+                      Describe Runs A, B and C. Which makes the fastest reliable
+                      progress and which shows signs of instability?
+                    </li>
+                    <li>
+                      Suggest an ordering of the learning rates from smallest to
+                      largest. What evidence supports it? Can you be certain
+                      from the plots alone?
+                    </li>
+                    <li>
+                      Suggest a learning rate change for each of Runs A and C.
+                      Explain the expected effects.
+                    </li>
+                    <li>
+                      Suppose we repeat the experiment using stochastic
+                      mini-batches. How can a smaller batch affect the
+                      variability of updates and loss curves? Why do short-term
+                      fluctuations not necessarily indicate that stochastic
+                      gradient descent is failing?
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </section>
+        <nav class="page-links" aria-label="Page navigation">
+          <a href="../">&larr; 04 Gradient descent topic guide</a>
+          <a href="./answers/">Written answers &rarr;</a>
+        </nav>
+      </main>
+    </div>
+  </body>
+</html>
